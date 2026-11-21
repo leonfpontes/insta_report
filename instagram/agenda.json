@@ -1008,13 +1008,17 @@
    "conta": "pontes_brain",
    "quando": "2026-11-21T20:30:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "A diretoria não quer % concluído.",
    "midia": [
     "midia/stories/s07-2026-11-21-info.jpg"
    ],
    "nota": "Sai automático pelo publicador.",
-   "legenda": "Métricas de portfólio\n\nA diretoria não quer % concluído.\n\nQuer saber se o dinheiro está indo para o lugar certo: lead time, % estratégico, projetos em paralelo, benefício realizado.\n\nMede isso e a conversa muda.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)"
+   "legenda": "Métricas de portfólio\n\nA diretoria não quer % concluído.\n\nQuer saber se o dinheiro está indo para o lugar certo: lead time, % estratégico, projetos em paralelo, benefício realizado.\n\nMede isso e a conversa muda.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)",
+   "publicadoEm": "2026-11-21T23:38:29.819Z",
+   "midiaId": "18205960804376578",
+   "link": "https://www.instagram.com/stories/pontes_brain/4035627392445994426",
+   "erro": null
   },
   {
    "id": "d11",
