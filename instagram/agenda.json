@@ -2657,13 +2657,17 @@
    "conta": "GiraHub",
    "quando": "2026-11-22T08:00:00-03:00",
    "formato": "post",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Post 22/11 — Obaluaê, Senhor das Passagens",
    "legenda": "Obaluaê, o Senhor das Passagens. 🤍\n\nNas casas, Obaluaê é lembrado como quem rege as passagens: as mudanças de estado da vida, a cura, a transformação. Coberto de palha, ele guarda um mistério que não precisa ser mostrado para ser respeitado.\n\nAtotô! Manda pra alguém que está atravessando uma fase difícil.\n\n🌐 girahub.com.br (link na bio)\n\n#Obaluaê #Orixás #Umbanda",
    "midia": [
     "midia/girahub/gh-1122-0800-01.jpg"
    ],
-   "nota": "Aprovado pelo Leonardo no Trello: https://trello.com/c/PDb7CjpX"
+   "nota": "Aprovado pelo Leonardo no Trello: https://trello.com/c/PDb7CjpX",
+   "publicadoEm": "2026-11-22T11:09:31.423Z",
+   "midiaId": "18173866036466488",
+   "link": "https://www.instagram.com/p/DgCqhjblr42/",
+   "erro": null
   },
   {
    "id": "gh-1123-0800",
