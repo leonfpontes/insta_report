@@ -1331,13 +1331,17 @@
    "conta": "pontes_brain",
    "quando": "2026-11-22T07:30:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "O melhor líder que eu tive perguntava primeiro.",
    "midia": [
     "midia/stories/s17-2026-11-22-info.jpg"
    ],
    "nota": "Sai automático pelo publicador.",
-   "legenda": "Domingo · liderança\n\nO melhor líder que eu tive perguntava primeiro.\n\n\"O que você precisa de mim?\" antes de cobrar qualquer coisa. Aprendi com ele.\n\nPost hoje às 19h30.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)"
+   "legenda": "Domingo · liderança\n\nO melhor líder que eu tive perguntava primeiro.\n\n\"O que você precisa de mim?\" antes de cobrar qualquer coisa. Aprendi com ele.\n\nPost hoje às 19h30.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)",
+   "publicadoEm": "2026-11-22T10:36:06.998Z",
+   "midiaId": "18119509493089319",
+   "link": "https://www.instagram.com/stories/pontes_brain/4035958361527386811",
+   "erro": null
   },
   {
    "id": "d21",
