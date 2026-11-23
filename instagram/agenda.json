@@ -2682,13 +2682,17 @@
    "conta": "GiraHub",
    "quando": "2026-11-23T08:00:00-03:00",
    "formato": "post",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Post 23/11 — Oxalá é Obatalá",
    "legenda": "Você sabia? O nome do grande Orixá é Obatalá. 🤍\n\n\"Oxalá\" vem de Òrìsànlá, que quer dizer \"o grande Orixá\". Todo de branco, que traz em si todas as cores, ele é muitas vezes representado curvado, como quem carrega o peso dos mundos. Em muitas casas, o primeiro amaci do médium é sempre de Oxalá.\n\nEpa Babá! Manda pra um filho ou filha de Oxalá.\n\n🌐 girahub.com.br (link na bio)\n\n#Oxalá #Orixás #Umbanda",
    "midia": [
     "midia/girahub/gh-1123-0800-01.jpg"
    ],
-   "nota": "Aprovado pelo Leonardo no Trello: https://trello.com/c/YhbF7V6k"
+   "nota": "Aprovado pelo Leonardo no Trello: https://trello.com/c/YhbF7V6k",
+   "publicadoEm": "2026-11-23T11:11:49.536Z",
+   "midiaId": "17994269444867270",
+   "link": "https://www.instagram.com/p/DgFPlWIFWj0/",
+   "erro": null
   },
   {
    "id": "gh-1124-0800",
