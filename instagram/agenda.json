@@ -961,13 +961,17 @@
    "conta": "pontes_brain",
    "quando": "2026-11-23T20:30:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Treino de 10 minutos para o case.",
    "midia": [
     "midia/stories/s06-2026-11-23-info.jpg"
    ],
    "nota": "Sai automático pelo publicador.",
-   "legenda": "Entrevista de produto\n\nTreino de 10 minutos para o case.\n\nEscolha um app que você usa. Diga o problema que ele resolve, uma métrica de sucesso e uma hipótese de melhoria. Grave 2 minutos.\n\nOuvir a gravação ensina muito.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)"
+   "legenda": "Entrevista de produto\n\nTreino de 10 minutos para o case.\n\nEscolha um app que você usa. Diga o problema que ele resolve, uma métrica de sucesso e uma hipótese de melhoria. Grave 2 minutos.\n\nOuvir a gravação ensina muito.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)",
+   "publicadoEm": "2026-11-23T23:36:04.921Z",
+   "midiaId": "18122758819969104",
+   "link": "https://www.instagram.com/stories/pontes_brain/4037075711310233477",
+   "erro": null
   },
   {
    "id": "d10",
