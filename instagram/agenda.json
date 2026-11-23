@@ -1365,13 +1365,17 @@
    "conta": "pontes_brain",
    "quando": "2026-11-23T07:30:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Ideia parada há um ano não é prioridade.",
    "midia": [
     "midia/stories/s18-2026-11-23-info.jpg"
    ],
    "nota": "Sai automático pelo publicador.",
-   "legenda": "Bom dia · backlog\n\nIdeia parada há um ano não é prioridade.\n\nDê a ela um dono com nome e uma data de decisão. Sem dono até a data, sai do backlog.\n\nReel ao meio-dia.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)"
+   "legenda": "Bom dia · backlog\n\nIdeia parada há um ano não é prioridade.\n\nDê a ela um dono com nome e uma data de decisão. Sem dono até a data, sai do backlog.\n\nReel ao meio-dia.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)",
+   "publicadoEm": "2026-11-23T10:38:02.506Z",
+   "midiaId": "18055002599603934",
+   "link": "https://www.instagram.com/stories/pontes_brain/4036684091161111902",
+   "erro": null
   },
   {
    "id": "d22",
