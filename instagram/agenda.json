@@ -3002,6 +3002,26 @@
    "midiaId": "18109967144645606",
    "link": "https://www.instagram.com/reel/Df981wAAbDn/",
    "erro": null
+  },
+  {
+   "id": "lp-1124-1520",
+   "conta": "leopontesrp",
+   "quando": "2026-11-24T15:20:00-03:00",
+   "formato": "post",
+   "status": "agendado",
+   "titulo": "Foto com a Camila na noite de flamenco",
+   "legenda": "Noite muito especial com meu amor @camilacgod. Você brilha muito no palco, meu amor! Te quero! Olé Tu!!!\n\n#flamenco #baileflamenco #amor #casal #olé",
+   "midia": [
+    "midia/leopontesrp/lp-1124-1520.jpg"
+   ],
+   "marcacoes": [
+    {
+     "usuario": "camilacgod",
+     "foto": 1,
+     "x": 0.67,
+     "y": 0.4
+    }
+   ]
   }
  ]
 }
