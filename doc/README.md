@@ -12,6 +12,6 @@
 | [contas-e-tokens.md](contas-e-tokens.md) | Operação | Ligar uma conta nova, renovação e token recusado |
 | [operacao.md](operacao.md) | Operação | Rotina, diagnóstico de problemas, comandos úteis, pausar e desfazer |
 | [desenvolvimento.md](desenvolvimento.md) | Dev | Rodar local, conferências, deploy, variáveis e convenções |
-| [../CLAUDE.md](../CLAUDE.md) | Agentes de IA | Regras, como agendar, o que nunca fazer |
+| [../CLAUDE.md](../CLAUDE.md) | Agentes de IA | Regras e o que nunca fazer; o passo a passo de agendar está na skill [agendar-post](../.claude/skills/agendar-post/SKILL.md) |
 
 As imagens em `img/` são prints do painel rodando com `npm run local` sobre a agenda real.
