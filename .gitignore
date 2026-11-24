@@ -4,5 +4,7 @@ node_modules/
 .DS_Store
 dist/
 node_modules/.tmp
+
+# Claude Code: preferências pessoais
 CLAUDE.local.md
 .claude/settings.local.json
