@@ -1403,13 +1403,17 @@
    "conta": "pontes_brain",
    "quando": "2026-11-24T07:30:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Cada pergunta pede um método.",
    "midia": [
     "midia/stories/s19-2026-11-24-info.jpg"
    ],
    "nota": "Sai automático pelo publicador.",
-   "legenda": "Bom dia · priorização\n\nCada pergunta pede um método.\n\nRICE: muitas ideias pequenas.\nMoSCoW: escopo com prazo fixo.\nCusto do atraso: sequência do portfólio.\n\nCarrossel completo no feed.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)"
+   "legenda": "Bom dia · priorização\n\nCada pergunta pede um método.\n\nRICE: muitas ideias pequenas.\nMoSCoW: escopo com prazo fixo.\nCusto do atraso: sequência do portfólio.\n\nCarrossel completo no feed.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)",
+   "publicadoEm": "2026-11-24T10:37:02.347Z",
+   "midiaId": "18015210438000143",
+   "link": "https://www.instagram.com/stories/pontes_brain/4037408388649035249",
+   "erro": null
   },
   {
    "id": "d23",
