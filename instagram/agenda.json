@@ -2715,13 +2715,17 @@
    "conta": "GiraHub",
    "quando": "2026-11-24T08:00:00-03:00",
    "formato": "post",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Post 24/11 — Pombogira guarda por dentro",
    "legenda": "Exu guarda as coisas por fora. Pombogira guarda por dentro. 🌹\n\nÉ um ensinamento que aparece em livros estudados em muitas casas: as duas linhas se completam, sem uma estar acima da outra. A Pombogira cuida do lado de dentro, do que se sente e do que se guarda.\n\nCada casa tem o seu fundamento. Você conhecia esse ensinamento? Conta aqui.\n\n🌐 girahub.com.br (link na bio)\n\n#Pombogira #Umbanda #CulturaDeTerreiro",
    "midia": [
     "midia/girahub/gh-1124-0800-01.jpg"
    ],
-   "nota": "Aprovado pelo Leonardo no Trello: https://trello.com/c/sHfQRzZK"
+   "nota": "Aprovado pelo Leonardo no Trello: https://trello.com/c/sHfQRzZK",
+   "publicadoEm": "2026-11-24T11:12:39.090Z",
+   "midiaId": "18183223198428353",
+   "link": "https://www.instagram.com/p/DgH0dD3oEiI/",
+   "erro": null
   },
   {
    "id": "gh-1111-0800",
