@@ -4,3 +4,5 @@ node_modules/
 .DS_Store
 dist/
 node_modules/.tmp
+CLAUDE.local.md
+.claude/settings.local.json

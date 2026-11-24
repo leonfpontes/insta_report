@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./instagram/metricas.json)",
+      "Edit(./instagram/perfil/**)",
+      "Write(./instagram/metricas.json)",
+      "Write(./instagram/perfil/**)"
+    ]
+  }
+}
