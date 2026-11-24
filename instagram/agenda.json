@@ -1420,7 +1420,7 @@
    "conta": "pontes_brain",
    "quando": "2026-11-24T07:45:00-03:00",
    "formato": "carrossel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Não existe melhor método de priorização. Existe o método certo para cada pergunta.",
    "legenda": "Não existe melhor método de priorização. Existe o método certo para cada pergunta.\n\nRICE: muitas ideias pequenas.\nMoSCoW: escopo de uma entrega com prazo fixo.\nCusto do atraso: sequência de projetos no portfólio.\n\nE a regra de ouro: combine o critério antes da disputa começar.\n\nQual vocês usam? Vale responder \"o mais barulhento ganha\" 😅 👇\n\n👉 Mentoria 1:1 para PMs, POs e líderes de PMO: leopontes.com.br/mentoria-produto (link na bio)\n\n#gestaodeportfolio #pmo #gestaodeprojetos #priorizacao #governanca #lideranca #rice #moscow",
    "midia": [
@@ -1431,7 +1431,11 @@
     "midia/d23-2026-11-24-05.jpg",
     "midia/d23-2026-11-24-06.jpg"
    ],
-   "postizId": "cmvr2i1d537sep71cz9xxtp6s"
+   "postizId": "cmvr2i1d537sep71cz9xxtp6s",
+   "publicadoEm": "2026-11-24T10:47:22.056Z",
+   "midiaId": "17958500346034600",
+   "link": "https://www.instagram.com/p/DgHxkAMG5Gz/",
+   "erro": null
   },
   {
    "id": "s20",
