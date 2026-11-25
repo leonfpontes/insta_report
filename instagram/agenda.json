@@ -1442,13 +1442,17 @@
    "conta": "pontes_brain",
    "quando": "2026-11-25T07:30:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Quer virar PM? Não comece pelo curso.",
    "midia": [
     "midia/stories/s20-2026-11-25-info.jpg"
    ],
    "nota": "Sai automático pelo publicador.",
-   "legenda": "Bom dia · transição\n\nQuer virar PM? Não comece pelo curso.\n\nComece por um problema real da sua área: a pergunta que mais se repete, a planilha manual, o chamado que sempre volta.\n\nÀ noite tem o passo a passo.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)"
+   "legenda": "Bom dia · transição\n\nQuer virar PM? Não comece pelo curso.\n\nComece por um problema real da sua área: a pergunta que mais se repete, a planilha manual, o chamado que sempre volta.\n\nÀ noite tem o passo a passo.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)",
+   "publicadoEm": "2026-11-25T10:38:01.391Z",
+   "midiaId": "17959910133267326",
+   "link": "https://www.instagram.com/stories/pontes_brain/4038133637397110025",
+   "erro": null
   },
   {
    "id": "d24",
