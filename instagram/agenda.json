@@ -2770,13 +2770,17 @@
    "conta": "GiraHub",
    "quando": "2026-11-25T08:00:00-03:00",
    "formato": "post",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Post 25/11 — Logunã e o Tempo",
    "legenda": "Oyá Logunã, a senhora do Tempo. ⏳\n\nEm muitas casas de Umbanda, Logunã é a Orixá do Tempo e da fé, lembrada pela espiral que vai e volta. Ela ensina que tudo tem a sua hora e que nem tudo o que demora está perdido. Em muitas casas, ela é estudada como Orixá distinta de Iansã.\n\nOlha o Tempo, minha mãe! Manda pra alguém que está esperando a hora certa.\n\n🌐 girahub.com.br (link na bio)\n\n#Logunã #Orixás #Umbanda",
    "midia": [
     "midia/girahub/gh-1125-0800-01.jpg"
    ],
-   "nota": "Aprovado pelo Leonardo no Trello: https://trello.com/c/EpVlpiYx"
+   "nota": "Aprovado pelo Leonardo no Trello: https://trello.com/c/EpVlpiYx",
+   "publicadoEm": "2026-11-25T11:12:29.615Z",
+   "midiaId": "18102803018420608",
+   "link": "https://www.instagram.com/p/DgKZO0Ckbvk/",
+   "erro": null
   },
   {
    "id": "gh-1126-0800",
