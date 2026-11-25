@@ -1476,13 +1476,17 @@
    "conta": "pontes_brain",
    "quando": "2026-11-25T20:30:00-03:00",
    "formato": "story-video",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Leo explica",
    "midia": [
     "midia/stories/story-s28-2026-11-25.mp4"
    ],
    "nota": "Sai automático e sem som. Depois fixe nos Destaques como \"Mentoria\".",
-   "legenda": "Vagas fundador: Mentoria e diagnóstico, vagas fundador.\n\nQuer ir além do conteúdo?\nMentoria 1:1 com 5 vagas fundador.\nDiagnóstico de PMO com 3 vagas. Chama no direct!\n\nLink na bio"
+   "legenda": "Vagas fundador: Mentoria e diagnóstico, vagas fundador.\n\nQuer ir além do conteúdo?\nMentoria 1:1 com 5 vagas fundador.\nDiagnóstico de PMO com 3 vagas. Chama no direct!\n\nLink na bio",
+   "publicadoEm": "2026-11-25T23:36:46.437Z",
+   "midiaId": "17959442799323001",
+   "link": "https://www.instagram.com/stories/pontes_brain/4038525448366720822",
+   "erro": null
   },
   {
    "id": "s21",
