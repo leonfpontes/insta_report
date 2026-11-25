@@ -3034,6 +3034,81 @@
    "midiaId": "18107735858370491",
    "link": "https://www.instagram.com/p/DgImPzDmaBN/",
    "erro": null
+  },
+  {
+   "id": "gh-1126-1900",
+   "conta": "GiraHub",
+   "quando": "2026-11-26T19:00:00-03:00",
+   "formato": "carrossel",
+   "status": "agendado",
+   "titulo": "Carrossel 26/11 — Checklist da gira cheia",
+   "legenda": "Gira cheia pede organização antes de a porta abrir.\n\nEm semana de festa, a casa recebe mais gente do que o normal, e é na véspera que se decide se o dia vai correr em paz ou na correria. Juntamos 7 pontos que as casas mais organizadas acertam antes de começar:\n\n1. Materiais conferidos na véspera\n2. Ordem de atendimento combinada\n3. Recepção com função definida\n4. Corrente avisada com antecedência\n5. Caixa anotado no mesmo dia\n6. Acolhimento para quem espera\n7. Uma conversa curta depois da gira\n\nSalve para consultar na próxima gira cheia e envie para quem cuida da recepção da sua casa.\n\nE na sua casa, o que não pode faltar num dia de festa? Conta aqui nos comentários.\n\n#terreirodeumbanda #gestaodeterreiro #umbanda",
+   "midia": [
+    "midia/girahub/gh-1126-1900-01.jpg",
+    "midia/girahub/gh-1126-1900-02.jpg",
+    "midia/girahub/gh-1126-1900-03.jpg",
+    "midia/girahub/gh-1126-1900-04.jpg",
+    "midia/girahub/gh-1126-1900-05.jpg",
+    "midia/girahub/gh-1126-1900-06.jpg",
+    "midia/girahub/gh-1126-1900-07.jpg",
+    "midia/girahub/gh-1126-1900-08.jpg",
+    "midia/girahub/gh-1126-1900-09.jpg"
+   ],
+   "nota": "Aprovado pelo Leonardo no Trello (W46 1/4, era 10/11; reagendado no próximo horário livre): https://trello.com/c/6af1ce9138cf86846b62dc09"
+  },
+  {
+   "id": "gh-1127-1900",
+   "conta": "GiraHub",
+   "quando": "2026-11-27T19:00:00-03:00",
+   "formato": "carrossel",
+   "status": "agendado",
+   "titulo": "Carrossel 27/11 — Depois da festa: estoque e caixa",
+   "legenda": "Estoque e caixa do terreiro fechados no mesmo dia da festa.\n\nDepois de uma gira cheia ficam duas perguntas: o que precisa repor e quanto entrou e saiu. No GiraHub as duas respostas cabem em dois PDFs:\n\n· a lista do que repor, com itens zerados, negativos e abaixo do mínimo;\n· o fluxo de caixa do mês, com cada lançamento recebido e pago.\n\nE o financeiro por categoria mostra para onde foi o dinheiro da festa, o que facilita prestar contas para a casa.\n\nSalve para o próximo fechamento e mostre para quem cuida do caixa. Conheça o GiraHub pelo link na bio.\n\n#gestaodeterreiro #terreirodeumbanda #financeirodoterreiro",
+   "midia": [
+    "midia/girahub/gh-1127-1900-01.jpg",
+    "midia/girahub/gh-1127-1900-02.jpg",
+    "midia/girahub/gh-1127-1900-03.jpg",
+    "midia/girahub/gh-1127-1900-04.jpg",
+    "midia/girahub/gh-1127-1900-05.jpg",
+    "midia/girahub/gh-1127-1900-06.jpg"
+   ],
+   "nota": "Aprovado pelo Leonardo no Trello (W46 3/4, era 12/11; reagendado no próximo horário livre): https://trello.com/c/6af1ce93b5c3d09f9bdd9c01"
+  },
+  {
+   "id": "gh-1128-1800",
+   "conta": "GiraHub",
+   "quando": "2026-11-28T18:00:00-03:00",
+   "formato": "story",
+   "status": "manual",
+   "titulo": "Stories 28/11 — Gira cheia: enquete e caixinha (1/3)",
+   "midia": [
+    "midia/girahub/gh-1128-1800-01.jpg"
+   ],
+   "nota": "Tela 1 de 3: enquete \"Até 50 / 50 a 150 / Mais de 150\" no espaço tracejado. Publicar à mão no app, nesta ordem, pondo a figurinha na hora. Respostas viram pauta, sem expor nome de casa ou pessoa. W46 4/4, era 13/11: https://trello.com/c/6af1ce95f975c0bd5716dd5b"
+  },
+  {
+   "id": "gh-1128-1800b",
+   "conta": "GiraHub",
+   "quando": "2026-11-28T18:00:00-03:00",
+   "formato": "story",
+   "status": "manual",
+   "titulo": "Stories 28/11 — Gira cheia: enquete e caixinha (2/3)",
+   "midia": [
+    "midia/girahub/gh-1128-1800b-01.jpg"
+   ],
+   "nota": "Tela 2 de 3: caixinha \"Conta aqui\" no espaço tracejado. Publicar à mão no app, nesta ordem, pondo a figurinha na hora. Respostas viram pauta, sem expor nome de casa ou pessoa. W46 4/4, era 13/11: https://trello.com/c/6af1ce95f975c0bd5716dd5b"
+  },
+  {
+   "id": "gh-1128-1800c",
+   "conta": "GiraHub",
+   "quando": "2026-11-28T18:00:00-03:00",
+   "formato": "story",
+   "status": "manual",
+   "titulo": "Stories 28/11 — Gira cheia: enquete e caixinha (3/3)",
+   "midia": [
+    "midia/girahub/gh-1128-1800c-01.jpg"
+   ],
+   "nota": "Tela 3 de 3: sem figurinha. Publicar à mão no app, nesta ordem, pondo a figurinha na hora. Respostas viram pauta, sem expor nome de casa ou pessoa. W46 4/4, era 13/11: https://trello.com/c/6af1ce95f975c0bd5716dd5b"
   }
  ]
 }
