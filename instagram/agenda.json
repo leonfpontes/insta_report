@@ -3113,6 +3113,54 @@
     "midia/girahub/gh-1128-1800c-01.jpg"
    ],
    "nota": "Tela 3 de 3: sem figurinha. Publicar à mão no app, nesta ordem, pondo a figurinha na hora. Respostas viram pauta, sem expor nome de casa ou pessoa. W46 4/4, era 13/11: https://trello.com/c/6af1ce95f975c0bd5716dd5b"
+  },
+  {
+   "id": "lp-1125-2020",
+   "conta": "leopontesrp",
+   "quando": "2026-11-25T20:20:00-03:00",
+   "formato": "carrossel",
+   "status": "agendado",
+   "titulo": "Luiza em campo (futebol, #GoBlues)",
+   "legenda": "Tem orgulho que não cabe no peito.\n\nFilha, o placar nem é o importante aqui. O jeito que você joga fica pra sempre. E eu sigo aqui na torcida, aprendendo junto com você.\n\n@luiza_tp14 ⚽💗\n\n#futebolfeminino #wsa #meninasnofutebol #lugardemeninaeondeelaquiser #orgulhodepai #filhaatleta #paidemenina",
+   "midia": [
+    "midia/leopontesrp/lp-1125-2020-01.jpg",
+    "midia/leopontesrp/lp-1125-2020-02.jpg",
+    "midia/leopontesrp/lp-1125-2020-03.jpg",
+    "midia/leopontesrp/lp-1125-2020-04.jpg",
+    "midia/leopontesrp/lp-1125-2020-05.jpg"
+   ],
+   "marcacoes": [
+    {
+     "usuario": "luiza_tp14",
+     "foto": 1,
+     "x": 0.52,
+     "y": 0.35
+    },
+    {
+     "usuario": "luiza_tp14",
+     "foto": 2,
+     "x": 0.43,
+     "y": 0.38
+    },
+    {
+     "usuario": "luiza_tp14",
+     "foto": 3,
+     "x": 0.56,
+     "y": 0.35
+    },
+    {
+     "usuario": "luiza_tp14",
+     "foto": 4,
+     "x": 0.56,
+     "y": 0.34
+    },
+    {
+     "usuario": "luiza_tp14",
+     "foto": 5,
+     "x": 0.59,
+     "y": 0.34
+    }
+   ]
   }
  ]
 }
