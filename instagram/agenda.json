@@ -1510,7 +1510,7 @@
    "conta": "pontes_brain",
    "quando": "2026-11-26T12:15:00-03:00",
    "formato": "carrossel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Todo mundo quer IA no PMO. Pouca gente tem a base para ela funcionar.",
    "legenda": "Todo mundo quer IA no PMO. Pouca gente tem a base para ela funcionar.\n\nAntes de comprar ferramenta: dados num lugar só, status padronizado, critérios escritos, dono da governança e um caso de uso pequeno.\n\nQuantos você marcou de 0 a 5? 👇\n\n👉 Mentoria 1:1 para PMs, POs e líderes de PMO: leopontes.com.br/mentoria-produto (link na bio)\n\n#gestaodeportfolio #pmo #gestaodeprojetos #priorizacao #governanca #lideranca #ia #inteligenciaartificial",
    "midia": [
@@ -1522,7 +1522,11 @@
     "midia/d25-2026-11-26-06.jpg",
     "midia/d25-2026-11-26-07.jpg"
    ],
-   "postizId": "cmvr2ia393l54pi1cmnwkabyf"
+   "postizId": "cmvr2ia393l54pi1cmnwkabyf",
+   "publicadoEm": "2026-11-26T15:26:08.364Z",
+   "midiaId": "18115769783210599",
+   "link": "https://www.instagram.com/p/DgNbDcylVk6/",
+   "erro": null
   },
   {
    "id": "s22",
