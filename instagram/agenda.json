@@ -1493,13 +1493,17 @@
    "conta": "pontes_brain",
    "quando": "2026-11-26T07:30:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "IA no PMO precisa de base.",
    "midia": [
     "midia/stories/s21-2026-11-26-info.jpg"
    ],
    "nota": "Sai automático pelo publicador.",
-   "legenda": "Bom dia · IA no PMO\n\nIA no PMO precisa de base.\n\nDados num lugar só, status padronizado, critérios escritos, dono da governança e um caso de uso pequeno.\n\nChecklist no feed.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)"
+   "legenda": "Bom dia · IA no PMO\n\nIA no PMO precisa de base.\n\nDados num lugar só, status padronizado, critérios escritos, dono da governança e um caso de uso pequeno.\n\nChecklist no feed.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)",
+   "publicadoEm": "2026-11-26T10:37:52.447Z",
+   "midiaId": "18182112940385903",
+   "link": "https://www.instagram.com/stories/pontes_brain/4038858343150163514",
+   "erro": null
   },
   {
    "id": "d25",
