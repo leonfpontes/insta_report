@@ -2799,13 +2799,17 @@
    "conta": "GiraHub",
    "quando": "2026-11-26T08:00:00-03:00",
    "formato": "post",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Post 26/11 — Omolu e a cura",
    "legenda": "Omolu é ligado à cura. 🤍\n\nMuita gente associa Omolu só ao cemitério. Mas, na tradição iorubá, ele é ligado à medicina, à saúde e à terra. Coberto de palha, ele guarda um mistério que não precisa ser mostrado para ser respeitado.\n\nAtotô! Manda pra alguém que está cuidando da saúde.\n\n🌐 girahub.com.br (link na bio)\n\n#Omolu #Orixás #Umbanda",
    "midia": [
     "midia/girahub/gh-1126-0800-01.jpg"
    ],
-   "nota": "Aprovado pelo Leonardo no Trello: https://trello.com/c/U8Qxs0Gm"
+   "nota": "Aprovado pelo Leonardo no Trello: https://trello.com/c/U8Qxs0Gm",
+   "publicadoEm": "2026-11-26T11:12:38.459Z",
+   "midiaId": "18104903849555671",
+   "link": "https://www.instagram.com/p/DgM-C1ekTxH/",
+   "erro": null
   },
   {
    "id": "gh-1127-0800",
