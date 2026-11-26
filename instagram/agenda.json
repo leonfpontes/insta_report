@@ -3060,7 +3060,7 @@
    "conta": "GiraHub",
    "quando": "2026-11-26T19:00:00-03:00",
    "formato": "carrossel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Carrossel 26/11 — Checklist da gira cheia",
    "legenda": "Gira cheia pede organização antes de a porta abrir.\n\nEm semana de festa, a casa recebe mais gente do que o normal, e é na véspera que se decide se o dia vai correr em paz ou na correria. Juntamos 7 pontos que as casas mais organizadas acertam antes de começar:\n\n1. Materiais conferidos na véspera\n2. Ordem de atendimento combinada\n3. Recepção com função definida\n4. Corrente avisada com antecedência\n5. Caixa anotado no mesmo dia\n6. Acolhimento para quem espera\n7. Uma conversa curta depois da gira\n\nSalve para consultar na próxima gira cheia e envie para quem cuida da recepção da sua casa.\n\nE na sua casa, o que não pode faltar num dia de festa? Conta aqui nos comentários.\n\n#terreirodeumbanda #gestaodeterreiro #umbanda",
    "midia": [
@@ -3074,7 +3074,11 @@
     "midia/girahub/gh-1126-1900-08.jpg",
     "midia/girahub/gh-1126-1900-09.jpg"
    ],
-   "nota": "Aprovado pelo Leonardo no Trello (W46 1/4, era 10/11; reagendado no próximo horário livre): https://trello.com/c/6af1ce9138cf86846b62dc09"
+   "nota": "Aprovado pelo Leonardo no Trello (W46 1/4, era 10/11; reagendado no próximo horário livre): https://trello.com/c/6af1ce9138cf86846b62dc09",
+   "publicadoEm": "2026-11-26T22:11:58.814Z",
+   "midiaId": "18096994676280797",
+   "link": "https://www.instagram.com/p/DgOJf-OlOYb/",
+   "erro": null
   },
   {
    "id": "gh-1127-1900",
