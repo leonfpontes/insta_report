@@ -1557,8 +1557,8 @@
     "midia/r26-2026-11-27.mp4"
    ],
    "capa": "midia/r26-2026-11-27-capa.jpg",
-   "tentativas": 1,
-   "erro": "container 17947929024368912 ficou ERROR"
+   "tentativas": 2,
+   "erro": "container 17947932915368912 ficou ERROR"
   },
   {
    "id": "s23",
@@ -3106,7 +3106,9 @@
     "midia/girahub/gh-1127-1900-05.jpg",
     "midia/girahub/gh-1127-1900-06.jpg"
    ],
-   "nota": "Aprovado pelo Leonardo no Trello (W46 3/4, era 12/11; reagendado no próximo horário livre): https://trello.com/c/6af1ce93b5c3d09f9bdd9c01"
+   "nota": "Aprovado pelo Leonardo no Trello (W46 3/4, era 12/11; reagendado no próximo horário livre): https://trello.com/c/6af1ce93b5c3d09f9bdd9c01",
+   "tentativas": 1,
+   "erro": "/me/media: Only photo or video can be accepted as media type. (The media could not be fetched from this URI: https://instagram.leopontes.com.br/m/601bde460f54a189f02f0ce63eb07b1a84f0e443/midia/girahub/gh-1127-1900-01.jpg.Please check the limitations section in our development document for more information: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating)"
   },
   {
    "id": "gh-1128-1800",
