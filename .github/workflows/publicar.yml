@@ -1,6 +1,6 @@
 name: Publicar
 
-# A cada 10 minutos publica o que chegou na hora em instagram/agenda.json (scripts/publicar.mjs)
+# De hora em hora (minuto 2) publica o que chegou na hora em instagram/agenda.json (scripts/publicar.mjs)
 # e grava o resultado de volta na main (commit "[instagram]", que a Vercel ignora). O botão
 # "Publicar agora" do painel dispara este workflow com o id do post.
 # Segredos: IG_TOKEN_PONTES_BRAIN, IG_TOKEN_GIRAHUB, IG_TOKEN_LEOPONTESRP, RESEND_API_KEY, ALERTA_EMAIL.
@@ -8,7 +8,8 @@ name: Publicar
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # De hora em hora desde 27/11/2026 (repositório privado: cabe nos minutos grátis do Actions).
+    - cron: "2 * * * *"
   # Mesmo que o botão do painel, quando o token da Vercel não tem permissão de Actions (api/_lib.js).
   repository_dispatch:
     types: [publicar]

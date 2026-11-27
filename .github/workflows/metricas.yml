@@ -6,7 +6,8 @@ name: Métricas
 
 on:
   schedule:
-    - cron: "7 * * * *"
+    # A cada 3 horas desde 27/11/2026 (repositório privado: minutos do Actions).
+    - cron: "17 */3 * * *"
   workflow_dispatch:
   # Mesmo que o botão do painel, quando o token da Vercel não tem permissão de Actions (api/_lib.js).
   repository_dispatch:
