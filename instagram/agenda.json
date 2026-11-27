@@ -2824,13 +2824,17 @@
    "conta": "GiraHub",
    "quando": "2026-11-27T08:00:00-03:00",
    "formato": "post",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Post 27/11 — Obá e o conhecimento",
    "legenda": "Obá, a senhora do conhecimento e da terra fértil. 🌱\n\nEm muitas casas, Obá é estudada no sentido do Conhecimento, ao lado de Oxóssi. Ela é a terra fértil que permite que a semente cresça: antes de colher, é preciso conhecer e preparar o chão.\n\nAkirô Obá Yê! Manda pra alguém que está estudando e plantando o próprio caminho.\n\n🌐 girahub.com.br (link na bio)\n\n#Obá #Orixás #Umbanda",
    "midia": [
     "midia/girahub/gh-1127-0800-01.jpg"
    ],
-   "nota": "Aprovado pelo Leonardo no Trello: https://trello.com/c/uxQJ3gq8"
+   "nota": "Aprovado pelo Leonardo no Trello: https://trello.com/c/uxQJ3gq8",
+   "publicadoEm": "2026-11-27T11:11:45.728Z",
+   "midiaId": "18084721535582080",
+   "link": "https://www.instagram.com/p/DgPivGioBmJ/",
+   "erro": null
   },
   {
    "id": "gh-1128-0800",
