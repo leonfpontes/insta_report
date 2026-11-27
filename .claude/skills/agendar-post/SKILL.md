@@ -84,7 +84,7 @@ Story com sticker, enquete, link ou música a API não aceita: vai como `manual`
 
 | Situação | O que acontece |
 | --- | --- |
-| Chegou a hora | Sai na primeira rodada depois de `quando` (até 10 min, às vezes mais) |
+| Chegou a hora | Sai na primeira rodada depois de `quando`: a publicação roda de hora em hora, no minuto 2 (desde 27/11/2026). Prefira horário cheio (HH:00) para sair na hora; um post às 19:30 só sai por volta das 20:02 |
 | Erro da API | Tenta de novo na rodada seguinte, até 3 vezes; na 3ª vira `falhou` e manda e-mail |
 | Passou de 6 h sem sair | `falhou` sem tentar, para não soltar post fora de hora |
 | Legenda já está no perfil | Não posta de novo; só grava o link |
