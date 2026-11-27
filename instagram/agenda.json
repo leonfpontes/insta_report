@@ -1533,13 +1533,17 @@
    "conta": "pontes_brain",
    "quando": "2026-11-27T07:30:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "PMP vale a pena? Depende.",
    "midia": [
     "midia/stories/s22-2026-11-27-info.jpg"
    ],
    "nota": "Sai automático pelo publicador.",
-   "legenda": "Leo responde\n\nPMP vale a pena? Depende.\n\nAjuda quem mira setor público, grandes empresas e consultorias. Não resolve sozinha falta de experiência em priorizar e medir.\n\nReel hoje às 18h30.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)"
+   "legenda": "Leo responde\n\nPMP vale a pena? Depende.\n\nAjuda quem mira setor público, grandes empresas e consultorias. Não resolve sozinha falta de experiência em priorizar e medir.\n\nReel hoje às 18h30.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)",
+   "publicadoEm": "2026-11-27T10:37:13.199Z",
+   "midiaId": "18154602418554489",
+   "link": "https://www.instagram.com/stories/pontes_brain/4039582807227786374",
+   "erro": null
   },
   {
    "id": "d26",
