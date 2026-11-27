@@ -1556,7 +1556,9 @@
    "midia": [
     "midia/r26-2026-11-27.mp4"
    ],
-   "capa": "midia/r26-2026-11-27-capa.jpg"
+   "capa": "midia/r26-2026-11-27-capa.jpg",
+   "tentativas": 1,
+   "erro": "container 17947929024368912 ficou ERROR"
   },
   {
    "id": "s23",
