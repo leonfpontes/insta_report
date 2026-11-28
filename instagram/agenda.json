@@ -1587,8 +1587,8 @@
     "midia/d27-2026-11-28.jpg"
    ],
    "postizId": "cmvr1m8vp3j0jpi1cy2rlrt33",
-   "tentativas": 1,
-   "erro": "/me/media: Only photo or video can be accepted as media type. (The media could not be fetched from this URI: https://instagram.leopontes.com.br/m/06b2aede018089b831bb006041d688d1eceb2d16/midia/d27-2026-11-28.jpg.Please check the limitations section in our development document for more information: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating)"
+   "tentativas": 2,
+   "erro": "/me/media: Only photo or video can be accepted as media type. (The media could not be fetched from this URI: https://instagram.leopontes.com.br/m/7edfa6fde39cb4ee48a753a6ddf54aff23d123f5/midia/d27-2026-11-28.jpg.Please check the limitations section in our development document for more information: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating)"
   },
   {
    "id": "s24",
