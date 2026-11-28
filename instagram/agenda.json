@@ -3095,7 +3095,7 @@
    "conta": "GiraHub",
    "quando": "2026-11-27T19:00:00-03:00",
    "formato": "carrossel",
-   "status": "agendado",
+   "status": "falhou",
    "titulo": "Carrossel 27/11 — Depois da festa: estoque e caixa",
    "legenda": "Estoque e caixa do terreiro fechados no mesmo dia da festa.\n\nDepois de uma gira cheia ficam duas perguntas: o que precisa repor e quanto entrou e saiu. No GiraHub as duas respostas cabem em dois PDFs:\n\n· a lista do que repor, com itens zerados, negativos e abaixo do mínimo;\n· o fluxo de caixa do mês, com cada lançamento recebido e pago.\n\nE o financeiro por categoria mostra para onde foi o dinheiro da festa, o que facilita prestar contas para a casa.\n\nSalve para o próximo fechamento e mostre para quem cuida do caixa. Conheça o GiraHub pelo link na bio.\n\n#gestaodeterreiro #terreirodeumbanda #financeirodoterreiro",
    "midia": [
@@ -3107,8 +3107,8 @@
     "midia/girahub/gh-1127-1900-06.jpg"
    ],
    "nota": "Aprovado pelo Leonardo no Trello (W46 3/4, era 12/11; reagendado no próximo horário livre): https://trello.com/c/6af1ce93b5c3d09f9bdd9c01",
-   "tentativas": 2,
-   "erro": "/me/media: Only photo or video can be accepted as media type. (The media could not be fetched from this URI: https://instagram.leopontes.com.br/m/07f3d53a1f32553bbefeee1458f3dc6ad8780be8/midia/girahub/gh-1127-1900-01.jpg.Please check the limitations section in our development document for more information: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating)"
+   "tentativas": 3,
+   "erro": "/me/media: Only photo or video can be accepted as media type. (The media could not be fetched from this URI: https://cdn.jsdelivr.net/gh/leonfpontes/insta_report@ea34dbe20ea54c846edc8541f6d63610de8e6cb6/instagram/midia/girahub/gh-1127-1900-01.jpg.Please check the limitations section in our development document for more information: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating)"
   },
   {
    "id": "gh-1128-1800",
