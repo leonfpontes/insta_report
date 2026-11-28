@@ -1586,7 +1586,9 @@
    "midia": [
     "midia/d27-2026-11-28.jpg"
    ],
-   "postizId": "cmvr1m8vp3j0jpi1cy2rlrt33"
+   "postizId": "cmvr1m8vp3j0jpi1cy2rlrt33",
+   "tentativas": 1,
+   "erro": "/me/media: Only photo or video can be accepted as media type. (The media could not be fetched from this URI: https://instagram.leopontes.com.br/m/06b2aede018089b831bb006041d688d1eceb2d16/midia/d27-2026-11-28.jpg.Please check the limitations section in our development document for more information: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating)"
   },
   {
    "id": "s24",
@@ -2845,15 +2847,15 @@
    "conta": "GiraHub",
    "quando": "2026-11-28T08:00:00-03:00",
    "formato": "post",
-   "status": "agendado",
+   "status": "falhou",
    "titulo": "Post 28/11 — Boiadeiro: conduz e traz de volta",
    "legenda": "O Boiadeiro conduz e traz de volta. 🤠\n\nNas casas, a corda é um dos elementos mais ligados ao Boiadeiro: ela laça, conduz e traz de volta quem se perdeu no caminho. É uma linha de trabalho firme, que atua no tempo da travessia.\n\nCada casa tem o seu fundamento. Manda pra alguém que está precisando de rumo.\n\n🌐 girahub.com.br (link na bio)\n\n#Boiadeiro #Umbanda #CulturaDeTerreiro",
    "midia": [
     "midia/girahub/gh-1128-0800-01.jpg"
    ],
    "nota": "Aprovado pelo Leonardo no Trello: https://trello.com/c/JJVxXjZr",
-   "tentativas": 2,
-   "erro": "/me/media: Only photo or video can be accepted as media type. (The media could not be fetched from this URI: https://instagram.leopontes.com.br/m/9a190c43d77a7c7906e9bb9c26ce4ff6539e3688/midia/girahub/gh-1128-0800-01.jpg.Please check the limitations section in our development document for more information: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating)"
+   "tentativas": 3,
+   "erro": "/me/media: Only photo or video can be accepted as media type. (The media could not be fetched from this URI: https://cdn.jsdelivr.net/gh/leonfpontes/insta_report@06b2aede018089b831bb006041d688d1eceb2d16/instagram/midia/girahub/gh-1128-0800-01.jpg.Please check the limitations section in our development document for more information: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating)"
   },
   {
    "id": "gh-1129-0800",
