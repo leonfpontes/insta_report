@@ -1580,15 +1580,15 @@
    "conta": "pontes_brain",
    "quando": "2026-11-28T10:00:00-03:00",
    "formato": "post",
-   "status": "agendado",
+   "status": "falhou",
    "titulo": "O go-live é o meio do caminho. O fim é quando você confere se o benefício prometido aparec",
    "legenda": "O go-live é o meio do caminho. O fim é quando você confere se o benefício prometido apareceu.\n\nQuando foi a última vez que você mediu algo 90 dias depois de entregar? 👇\n\n👉 Mentoria 1:1 para PMs, POs e líderes de PMO: leopontes.com.br/mentoria-produto (link na bio)\n\n#gestaodeprojetos #produtodigital #metricas #pdca",
    "midia": [
     "midia/d27-2026-11-28.jpg"
    ],
    "postizId": "cmvr1m8vp3j0jpi1cy2rlrt33",
-   "tentativas": 2,
-   "erro": "/me/media: Only photo or video can be accepted as media type. (The media could not be fetched from this URI: https://instagram.leopontes.com.br/m/7edfa6fde39cb4ee48a753a6ddf54aff23d123f5/midia/d27-2026-11-28.jpg.Please check the limitations section in our development document for more information: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating)"
+   "tentativas": 3,
+   "erro": "/me/media: Only photo or video can be accepted as media type. (The media could not be fetched from this URI: https://cdn.jsdelivr.net/gh/leonfpontes/insta_report@b86af2a77717796c7ac334c6048474768c93b68c/instagram/midia/d27-2026-11-28.jpg.Please check the limitations section in our development document for more information: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating)"
   },
   {
    "id": "s24",
