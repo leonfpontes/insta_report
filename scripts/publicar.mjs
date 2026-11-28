@@ -13,11 +13,13 @@
  *   "falhou" com o motivo, para não soltar post atrasado de dias.
  * - Até 3 tentativas por post; na terceira falha, e-mail de alerta (Resend, como o monitor de
  *   disponibilidade).
- * - Imagens precisam estar numa URL pública em JPEG: usamos o arquivo do próprio repositório
- *   (jsDelivr no commit da rodada), então a mídia tem de estar commitada na main antes da hora.
+ * - Imagens precisam estar numa URL pública em JPEG: o /m/ do painel (api/midia.js) lê o arquivo
+ *   do repositório privado no commit da rodada, então a mídia tem de estar commitada na main
+ *   antes da hora. Vídeos vão direto ao Instagram pelo envio retomável (rupload.facebook.com),
+ *   lidos do repositório com o GITHUB_TOKEN do Actions, sem depender de URL pública.
  *
  * Variáveis: IG_TOKEN_<CONTA> (ex.: IG_TOKEN_PONTES_BRAIN), RESEND_API_KEY, ALERTA_EMAIL,
- * MIDIA_BASE (padrão: raw da main), AGORA (ISO, só para teste), SOMENTE (id de um post para
+ * GITHUB_TOKEN (Actions; para ler os vídeos), MIDIA_BASE (padrão: /m/ do painel no commit), AGORA (ISO, só para teste), SOMENTE (id de um post para
  * publicar já, ignorando a hora), SIMULAR=1 (não chama a API, só mostra o que faria),
  * VERIFICAR=1 (só confere o token de cada conta na API e a cota de publicação; não publica),
  * TESTAR_ALERTA=1 (só manda um e-mail de teste para ALERTA_EMAIL; não publica).
@@ -27,15 +29,13 @@ import path from "node:path";
 import { enviarAlerta } from "./alerta.mjs";
 
 const AGENDA = process.env.AGENDA_ARQUIVO ?? "instagram/agenda.json";
-// Mídia no commit exato da rodada, que nunca fica presa em cache velho. A principal é o /m/ do
-// painel (vercel.json): busca no raw do GitHub e devolve o tipo certo (video/mp4, image/jpeg).
-// A reserva é o jsDelivr, usado na última tentativa; ele recusa às vezes repositório acima de 50 MB.
+// Mídia no commit exato da rodada, que nunca fica presa em cache velho, pelo /m/ do painel
+// (vercel.json → api/midia.js). Desde 27/11/2026 o repositório é privado: o raw do GitHub e o
+// jsDelivr respondem 404 e deixaram de servir.
 const REPO = process.env.GITHUB_REPOSITORY ?? "leonfpontes/insta_report";
 const SITE = process.env.SITE_URL ?? "https://instagram.leopontes.com.br";
-const BASES = process.env.GITHUB_SHA
-  ? [`${SITE}/m/${process.env.GITHUB_SHA}/`, `https://cdn.jsdelivr.net/gh/${REPO}@${process.env.GITHUB_SHA}/instagram/`]
-  : [`https://raw.githubusercontent.com/${REPO}/main/instagram/`];
-let MIDIA_BASE = process.env.MIDIA_BASE ?? BASES[0];
+const REF = process.env.GITHUB_SHA ?? "main";
+const MIDIA_BASE = process.env.MIDIA_BASE ?? `${SITE}/m/${REF}/`;
 const GRAPH = "https://graph.instagram.com/v23.0";
 const JANELA_HORAS = Number(process.env.JANELA_HORAS ?? 6);
 const MAX_TENTATIVAS = 3;
@@ -93,10 +93,52 @@ async function aguardarContainer(id, token) {
 }
 
 const ehVideo = (arquivo) => /\.(mp4|mov)$/i.test(arquivo);
-const urlMidia = (arquivo) => MIDIA_BASE + arquivo.split("/").map(encodeURIComponent).join("/");
+const caminhoUrl = (arquivo) => arquivo.split("/").map(encodeURIComponent).join("/");
+const urlMidia = (arquivo) => MIDIA_BASE + caminhoUrl(arquivo);
 
+/** Imagem vai por URL pública; vídeo, pelo envio retomável (o arquivo sobe depois do container). */
 function midiaParams(arquivo) {
-  return ehVideo(arquivo) ? { video_url: urlMidia(arquivo) } : { image_url: urlMidia(arquivo) };
+  return ehVideo(arquivo) ? { upload_type: "resumable" } : { image_url: urlMidia(arquivo) };
+}
+
+/** Bytes de um arquivo de instagram/: do disco, se estiver lá; senão, do repositório no commit da rodada. */
+export async function lerArquivo(arquivo) {
+  const local = path.join(path.dirname(AGENDA), arquivo);
+  if (fs.existsSync(local)) return fs.readFileSync(local);
+  if (!process.env.GITHUB_TOKEN) throw new Error(`não achei ${arquivo} no disco e falta GITHUB_TOKEN para baixar`);
+  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/instagram/${caminhoUrl(arquivo)}?ref=${REF}`, {
+    headers: {
+      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      Accept: "application/vnd.github.raw",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "insta_report",
+    },
+    signal: AbortSignal.timeout(120_000),
+  });
+  if (!r.ok) throw new Error(`GitHub ${r.status} ao ler ${arquivo}`);
+  return Buffer.from(await r.arrayBuffer());
+}
+
+/** Envio retomável: manda os bytes do vídeo para o container criado com upload_type=resumable. */
+async function enviarVideo(container, arquivo, token) {
+  const bytes = await lerArquivo(arquivo);
+  const destino = container.uri ?? `https://rupload.facebook.com/ig-api-upload/v23.0/${container.id}`;
+  const r = await fetch(destino, {
+    method: "POST",
+    headers: { Authorization: `OAuth ${token}`, offset: "0", file_size: String(bytes.length) },
+    body: bytes,
+    signal: AbortSignal.timeout(300_000),
+  });
+  const json = await r.json().catch(() => ({}));
+  if (!r.ok || json.success === false || json.error)
+    throw new Error(`envio do vídeo ${arquivo}: ${json.error?.message ?? json.debug_info?.message ?? "HTTP " + r.status}`);
+}
+
+/** Cria um container; se for vídeo, sobe o arquivo em seguida. */
+async function criar(params, arquivo, token) {
+  const container = await api("POST", "/me/media", params, token);
+  if (ehVideo(arquivo)) await enviarVideo(container, arquivo, token);
+  return container;
 }
 
 /** Marcações da foto de índice `i` (0 = primeira), no formato de `user_tags` da API. Reel vai sem posição. */
@@ -108,16 +150,19 @@ function userTags(post, i, reel) {
 }
 
 /** Cria o container de uma imagem ou reel com as marcações; se a API recusar, cria sem elas para o post não falhar. */
-async function criarComMarcacao(params, post, i, token) {
+async function criarComMarcacao(params, arquivo, post, i, token) {
   const reel = params.media_type === "REELS";
   const tags = params.image_url || reel ? userTags(post, i, reel) : null;
-  if (!tags) return api("POST", "/me/media", params, token);
+  if (!tags) return criar(params, arquivo, token);
+  let container;
   try {
-    return await api("POST", "/me/media", { ...params, user_tags: tags }, token);
+    container = await api("POST", "/me/media", { ...params, user_tags: tags }, token);
   } catch (e) {
     console.log(`${post.id}: marcação da foto ${i + 1} recusada (${e.message}); segue sem ela`);
-    return api("POST", "/me/media", params, token);
+    return criar(params, arquivo, token);
   }
+  if (ehVideo(arquivo)) await enviarVideo(container, arquivo, token);
+  return container;
 }
 
 /** Cria os containers do formato do post e devolve o id do container final. */
@@ -127,20 +172,20 @@ async function montar(post, token) {
   // Collab: convite para até 3 contas; o post só aparece no perfil delas depois do aceite.
   const colab = post.colaboradores?.length ? { collaborators: JSON.stringify(post.colaboradores) } : {};
   if (post.formato === "story" || post.formato === "story-video") {
-    return (await api("POST", "/me/media", { media_type: "STORIES", ...midiaParams(arquivos[0]) }, token)).id;
+    return (await criar({ media_type: "STORIES", ...midiaParams(arquivos[0]) }, arquivos[0], token)).id;
   }
   if (post.formato === "reel") {
     const capa = post.capa ? { cover_url: urlMidia(post.capa) } : {};
-    return (await criarComMarcacao({ media_type: "REELS", caption: post.legenda, ...colab, ...capa, ...midiaParams(arquivos[0]) }, post, 0, token)).id;
+    return (await criarComMarcacao({ media_type: "REELS", caption: post.legenda, ...colab, ...capa, ...midiaParams(arquivos[0]) }, arquivos[0], post, 0, token)).id;
   }
   if (arquivos.length === 1) {
-    return (await criarComMarcacao({ caption: post.legenda, ...colab, ...midiaParams(arquivos[0]) }, post, 0, token)).id;
+    return (await criarComMarcacao({ caption: post.legenda, ...colab, ...midiaParams(arquivos[0]) }, arquivos[0], post, 0, token)).id;
   }
   if (arquivos.length > 20) throw new Error("carrossel com mais de 20 itens");
   const filhos = [];
   for (const arquivo of arquivos) {
     const extra = ehVideo(arquivo) ? { media_type: "VIDEO" } : {};
-    const { id } = await criarComMarcacao({ is_carousel_item: "true", ...extra, ...midiaParams(arquivo) }, post, filhos.length, token);
+    const { id } = await criarComMarcacao({ is_carousel_item: "true", ...extra, ...midiaParams(arquivo) }, arquivo, post, filhos.length, token);
     filhos.push(id);
   }
   for (const id of filhos) await aguardarContainer(id, token);
@@ -223,10 +268,8 @@ async function main() {
       falhas.push({ ...post, erro: `falta o segredo ${tokenEnv(post.conta)}` });
       continue;
     }
-    // Reserva só na última tentativa normal; um post reenviado com "Publicar agora" volta ao /m/.
-    if (!process.env.MIDIA_BASE) MIDIA_BASE = BASES[(post.tentativas ?? 0) === MAX_TENTATIVAS - 1 ? BASES.length - 1 : 0];
     if (SIMULAR) {
-      console.log(`SIMULAR ${rotulo}: ${post.formato}, ${post.midia.map(urlMidia).join(" ")}`);
+      console.log(`SIMULAR ${rotulo}: ${post.formato}, ${post.midia.map((m) => (ehVideo(m) ? `${m} (envio direto)` : urlMidia(m))).join(" ")}`);
       continue;
     }
     try {
