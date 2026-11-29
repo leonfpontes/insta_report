@@ -1604,13 +1604,17 @@
    "conta": "pontes_brain",
    "quando": "2026-11-29T07:00:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Um mês de conteúdo. Dá para ir além.",
    "midia": [
     "midia/stories/s24-2026-11-29-info.jpg"
    ],
    "nota": "Sai automático pelo publicador.",
-   "legenda": "Domingo · vagas fundador\n\nUm mês de conteúdo. Dá para ir além.\n\nMentoria 1:1 com 5 vagas fundador e Diagnóstico de PMO com 3. A conversa inicial de 30 minutos é gratuita.\n\nChama no direct!\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)"
+   "legenda": "Domingo · vagas fundador\n\nUm mês de conteúdo. Dá para ir além.\n\nMentoria 1:1 com 5 vagas fundador e Diagnóstico de PMO com 3. A conversa inicial de 30 minutos é gratuita.\n\nChama no direct!\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)",
+   "publicadoEm": "2026-11-29T10:12:07.656Z",
+   "midiaId": "18020787428976854",
+   "link": "https://www.instagram.com/stories/pontes_brain/4041019810180191246",
+   "erro": null
   },
   {
    "id": "d28",
