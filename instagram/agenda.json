@@ -1565,7 +1565,7 @@
    "conta": "pontes_brain",
    "quando": "2026-11-28T07:00:00-03:00",
    "formato": "story",
-   "status": "falhou",
+   "status": "publicado",
    "titulo": "O go-live é o meio do caminho.",
    "midia": [
     "midia/stories/s23-2026-11-28-info.jpg"
@@ -1573,7 +1573,10 @@
    "nota": "Sai automático pelo publicador.",
    "legenda": "Bom sábado · resultado\n\nO go-live é o meio do caminho.\n\nO fim é conferir o benefício aos 30, 90 e 180 dias, e levar o aprendizado para o próximo projeto.\n\nMedir é o fim.\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)",
    "tentativas": 3,
-   "erro": "/me/media: Only photo or video can be accepted as media type. (The media could not be fetched from this URI: https://cdn.jsdelivr.net/gh/leonfpontes/insta_report@9a190c43d77a7c7906e9bb9c26ce4ff6539e3688/instagram/midia/stories/s23-2026-11-28-info.jpg.Please check the limitations section in our development document for more information: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating)"
+   "erro": null,
+   "publicadoEm": "2026-11-29T00:16:28.580Z",
+   "midiaId": "18353467891249697",
+   "link": "https://www.instagram.com/stories/pontes_brain/4040719909055935833"
   },
   {
    "id": "d27",
