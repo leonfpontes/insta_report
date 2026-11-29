@@ -1550,7 +1550,7 @@
    "conta": "pontes_brain",
    "quando": "2026-11-28T22:00:00-03:00",
    "formato": "reel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Reel: PMP vale a pena? Depende de uma coisa.",
    "legenda": "Pergunta da caixinha. A resposta curta: depende do que falta para você.\n\nVale tirar se:\n• Você mira setor público, grandes empresas ou consultorias que exigem.\n• Precisa de vocabulário comum com áreas de projetos.\n\nNão resolve sozinha se:\n• O que falta é experiência em priorizar, negociar escopo e medir resultado.\n\nComenta PMP que eu te ajudo a ver se vale no seu caso 👇\n\n👉 Mentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)\n\n#pmp #gestaodeprojetos #certificacao #pmo #carreira",
    "midia": [
@@ -1558,7 +1558,10 @@
    ],
    "capa": "midia/r26-2026-11-27-capa.jpg",
    "tentativas": 0,
-   "erro": null
+   "erro": null,
+   "publicadoEm": "2026-11-29T01:13:52.779Z",
+   "midiaId": "17922947769459436",
+   "link": "https://www.instagram.com/reel/DgTn3_HB769/"
   },
   {
    "id": "s23",
