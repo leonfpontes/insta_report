@@ -1638,13 +1638,17 @@
    "conta": "pontes_brain",
    "quando": "2026-11-30T07:00:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Novembro em 4 gates.",
    "midia": [
     "midia/stories/s25-2026-11-30-info.jpg"
    ],
    "nota": "Sai automático pelo publicador.",
-   "legenda": "Bom dia · novembro em 4 gates\n\nNovembro em 4 gates.\n\nG1 Intake · G2 Business case · G3 Delivery · G4 Benefits. Um ciclo PDCA para o portfólio.\n\nObrigado por este mês!\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)"
+   "legenda": "Bom dia · novembro em 4 gates\n\nNovembro em 4 gates.\n\nG1 Intake · G2 Business case · G3 Delivery · G4 Benefits. Um ciclo PDCA para o portfólio.\n\nObrigado por este mês!\n\nMentoria 1:1: leopontes.com.br/mentoria-produto (link na bio)",
+   "publicadoEm": "2026-11-30T10:14:54.795Z",
+   "midiaId": "18053843369817757",
+   "link": "https://www.instagram.com/stories/pontes_brain/4041745907678803992",
+   "erro": null
   },
   {
    "id": "d29",
