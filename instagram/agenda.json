@@ -1655,7 +1655,7 @@
    "conta": "pontes_brain",
    "quando": "2026-11-30T12:00:00-03:00",
    "formato": "carrossel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Novembro em 4 gates. Obrigado por acompanhar o primeiro mês do @pontes_brain!",
    "legenda": "Novembro em 4 gates. Obrigado por acompanhar o primeiro mês do @pontes_brain!\n\nQual gate você quer aprofundar em dezembro? Comenta G1, G2, G3 ou G4. O mais votado puxa a série do mês que vem. 👇\n\n👉 Mentoria 1:1 para PMs, POs e líderes de PMO: leopontes.com.br/mentoria-produto (link na bio)\n\n#gestaodeportfolio #pmo #gestaodeprojetos #priorizacao #governanca #lideranca #pdca",
    "midia": [
@@ -1666,7 +1666,11 @@
     "midia/d29-2026-11-30-05.jpg",
     "midia/d29-2026-11-30-06.jpg"
    ],
-   "postizId": "cmvr2ihqj37spp71cnusneyyj"
+   "postizId": "cmvr2ihqj37spp71cnusneyyj",
+   "publicadoEm": "2026-11-30T15:14:12.566Z",
+   "midiaId": "17989664004104096",
+   "link": "https://www.instagram.com/p/DgXs3vom99_/",
+   "erro": null
   },
   {
    "id": "lp-1028-1812",
