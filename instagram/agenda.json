@@ -2903,13 +2903,17 @@
    "conta": "GiraHub",
    "quando": "2026-11-30T08:00:00-03:00",
    "formato": "post",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Post 30/11 — A gira começa por Exu",
    "legenda": "Por que, em muitas casas, a gira começa por Exu? 🗝️\n\nPorque Exu é o mensageiro, o movimento, o que abre o caminho. Em muitas casas se ensina que o começo da gira repete o começo de tudo: primeiro se saúda Exu, depois se segue.\n\nCada casa tem o seu fundamento. Como é na sua? Conta aqui.\n\n🌐 girahub.com.br (link na bio)\n\n#Exu #Umbanda #CulturaDeTerreiro",
    "midia": [
     "midia/girahub/gh-1130-0800-01.jpg"
    ],
-   "nota": "Aprovado pelo Leonardo no Trello: https://trello.com/c/MxvPGrUD"
+   "nota": "Aprovado pelo Leonardo no Trello: https://trello.com/c/MxvPGrUD",
+   "publicadoEm": "2026-11-30T11:13:19.219Z",
+   "midiaId": "18033275570927275",
+   "link": "https://www.instagram.com/p/DgXRTRGFTrz/",
+   "erro": null
   },
   {
    "id": "lp-1031-1200",
