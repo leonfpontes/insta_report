@@ -1,0 +1,28 @@
+name: Deploy
+
+# O deploy automático da main na Vercel está desligado (vercel.json: git.deploymentEnabled), porque
+# cada commit dos robôs em instagram/ criava um deploy (cancelado, mas contando no limite diário).
+# Este workflow chama o Deploy Hook da main só quando o push mexe em código. Pushes dos robôs
+# (GITHUB_TOKEN) nem disparam workflows; os do painel só mexem em instagram/.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["instagram/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Chamar o Deploy Hook da Vercel
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "::error::Falta o segredo VERCEL_DEPLOY_HOOK."; exit 1; fi
+          curl -fsS -X POST "$HOOK" > /dev/null

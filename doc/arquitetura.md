@@ -62,8 +62,9 @@ flowchart TB
   tudo o que foi agendado, publicado ou falhou está no `git log`. Desfazer é `git revert`.
 - **Agentes de IA trabalham por PR.** Agendar é editar um JSON e abrir um PR. Não existe tela de
   cadastro nem API própria para aprender. Veja [CLAUDE.md](../CLAUDE.md).
-- **A Vercel não reconstrói por causa dos robôs.** O `ignoreCommand` de `vercel.json` pula o
-  deploy quando o commit só mexe em `instagram/`.
+- **A Vercel não reconstrói por causa dos robôs.** O deploy automático da `main` está desligado e o
+  workflow **Deploy** só chama o Deploy Hook quando o push mexe fora de `instagram/`. Assim os
+  commits dos robôs nem chegam a criar deploy (contam no limite de deploys por dia da Vercel).
 
 ## Mapa do repositório
 
