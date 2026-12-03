@@ -3,7 +3,7 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':!instagram'",
+  "git": { "deploymentEnabled": { "main": false } },
   "cleanUrls": true,
   "rewrites": [
     { "source": "/m/:sha/:path*", "destination": "https://raw.githubusercontent.com/leonfpontes/insta_report/:sha/instagram/:path*" }

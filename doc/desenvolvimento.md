@@ -64,7 +64,7 @@ feitos com o painel local e Playwright.
 
 | O quê | Como |
 | --- | --- |
-| Painel | A Vercel faz o deploy a cada merge na `main`. `vercel.json` define `npm run build` e `dist/`. Commits que só mexem em `instagram/` são ignorados (`ignoreCommand`) |
+| Painel | A Vercel não faz deploy sozinha da `main` (`git.deploymentEnabled` em `vercel.json`). O workflow **Deploy** chama o Deploy Hook da Vercel (segredo `VERCEL_DEPLOY_HOOK`) a cada push na `main` que mexe fora de `instagram/`, e também pelo botão Run workflow. Os commits dos robôs não criam deploy nenhum. `vercel.json` define `npm run build` e `dist/`. PRs continuam com deploy de prévia |
 | Workflows e scripts | Valem a partir do merge na `main`. Não há build |
 | Domínio | `instagram.leopontes.com.br`, apontado para o projeto na Vercel |
 
