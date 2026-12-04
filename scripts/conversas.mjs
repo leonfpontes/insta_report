@@ -48,7 +48,14 @@ const MAX_PAGINAS = 4;
 
 /** Falso quando o arquivo cairia dentro de um repositório git (há `.git` nesta pasta ou acima). */
 export function caminhoPermitido(arquivo) {
-  let pasta = path.dirname(path.resolve(arquivo));
+  let alvo = path.resolve(arquivo);
+  // Arquivo que já existe pode ser um link para dentro de um repo: vale o destino real.
+  try {
+    alvo = fs.realpathSync(alvo);
+  } catch {
+    // Ainda não existe: vale o caminho pedido.
+  }
+  let pasta = path.dirname(alvo);
   for (;;) {
     if (fs.existsSync(path.join(pasta, ".git"))) return false;
     const acima = path.dirname(pasta);
@@ -69,6 +76,8 @@ export function limparTexto(texto) {
     .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, "[e-mail]")
     .replace(/(^|[^\w])@[\w.]{1,30}/g, "$1[@perfil]")
     .replace(/\b(https?:\/\/|www\.)\S+/gi, "[link]")
+    // Link sem http (instagram.com/fulana, linktr.ee/fulana, wa.me/55…): o caminho identifica alguém.
+    .replace(/\b(?:[a-z0-9-]+\.)+[a-z]{2,}\/\S*/gi, "[link]")
     // Telefone: 9 dígitos ou mais (celular sem DDD já conta); datas como 03/12/2026 ficam.
     .replace(/\+?\(?\d[\d\s().-]{6,}\d/g, (m) => (m.replace(/\D/g, "").length >= 9 ? "[telefone]" : m))
     .slice(0, 2000);
@@ -159,7 +168,11 @@ export async function lerConversas(conta, token, sal, eu) {
         conversa: anonimizar(sal, conta, conversa.id),
         quando: m.created_time ?? null,
         tipo: tipoMensagem(m),
-        story: m.story?.reply_to?.id ?? m.story?.id ?? m.story?.mention?.id ?? null,
+        // Resposta: o story é da conta (id real). Menção: o story é de quem mencionou, e o id dele
+        // leva ao perfil dessa pessoa, então vira id anônimo.
+        story: m.story?.mention
+          ? anonimizar(sal, conta, m.story.mention.id)
+          : (m.story?.reply_to?.id ?? m.story?.id ?? null),
         texto: m.is_unsupported ? "" : limparTexto(m.message),
         autor: daConta ? "conta" : anonimizar(sal, conta, m.from?.id),
         daConta,

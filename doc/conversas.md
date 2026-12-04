@@ -9,11 +9,13 @@ de fora.** Aprovado pelo Leonardo em 04/12/2026.
 - **Fora do repositório.** Este repositório é público e o jsDelivr serve os arquivos dele. Texto de
   comentário e de DM é de outras pessoas e pode ter nome, telefone ou e-mail, então ele nunca entra
   aqui. O padrão é `~/.local/state/insta_report/conversas.json` (permissão 0600), e o script se
-  recusa a gravar dentro de qualquer pasta de repositório git.
+  recusa a gravar dentro de qualquer pasta de repositório git, também por um link simbólico.
 - **Sem identificação.** Fica só texto, data, post e um id anônimo. O autor vira um id
   HMAC-SHA256 com um sal local (`.sal` ao lado da saída, ou `CONVERSAS_SAL`): o mesmo autor tem
   sempre o mesmo id, sem dar para voltar ao perfil. Nome de usuário, nome, foto e id real não são
-  gravados. Menções (`@perfil`), e-mails, links e telefones do texto viram marcadores.
+  gravados. Menções (`@perfil`), e-mails, links (também sem `http`, como `instagram.com/perfil`)
+  e telefones do texto viram marcadores. Nome escrito no texto ("sou a Maria") não tem como sair:
+  por isso o arquivo fica só na máquina.
 - **Prazo.** O arquivo guarda 90 dias (`CONVERSAS_DIAS`) e junta as rodadas por id.
 
 ## Rodar
@@ -51,7 +53,8 @@ workflows do GitHub **não** rodam este script, para o texto não passar pelo re
 }
 ```
 
-`tipo` é `dm`, `resposta_story` ou `mencao_story`. `palavraChave` é `GIRA` quando a primeira
+`tipo` é `dm`, `resposta_story` ou `mencao_story`. `story` é o id do story da conta numa
+resposta, e um id anônimo numa menção (o story é de quem mencionou). `palavraChave` é `GIRA` quando a primeira
 palavra da mensagem é GIRA (sem diferença de maiúscula e pontuação).
 
 ## Limites da API da Meta

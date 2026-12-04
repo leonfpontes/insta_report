@@ -29,6 +29,10 @@ test("texto perde menções, e-mails, links e telefones", () => {
   assert.equal(limparTexto("Gira dia 12 às 19h"), "Gira dia 12 às 19h");
   assert.equal(limparTexto("Gira em 2026-12-12 e 13/12/2026"), "Gira em 2026-12-12 e 13/12/2026");
   assert.equal(limparTexto("me liga 91234-5678"), "me liga [telefone]");
+  assert.equal(
+    limparTexto("me segue em instagram.com/fulana.silva, linktr.ee/fulana ou wa.me/5511987654321"),
+    "me segue em [link] [link] ou [link]",
+  );
   assert.equal(limparTexto(undefined), "");
 });
 
@@ -52,6 +56,11 @@ test("só grava fora de repositório git", () => {
   assert.equal(caminhoPermitido(path.join(tmp, "conversas.json")), true);
   fs.mkdirSync(path.join(tmp, ".git"));
   assert.equal(caminhoPermitido(path.join(tmp, "sub", "conversas.json")), false);
+  // Um arquivo fora do repo que é link para dentro dele também é recusado.
+  const fora = fs.mkdtempSync(path.join(os.tmpdir(), "conversas-"));
+  fs.writeFileSync(path.join(tmp, "dentro.json"), "{}");
+  fs.symlinkSync(path.join(tmp, "dentro.json"), path.join(fora, "conversas.json"));
+  assert.equal(caminhoPermitido(path.join(fora, "conversas.json")), false);
 });
 
 test("juntar deduplica por id e descarta o que passou do prazo", () => {
@@ -118,6 +127,7 @@ const ROTAS = {
       data: [
         { id: "m1", created_time: "2026-12-03T12:00:00+0000", from: { id: "777", username: "beltrana", name: "Beltrana Exemplo" }, message: "GIRA" },
         { id: "m2", created_time: "2026-12-03T11:00:00+0000", from: { id: "777", username: "beltrana" }, message: "Linda!", story: { reply_to: { id: "s1", link: "https://cdn.exemplo/s1" } } },
+        { id: "m3", created_time: "2026-12-03T10:00:00+0000", from: { id: "778", username: "sicrana" }, message: "", story: { mention: { id: "s9876", link: "https://cdn.exemplo/s9876" } } },
       ],
     },
   },
@@ -127,7 +137,7 @@ test("coleta grava texto, data, post e id anônimo, sem nome nem id real de quem
   const pedidas = apiFalsa(ROTAS);
   const r = await coletarConta("GiraHub", "token-falso", SAL);
   const json = JSON.stringify(r);
-  for (const proibido of ["fulano", "beltrana", "Beltrana", "555", "777", "91234", "token-falso", "cdn.exemplo"]) {
+  for (const proibido of ["fulano", "beltrana", "Beltrana", "sicrana", "555", "777", "778", "s9876", "91234", "token-falso", "cdn.exemplo"]) {
     assert.ok(!json.includes(proibido), `não pode conter ${proibido}`);
   }
   assert.equal(r.comentarios.length, 2);
@@ -140,6 +150,8 @@ test("coleta grava texto, data, post e id anônimo, sem nome nem id real de quem
   assert.equal(r.mensagens.find((m) => m.palavraChave === "GIRA")?.tipo, "dm");
   assert.equal(r.mensagens.find((m) => m.tipo === "resposta_story")?.story, "s1");
   assert.equal(r.resumo.respostasAosStories, 1);
+  assert.match(r.mensagens.find((m) => m.tipo === "mencao_story")?.story ?? "", /^a_[0-9a-f]{12}$/);
+  assert.equal(r.resumo.mencoesEmStories, 1);
   assert.equal(r.resumo.comentariosSemResposta, 0);
   assert.equal(r.erros.comentarios, null);
   // Só leitura: nenhuma rota de escrita (replies, hide, delete, messages POST).
