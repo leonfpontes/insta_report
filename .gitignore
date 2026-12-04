@@ -8,3 +8,7 @@ node_modules/.tmp
 # Claude Code: preferências pessoais
 CLAUDE.local.md
 .claude/settings.local.json
+
+# Conversas do Instagram (texto de outras pessoas): nunca no repositório público
+instagram/conversas*.json
+**/.sal
