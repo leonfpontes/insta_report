@@ -4,6 +4,8 @@ name: Publicar
 # e grava o resultado de volta na main (commit "[instagram]", que não gera deploy: ver deploy.yml). O botão
 # "Publicar agora" do painel dispara este workflow com o id do post.
 # Segredos: IG_TOKEN_PONTES_BRAIN, IG_TOKEN_GIRAHUB, IG_TOKEN_LEOPONTESRP, RESEND_API_KEY, ALERTA_EMAIL.
+# Imagens: o Instagram baixa pelo /m/ do painel (api/midia.js, usa o GITHUB_TOKEN da Vercel).
+# Vídeos: sobem direto ao Instagram (envio retomável), lidos com o token do Actions.
 # O GitHub pode atrasar o agendamento alguns minutos em horário de pico.
 
 on:
@@ -57,6 +59,8 @@ jobs:
           IG_TOKEN_LEOPONTESRP: ${{ secrets.IG_TOKEN_LEOPONTESRP }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERTA_EMAIL: ${{ secrets.ALERTA_EMAIL }}
+          # Token do próprio Actions (contents): lê os vídeos do repositório privado para o envio direto.
+          GITHUB_TOKEN: ${{ github.token }}
           SOMENTE: ${{ inputs.post || github.event.client_payload.post }}
           SIMULAR: ${{ inputs.simular && '1' || '' }}
           VERIFICAR: ${{ inputs.verificar && '1' || '' }}

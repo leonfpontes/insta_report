@@ -25,6 +25,7 @@ O que fazer no dia a dia e quando algo dá errado.
 | Painel não mostra o que acabou de ser gravado | Cache do raw do GitHub | Esperar até 5 min e recarregar |
 | Painel pede senha toda hora | O cookie é de 30 dias; trocar `PAINEL_SENHA` derruba as sessões | Entrar de novo |
 | Painel mostra "Não consegui ler a agenda no GitHub agora" | `GITHUB_TOKEN` da Vercel vencido ou sem permissão | Gerar token fino novo (Contents + Actions, leitura e escrita) e trocar na Vercel |
+| Post falha com "The media could not be fetched from this URI" em `/m/` | `GITHUB_TOKEN` da Vercel vencido ou sem Contents: Read (o `/m/` lê as imagens com ele) | Gerar token fino novo (Contents + Actions, leitura e escrita), trocar na Vercel e publicar de novo pelo painel |
 | Workflow de Publicar vermelho sem post falho | Falta segredo de uma conta, ou o push da agenda perdeu a corrida 3 vezes | Abrir o log da rodada na aba Execuções |
 | Post saiu duas vezes | Não deveria: o publicador procura a legenda nos últimos 15 posts antes de postar | Apagar um no app e abrir issue com o log |
 

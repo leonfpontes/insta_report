@@ -60,12 +60,15 @@ sequenceDiagram
   A->>A: commit [instagram] e push na main
 ```
 
-- **URL da mídia:** `https://instagram.leopontes.com.br/m/<GITHUB_SHA>/<arquivo>`. A regra `/m/`
-  do `vercel.json` busca o arquivo no raw do GitHub, no commit da rodada, e devolve o
-  `Content-Type` certo para vídeo, o que o raw sozinho não faz. Na última tentativa, a reserva é
-  `https://cdn.jsdelivr.net/gh/leonfpontes/insta_report@<GITHUB_SHA>/instagram/<arquivo>`. O
-  jsDelivr deixou de ser o principal porque, com o repositório acima de 50 MB, às vezes responde
-  403 "Package size exceeded".
+- **Imagens (e capa de reel):** `https://instagram.leopontes.com.br/m/<GITHUB_SHA>/<arquivo>`. A
+  regra `/m/` do `vercel.json` chama `api/midia.js`, que lê o arquivo do repositório privado pela
+  API do GitHub (com o `GITHUB_TOKEN` da Vercel) no commit exato da rodada e devolve só ele, com o
+  `Content-Type` certo. A rota aceita apenas um commit de 40 caracteres e arquivos em
+  `instagram/midia/`; agenda, código, métricas e pedidos continuam privados. Desde que o
+  repositório ficou privado (27/11/2026), o raw do GitHub e o jsDelivr respondem 404 e saíram.
+- **Vídeos (reel, story em vídeo, item de carrossel):** envio retomável. O script cria o container
+  com `upload_type=resumable` e manda os bytes para `rupload.facebook.com`, lidos do repositório
+  com o token do próprio Actions. Não depende de URL pública nem do limite de 4,5 MB da Vercel.
 - **Sem post duplicado:** antes de criar o container, o script procura nos últimos 15 posts do
   perfil um com a legenda começando igual (80 primeiros caracteres). Se achar, só grava o link.
   Stories não passam por essa checagem.

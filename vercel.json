@@ -6,7 +6,7 @@
   "git": { "deploymentEnabled": { "main": false } },
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/m/:sha/:path*", "destination": "https://raw.githubusercontent.com/leonfpontes/insta_report/:sha/instagram/:path*" }
+    { "source": "/m/:sha/:arquivo*", "destination": "/api/midia?sha=:sha&arquivo=:arquivo*" }
   ],
   "images": {
     "sizes": [640, 1080],
@@ -17,14 +17,6 @@
     ]
   },
   "headers": [
-    {
-      "source": "/m/(.*)\\.mp4",
-      "headers": [{ "key": "Content-Type", "value": "video/mp4" }]
-    },
-    {
-      "source": "/m/(.*)\\.jpg",
-      "headers": [{ "key": "Content-Type", "value": "image/jpeg" }]
-    },
     {
       "source": "/(.*)",
       "headers": [
