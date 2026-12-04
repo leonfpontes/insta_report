@@ -3242,6 +3242,34 @@
    "midiaId": "18017031962994548",
    "link": "https://www.instagram.com/p/DgLtHXqDjPu/",
    "erro": null
+  },
+  {
+   "id": "gh-1205-1800",
+   "conta": "GiraHub",
+   "quando": "2026-12-05T18:00:00-03:00",
+   "formato": "post",
+   "status": "agendado",
+   "titulo": "Imagem 05/12 — Sua casa já tem a mensalidade de dezembro fechada?",
+   "legenda": "Sua casa já tem a mensalidade de dezembro fechada?\n\n#GiraHub #GestãoDeTerreiro #Umbanda",
+   "midia": [
+    "midia/girahub/gh-1205-1800-01.jpg"
+   ]
+  },
+  {
+   "id": "gh-1206-1900",
+   "conta": "GiraHub",
+   "quando": "2026-12-06T19:00:00-03:00",
+   "formato": "carrossel",
+   "status": "agendado",
+   "titulo": "Carrossel 06/12 — A senha chamada na TV da Porta",
+   "legenda": "A senha da gira, chamada na TV da Porta: a casa avisa quem é a vez.\nQuem chega na porta não precisa ficar gritando o nome. A senha aparece na TV, em ordem.\nSalva pra usar na próxima gira.\n\n#GiraHub #GestãoDeTerreiro #Umbanda",
+   "midia": [
+    "midia/girahub/gh-1206-1900-01.jpg",
+    "midia/girahub/gh-1206-1900-02.jpg",
+    "midia/girahub/gh-1206-1900-03.jpg",
+    "midia/girahub/gh-1206-1900-04.jpg",
+    "midia/girahub/gh-1206-1900-05.jpg"
+   ]
   }
  ]
 }
