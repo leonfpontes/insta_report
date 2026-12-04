@@ -3276,13 +3276,17 @@
    "conta": "GiraHub",
    "quando": "2026-12-04T19:00:00-03:00",
    "formato": "reel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Reels 04/12 — Senha pelo celular, sem fila na porta",
    "legenda": "Senha pelo celular, sem fila na porta do terreiro.\n\nEm dia de gira cheia, a fila começa cedo e a recepção passa a noite organizando quem chegou primeiro. Com o GiraHub, a pessoa retira a senha pelo celular, sem instalar aplicativo, e acompanha a chamada na TV da recepção. Quem atende chama a próxima senha com um toque.\n\nManda pra quem organiza a fila na sua casa 🤍\n🌐 girahub.com.br (link na bio)\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
    "midia": [
     "midia/girahub/gh-1204-1900-01.mp4"
    ],
-   "capa": "midia/girahub/gh-1204-1900-capa.jpg"
+   "capa": "midia/girahub/gh-1204-1900-capa.jpg",
+   "publicadoEm": "2026-12-04T22:11:45.752Z",
+   "midiaId": "18108438266333029",
+   "link": "https://www.instagram.com/reel/DgivzCggxdI/",
+   "erro": null
   },
   {
    "id": "ps-1205",
