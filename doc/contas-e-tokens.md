@@ -17,7 +17,9 @@
    Instagram. No Instagram, aceite em Configurações → Apps e sites → Convites de testador.
 3. **Token.** Em "Gerar tokens de acesso", gere o token da conta com as permissões
    `instagram_business_basic`, `instagram_business_content_publish` e
-   `instagram_business_manage_insights`. O token vale 60 dias.
+   `instagram_business_manage_insights`. Em @pontes_brain e @girahuboficial, marque também
+   `instagram_business_manage_comments` e `instagram_business_manage_messages`, que a leitura de
+   conversas usa ([conversas.md](conversas.md)). O token vale 60 dias.
 4. **Segredo.** No GitHub, em Settings → Secrets and variables → Actions, crie
    `IG_TOKEN_<CHAVE>` com o token. A chave em maiúsculas, com `_` no lugar de tudo que não for
    letra ou número.
