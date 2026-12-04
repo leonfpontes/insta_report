@@ -3158,38 +3158,38 @@
   {
    "id": "gh-1128-1800",
    "conta": "GiraHub",
-   "quando": "2026-11-28T18:00:00-03:00",
+   "quando": "2026-12-09T13:00:00-03:00",
    "formato": "story",
-   "status": "manual",
-   "titulo": "Stories 28/11 — Gira cheia: enquete e caixinha (1/3)",
+   "status": "agendado",
+   "titulo": "Stories 09/12 — Gira cheia sem enquete (1/3)",
    "midia": [
-    "midia/girahub/gh-1128-1800-01.jpg"
+    "midia/girahub/gh-1209-1300-s1.jpg"
    ],
-   "nota": "Tela 1 de 3: enquete \"Até 50 / 50 a 150 / Mais de 150\" no espaço tracejado. Publicar à mão no app, nesta ordem, pondo a figurinha na hora. Respostas viram pauta, sem expor nome de casa ou pessoa. W46 4/4, era 13/11: https://trello.com/c/6af1ce95f975c0bd5716dd5b"
+   "legenda": "A gira encheu. A casa está em ordem? Pergunta de quem cuida da casa antes da gira."
   },
   {
    "id": "gh-1128-1800b",
    "conta": "GiraHub",
-   "quando": "2026-11-28T18:00:00-03:00",
+   "quando": "2026-12-09T13:00:00-03:00",
    "formato": "story",
-   "status": "manual",
-   "titulo": "Stories 28/11 — Gira cheia: enquete e caixinha (2/3)",
+   "status": "agendado",
+   "titulo": "Stories 09/12 — Gira cheia sem enquete (2/3)",
    "midia": [
-    "midia/girahub/gh-1128-1800b-01.jpg"
+    "midia/girahub/gh-1209-1300-s2.jpg"
    ],
-   "nota": "Tela 2 de 3: caixinha \"Conta aqui\" no espaço tracejado. Publicar à mão no app, nesta ordem, pondo a figurinha na hora. Respostas viram pauta, sem expor nome de casa ou pessoa. W46 4/4, era 13/11: https://trello.com/c/6af1ce95f975c0bd5716dd5b"
+   "legenda": "Gira cheia pede preparo. Gente certa, tempo certo e a casa organizada antes de abrir a porta."
   },
   {
    "id": "gh-1128-1800c",
    "conta": "GiraHub",
-   "quando": "2026-11-28T18:00:00-03:00",
+   "quando": "2026-12-09T13:00:00-03:00",
    "formato": "story",
-   "status": "manual",
-   "titulo": "Stories 28/11 — Gira cheia: enquete e caixinha (3/3)",
+   "status": "agendado",
+   "titulo": "Stories 09/12 — Gira cheia sem enquete (3/3)",
    "midia": [
-    "midia/girahub/gh-1128-1800c-01.jpg"
+    "midia/girahub/gh-1209-1300-s3.jpg"
    ],
-   "nota": "Tela 3 de 3: sem figurinha. Publicar à mão no app, nesta ordem, pondo a figurinha na hora. Respostas viram pauta, sem expor nome de casa ou pessoa. W46 4/4, era 13/11: https://trello.com/c/6af1ce95f975c0bd5716dd5b"
+   "legenda": "Responde nos comentários do post de hoje. Ou manda DM com a palavra GIRA."
   },
   {
    "id": "lp-1125-2020",
@@ -3634,42 +3634,6 @@
     "midia/girahub/gh-1209-1200-02.jpg",
     "midia/girahub/gh-1209-1200-03.jpg",
     "midia/girahub/gh-1209-1200-04.jpg"
-   ]
-  },
-  {
-   "id": "gh-1209-1300",
-   "conta": "GiraHub",
-   "quando": "2026-12-09T13:00:00-03:00",
-   "formato": "story",
-   "status": "agendado",
-   "titulo": "Story 09/12 — Gira cheia 1/3",
-   "legenda": "A gira encheu. A casa está em ordem? Pergunta de quem cuida da casa antes da gira.",
-   "midia": [
-    "midia/girahub/gh-1209-1300-s1.jpg"
-   ]
-  },
-  {
-   "id": "gh-1209-1301",
-   "conta": "GiraHub",
-   "quando": "2026-12-09T13:00:00-03:00",
-   "formato": "story",
-   "status": "agendado",
-   "titulo": "Story 09/12 — Gira cheia 2/3",
-   "legenda": "Gira cheia pede preparo. Gente certa, tempo certo e a casa organizada antes de abrir a porta.",
-   "midia": [
-    "midia/girahub/gh-1209-1300-s2.jpg"
-   ]
-  },
-  {
-   "id": "gh-1209-1302",
-   "conta": "GiraHub",
-   "quando": "2026-12-09T13:00:00-03:00",
-   "formato": "story",
-   "status": "agendado",
-   "titulo": "Story 09/12 — Gira cheia 3/3",
-   "legenda": "Responde nos comentários do post de hoje. Ou manda DM com a palavra GIRA.",
-   "midia": [
-    "midia/girahub/gh-1209-1300-s3.jpg"
    ]
   }
  ]
