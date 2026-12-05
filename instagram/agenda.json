@@ -3248,12 +3248,16 @@
    "conta": "GiraHub",
    "quando": "2026-12-05T18:00:00-03:00",
    "formato": "post",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Imagem 05/12 — Sua casa já tem a mensalidade de dezembro fechada?",
    "legenda": "Sua casa já tem a mensalidade de dezembro fechada?\n\n#GiraHub #GestãoDeTerreiro #Umbanda",
    "midia": [
     "midia/girahub/gh-1205-1800-01.jpg"
-   ]
+   ],
+   "publicadoEm": "2026-12-05T21:11:13.178Z",
+   "midiaId": "17992387974076968",
+   "link": "https://www.instagram.com/p/DglNszXGecM/",
+   "erro": null
   },
   {
    "id": "gh-1206-1900",
