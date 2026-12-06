@@ -3589,14 +3589,14 @@
    "conta": "pontes_brain",
    "quando": "2026-12-05T19:00:00-03:00",
    "formato": "story-video",
-   "status": "agendado",
+   "status": "falhou",
    "titulo": "Story vídeo 12/05 — story-leo-apresentacao.mp4",
    "midia": [
     "instagram/midia/stories/sv-2026-12-05.mp4"
    ],
    "nota": "Lote 1 da faxina do board (04/12/2026): vídeo sem alteração, publicado sem figurinha.",
-   "tentativas": 2,
-   "erro": "container 17948926065368912 ficou ERROR"
+   "tentativas": 3,
+   "erro": "container 17948931204368912 ficou ERROR"
   },
   {
    "id": "sv-1206",
