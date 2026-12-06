@@ -3264,7 +3264,7 @@
    "conta": "GiraHub",
    "quando": "2026-12-06T19:00:00-03:00",
    "formato": "carrossel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Carrossel 06/12 — A senha chamada na TV da Porta",
    "legenda": "A senha da gira, chamada na TV da Porta: a casa avisa quem é a vez.\nQuem chega na porta não precisa ficar gritando o nome. A senha aparece na TV, em ordem.\nSalva pra usar na próxima gira.\n\n#GiraHub #GestãoDeTerreiro #Umbanda",
    "midia": [
@@ -3273,7 +3273,11 @@
     "midia/girahub/gh-1206-1900-03.jpg",
     "midia/girahub/gh-1206-1900-04.jpg",
     "midia/girahub/gh-1206-1900-05.jpg"
-   ]
+   ],
+   "publicadoEm": "2026-12-06T22:12:11.551Z",
+   "midiaId": "18041038721905998",
+   "link": "https://www.instagram.com/p/Dgn5eRHGgq0/",
+   "erro": null
   },
   {
    "id": "gh-1204-1900",
@@ -3612,7 +3616,9 @@
    "midia": [
     "instagram/midia/stories/sv-2026-12-06.mp4"
    ],
-   "nota": "Lote 1 da faxina do board (04/12/2026): vídeo sem alteração, publicado sem figurinha."
+   "nota": "Lote 1 da faxina do board (04/12/2026): vídeo sem alteração, publicado sem figurinha.",
+   "tentativas": 1,
+   "erro": "container 17949039897368912 ficou ERROR"
   },
   {
    "id": "sv-1207",
