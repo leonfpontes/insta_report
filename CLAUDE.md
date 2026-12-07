@@ -45,7 +45,7 @@ npm ci && npm run build && npm run local   # painel local, senha senha-local-123
 npm run check                              # sintaxe dos scripts
 ```
 
-`npm run check` e `npm run build` passam antes do PR. Scripts sem dependências externas (só Node e
+`npm run check`, `npm run validar:agenda` e `npm run build` passam antes do PR. O workflow "Validar agenda" roda sozinho no PR, no push e todo dia às 08:00: não faça merge com ele vermelho. Caminho de mídia começa em `midia/…`, nunca em `instagram/`. Scripts sem dependências externas (só Node e
 `fetch`). Interface em React + shadcn/ui, paleta Papel & Marinho pelos tokens de `src/index.css`,
 Roboto, monograma LP, textos em português em frase completa. Confira no navegador o que mudou na
 tela.
