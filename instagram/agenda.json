@@ -3599,30 +3599,28 @@
   {
    "id": "sv-1205",
    "conta": "pontes_brain",
-   "quando": "2026-12-05T19:00:00-03:00",
+   "quando": "2026-12-08T19:00:00-03:00",
    "formato": "story-video",
-   "status": "falhou",
+   "status": "agendado",
    "titulo": "Story vídeo 12/05 — story-leo-apresentacao.mp4",
    "midia": [
-    "instagram/midia/stories/sv-2026-12-05.mp4"
+    "midia/stories/sv-2026-12-05.mp4"
    ],
-   "nota": "Lote 1 da faxina do board (04/12/2026): vídeo sem alteração, publicado sem figurinha.",
-   "tentativas": 4,
-   "erro": "container 17949120483368912 não ficou pronto em 5 minutos"
+   "nota": "Lote 1 da faxina do board (04/12/2026): vídeo sem alteração, publicado sem figurinha. Reagendado em 07/12: o caminho da mídia tinha \"instagram/\" duplicado (URL 404, container ERROR).",
+   "erro": null
   },
   {
    "id": "sv-1206",
    "conta": "pontes_brain",
-   "quando": "2026-12-06T19:00:00-03:00",
+   "quando": "2026-12-09T19:00:00-03:00",
    "formato": "story-video",
-   "status": "falhou",
+   "status": "agendado",
    "titulo": "Story vídeo 12/06 — story-s26-2026-11-11.mp4",
    "midia": [
-    "instagram/midia/stories/sv-2026-12-06.mp4"
+    "midia/stories/sv-2026-12-06.mp4"
    ],
-   "nota": "Lote 1 da faxina do board (04/12/2026): vídeo sem alteração, publicado sem figurinha.",
-   "tentativas": 4,
-   "erro": "container 17949108729368912 ficou ERROR"
+   "nota": "Lote 1 da faxina do board (04/12/2026): vídeo sem alteração, publicado sem figurinha. Reagendado em 07/12: o caminho da mídia tinha \"instagram/\" duplicado (URL 404, container ERROR).",
+   "erro": null
   },
   {
    "id": "sv-1207",
@@ -3632,7 +3630,7 @@
    "status": "agendado",
    "titulo": "Story vídeo 12/07 — story-s27-2026-11-18.mp4",
    "midia": [
-    "instagram/midia/stories/sv-2026-12-07.mp4"
+    "midia/stories/sv-2026-12-07.mp4"
    ],
    "nota": "Lote 1 da faxina do board (04/12/2026): vídeo sem alteração, publicado sem figurinha."
   },
