@@ -82,14 +82,15 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Espera o container ficar pronto (vídeo demora; imagem costuma ser imediata). */
 async function aguardarContainer(id, token) {
-  for (let i = 0; i < 30; i++) {
+  // Vídeo às vezes leva mais de 5 min no Instagram (Reels de 07/12): espera até 12 min.
+  for (let i = 0; i < 72; i++) {
     const { status_code } = await api("GET", `/${id}`, { fields: "status_code" }, token);
     if (status_code === "FINISHED" || status_code === undefined) return;
     if (status_code === "ERROR" || status_code === "EXPIRED")
       throw new Error(`container ${id} ficou ${status_code}`);
     await espera(10_000);
   }
-  throw new Error(`container ${id} não ficou pronto em 5 minutos`);
+  throw new Error(`container ${id} não ficou pronto em 12 minutos`);
 }
 
 const ehVideo = (arquivo) => /\.(mp4|mov)$/i.test(arquivo);
