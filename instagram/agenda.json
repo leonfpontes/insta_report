@@ -3639,7 +3639,7 @@
    "conta": "GiraHub",
    "quando": "2026-12-07T12:00:00-03:00",
    "formato": "reel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Reels 07/12 — PIX com baixa automática no plano Pro",
    "legenda": "Mensalidade no PIX com baixa automática no plano Pro (conecte o Mercado Pago da casa).\n\nDisponível no plano Pro. Quando o pagamento cai, a mensalidade fica paga sozinha, sem conferir comprovante à mão.\n\nManda pra quem cuida do financeiro da casa 🤍\n🌐 girahub.com.br (link na bio)\n\n#GiraHub #GestãoDeTerreiro #Umbanda",
    "midia": [
@@ -3647,7 +3647,10 @@
    ],
    "capa": "midia/girahub/gh-1207-1200-capa.jpg",
    "tentativas": 2,
-   "erro": "container 18235612240326478 não ficou pronto em 5 minutos"
+   "erro": null,
+   "publicadoEm": "2026-12-07T15:46:37.162Z",
+   "midiaId": "17959767690278547",
+   "link": "https://www.instagram.com/reel/DgpyFaOOSu_/"
   },
   {
    "id": "gh-1209-1200",
