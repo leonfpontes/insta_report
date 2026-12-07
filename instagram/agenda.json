@@ -3646,8 +3646,8 @@
     "midia/girahub/gh-1207-1200-01.mp4"
    ],
    "capa": "midia/girahub/gh-1207-1200-capa.jpg",
-   "tentativas": 1,
-   "erro": "container 18235610608326478 não ficou pronto em 5 minutos"
+   "tentativas": 2,
+   "erro": "container 18235612240326478 não ficou pronto em 5 minutos"
   },
   {
    "id": "gh-1209-1200",
