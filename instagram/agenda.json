@@ -3611,14 +3611,14 @@
    "conta": "pontes_brain",
    "quando": "2026-12-06T19:00:00-03:00",
    "formato": "story-video",
-   "status": "agendado",
+   "status": "falhou",
    "titulo": "Story vídeo 12/06 — story-s26-2026-11-11.mp4",
    "midia": [
     "instagram/midia/stories/sv-2026-12-06.mp4"
    ],
    "nota": "Lote 1 da faxina do board (04/12/2026): vídeo sem alteração, publicado sem figurinha.",
-   "tentativas": 2,
-   "erro": "container 17949043005368912 ficou ERROR"
+   "tentativas": 3,
+   "erro": "container 17949048348368912 ficou ERROR"
   },
   {
    "id": "sv-1207",
