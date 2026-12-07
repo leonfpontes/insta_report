@@ -3627,12 +3627,16 @@
    "conta": "pontes_brain",
    "quando": "2026-12-07T19:00:00-03:00",
    "formato": "story-video",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Story vídeo 12/07 — story-s27-2026-11-18.mp4",
    "midia": [
     "midia/stories/sv-2026-12-07.mp4"
    ],
-   "nota": "Lote 1 da faxina do board (04/12/2026): vídeo sem alteração, publicado sem figurinha."
+   "nota": "Lote 1 da faxina do board (04/12/2026): vídeo sem alteração, publicado sem figurinha.",
+   "publicadoEm": "2026-12-07T22:12:20.398Z",
+   "midiaId": "18101361848117182",
+   "link": "https://www.instagram.com/stories/pontes_brain/4047180271890942886",
+   "erro": null
   },
   {
    "id": "gh-1207-1200",
