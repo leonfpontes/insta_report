@@ -4074,6 +4074,20 @@
     "midia/girahub/gh-1219-1200-01.jpg"
    ],
    "nota": "Plano W51 do Gram; experimento: hipótese de 5+ comentários em 48 h, métrica comentários e salvos em 72 h. Aprovado pelo Leonardo no Trello em 07/12/2026 (card 6b172ec4)."
+  },
+  {
+   "id": "gh-1216-1900",
+   "conta": "GiraHub",
+   "quando": "2026-12-16T19:00:00-03:00",
+   "formato": "reel",
+   "status": "agendado",
+   "titulo": "Reels 16/12 — Área do Médium beta: Pagou em partes? O mês fecha sozinho",
+   "legenda": "Pagou em partes? O mês fecha sozinho.\nA Área do Médium está em beta: quer testar na sua casa? Manda BETA no direct.\n\nCada comprovante soma no mês, e a mensalidade vira paga sozinha quando o total chega ao valor.\n\nManda pra quem cuida do financeiro da casa.\n🌐 girahub.com.br (link na bio)\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
+   "midia": [
+    "midia/girahub/gh-1216-1900-01.mp4"
+   ],
+   "capa": "midia/girahub/gh-1216-1900-capa.jpg",
+   "nota": "Plano W51 do Gram; aprovado pelo Leonardo no Trello em 07/12/2026 (card 6b172ec4cafc). Vídeo do Flash com tela gravada pelo Time Dev (dados fictícios) e voz Achird. Série Área do Médium em beta (decisão do Leonardo, 04/12/2026): linha de beta acrescentada à legenda."
   }
  ]
 }
