@@ -3607,8 +3607,8 @@
     "instagram/midia/stories/sv-2026-12-05.mp4"
    ],
    "nota": "Lote 1 da faxina do board (04/12/2026): vídeo sem alteração, publicado sem figurinha.",
-   "tentativas": 3,
-   "erro": "container 17948931204368912 ficou ERROR"
+   "tentativas": 4,
+   "erro": "container 17949120483368912 não ficou pronto em 5 minutos"
   },
   {
    "id": "sv-1206",
