@@ -4044,6 +4044,36 @@
     "midia/girahub/gh-0127-1900-05.jpg"
    ],
    "nota": "Série Área do Médium em beta (decisão do Leonardo, 04/12/2026). Card Trello CcLassi2; origem gh-1130-1900."
+  },
+  {
+   "id": "gh-1214-1200",
+   "conta": "GiraHub",
+   "quando": "2026-12-14T12:00:00-03:00",
+   "formato": "carrossel",
+   "status": "agendado",
+   "titulo": "Carrossel 14/12 — Mensalidade por PIX sem conferir comprovante",
+   "legenda": "Mensalidade do terreiro que fecha sozinha: no plano Pro, o Pix pago dá baixa automática no sistema. Sem caderno e sem conferir comprovante à mão.\n\nManda pra quem cuida do financeiro da casa.\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
+   "midia": [
+    "midia/girahub/gh-1214-1200-01.jpg",
+    "midia/girahub/gh-1214-1200-02.jpg",
+    "midia/girahub/gh-1214-1200-03.jpg",
+    "midia/girahub/gh-1214-1200-04.jpg",
+    "midia/girahub/gh-1214-1200-05.jpg"
+   ],
+   "nota": "Plano W51 do Gram; aprovado pelo Leonardo no Trello em 07/12/2026 (card 6b172ec3). Arte PNG 2160x2700 convertida para JPG."
+  },
+  {
+   "id": "gh-1219-1200",
+   "conta": "GiraHub",
+   "quando": "2026-12-19T12:00:00-03:00",
+   "formato": "post",
+   "status": "agendado",
+   "titulo": "Imagem 19/12 — Sua casa cobra por PIX ou no caderno? (experimento)",
+   "legenda": "Mensalidade do terreiro: sua casa cobra por Pix ou no caderno? Conta nos comentários como funciona por aí.\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
+   "midia": [
+    "midia/girahub/gh-1219-1200-01.jpg"
+   ],
+   "nota": "Plano W51 do Gram; experimento: hipótese de 5+ comentários em 48 h, métrica comentários e salvos em 72 h. Aprovado pelo Leonardo no Trello em 07/12/2026 (card 6b172ec4)."
   }
  ]
 }
