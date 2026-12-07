@@ -1,0 +1,29 @@
+name: Validar agenda
+
+# Confere a agenda sozinho, sem depender de o bot lembrar: caminho e existência da mídia,
+# formato × arquivo, legenda, conta e data dos posts ainda não publicados.
+# Falha aqui = o GitHub avisa por e-mail antes da hora do post.
+
+on:
+  pull_request:
+    paths: ["instagram/agenda.json", "instagram/midia/**", "scripts/validar-agenda.mjs", "scripts/test/**"]
+  push:
+    branches: [main]
+    paths: ["instagram/agenda.json", "scripts/validar-agenda.mjs"]
+  schedule:
+    - cron: "0 11 * * *" # 08:00 em São Paulo
+  workflow_dispatch:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Testes do validador
+        run: node --test scripts/test/
+      - name: Validar instagram/agenda.json
+        run: node scripts/validar-agenda.mjs
