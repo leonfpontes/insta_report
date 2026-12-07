@@ -93,7 +93,8 @@ async function aguardarContainer(id, token) {
 }
 
 const ehVideo = (arquivo) => /\.(mp4|mov)$/i.test(arquivo);
-const urlMidia = (arquivo) => MIDIA_BASE + arquivo.split("/").map(encodeURIComponent).join("/");
+// A base já termina em instagram/: um caminho que repete "instagram/" daria 404 e container ERROR.
+const urlMidia = (arquivo) => MIDIA_BASE + arquivo.replace(/^instagram\//, "").split("/").map(encodeURIComponent).join("/");
 
 function midiaParams(arquivo) {
   return ehVideo(arquivo) ? { video_url: urlMidia(arquivo) } : { image_url: urlMidia(arquivo) };
