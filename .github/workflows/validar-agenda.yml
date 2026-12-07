@@ -24,6 +24,6 @@ jobs:
         with:
           node-version: 24
       - name: Testes do validador
-        run: node --test scripts/test/
+        run: node --test scripts/test/*.test.mjs
       - name: Validar instagram/agenda.json
         run: node scripts/validar-agenda.mjs
