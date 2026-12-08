@@ -3605,13 +3605,16 @@
    "conta": "pontes_brain",
    "quando": "2026-12-08T19:00:00-03:00",
    "formato": "story-video",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Story vídeo 12/05 — story-leo-apresentacao.mp4",
    "midia": [
     "midia/stories/sv-2026-12-05.mp4"
    ],
    "nota": "Lote 1 da faxina do board (04/12/2026): vídeo sem alteração, publicado sem figurinha. Reagendado em 07/12: o caminho da mídia tinha \"instagram/\" duplicado (URL 404, container ERROR). Narração Achird (Gemini TTS) acrescentada pelo Mercúrio em 07/12/2026, a pedido do Leonardo; imagem idêntica à original.",
-   "erro": null
+   "erro": null,
+   "publicadoEm": "2026-12-08T22:11:32.937Z",
+   "midiaId": "18139845947498638",
+   "link": "https://www.instagram.com/stories/pontes_brain/4047904666963887182"
   },
   {
    "id": "sv-1206",
@@ -4098,14 +4101,18 @@
    "conta": "pontes_brain",
    "quando": "2026-12-08T19:00:00-03:00",
    "formato": "reel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Reel: Sua ideia de produto não sai do papel?",
    "legenda": "Você tem uma ideia de produto, mas ela não sai do papel?\n\nEu sou o Leonardo Pontes e trabalho com produto, projetos e inteligência artificial. Do jeito que eu posso te ajudar:\n\n1. Mentoria 1:1: a sua ideia organizada passo a passo, com método.\n2. Consultoria para empresas: diagnóstico, plano e implementação.\n3. IA no processo: o que levava semanas pode levar dias.\n\nQuer destravar o seu produto? leopontes.com.br/mentoria-produto (link na bio).\n\n#inteligenciaartificial #produto #mentoria #consultoria #gestaodeprodutos",
    "midia": [
     "midia/r-pb-2026-12-08-narrado.mp4"
    ],
    "capa": "midia/r-pb-2026-12-08-capa.jpg",
-   "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Professor X. 30 s, fala conferida com Whisper."
+   "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Professor X. 30 s, fala conferida com Whisper.",
+   "publicadoEm": "2026-12-08T22:12:32.215Z",
+   "midiaId": "17958853296291504",
+   "link": "https://www.instagram.com/reel/DgtDCQCqhKo/",
+   "erro": null
   },
   {
    "id": "pb-1209-1900",
