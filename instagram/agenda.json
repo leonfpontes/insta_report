@@ -4162,6 +4162,34 @@
    ],
    "capa": "midia/r-pb-2026-12-12-capa.jpg",
    "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. 17 a 21 s, fala conferida com Whisper."
+  },
+  {
+   "id": "pb-1213-1900",
+   "conta": "pontes_brain",
+   "quando": "2026-12-13T19:00:00-03:00",
+   "formato": "reel",
+   "status": "agendado",
+   "titulo": "Reel: 3 erros de quem começa a usar IA no trabalho",
+   "legenda": "3 erros de quem começa a usar IA no trabalho (e como evitar):\n\n1. Pedir sem contexto. A IA só é boa com o que você explica: objetivo, público, formato.\n2. Aceitar a primeira resposta. Revise, questione e peça de novo. A decisão continua sua.\n3. Querer usar IA em tudo. Comece por uma tarefa que se repete toda semana e meça o ganho.\n\nQual desses você já cometeu? Conta aqui nos comentários.\n\nQuer aplicar IA no seu dia a dia com método? leopontes.com.br/mentoria-produto (link na bio).\n\n#inteligenciaartificial #produtividade #ia #gestaodeprodutos #mentoria",
+   "midia": [
+    "midia/r-pb-2026-12-13-narrado.mp4"
+   ],
+   "capa": "midia/r-pb-2026-12-13-capa.jpg",
+   "nota": "Reel narrado (voz Achird, modelo gemini-3.8-flash-lite-tts), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Professor X, fala conferida com Whisper medium. 27 s."
+  },
+  {
+   "id": "pb-1214-1900",
+   "conta": "pontes_brain",
+   "quando": "2026-12-14T19:00:00-03:00",
+   "formato": "reel",
+   "status": "agendado",
+   "titulo": "Reel: Mentoria ou consultoria?",
+   "legenda": "Mentoria ou consultoria? Depende de quem precisa mudar.\n\nMentoria: é para você. Um a um, para organizar o seu produto com método.\nConsultoria: é para a sua empresa. Diagnóstico, plano e implementação.\n\nNas duas, a inteligência artificial entra para acelerar o trabalho, e a decisão continua com quem conhece o negócio.\n\nNão sabe qual escolher? Me chama: leopontes.com.br/mentoria-produto (link na bio).\n\n#mentoria #consultoria #gestaodeprodutos #inteligenciaartificial #portfolio",
+   "midia": [
+    "midia/r-pb-2026-12-14-narrado.mp4"
+   ],
+   "capa": "midia/r-pb-2026-12-14-capa.jpg",
+   "nota": "Reel narrado (voz Achird, modelo gemini-3.8-flash-lite-tts), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Professor X, fala conferida com Whisper medium. 22 s."
   }
  ]
 }
