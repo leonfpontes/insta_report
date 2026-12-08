@@ -4106,6 +4106,62 @@
    ],
    "capa": "midia/r-pb-2026-12-08-capa.jpg",
    "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Professor X. 30 s, fala conferida com Whisper."
+  },
+  {
+   "id": "pb-1209-1900",
+   "conta": "pontes_brain",
+   "quando": "2026-12-09T19:00:00-03:00",
+   "formato": "reel",
+   "status": "agendado",
+   "titulo": "Reel: Sua ideia está organizada?",
+   "legenda": "Sua ideia de produto está organizada? Ou ela ainda vive só na sua cabeça?\n\nNa mentoria 1:1, a gente transforma a sua ideia em plano, passo a passo, com método. O método tem quatro gates: em cada um, você decide o que passa e o que para.\n\nQuer organizar a sua ideia? leopontes.com.br/mentoria-produto (link na bio).\n\n#inteligenciaartificial #produto #mentoria #consultoria #gestaodeprodutos",
+   "midia": [
+    "midia/r-pb-2026-12-09-narrado.mp4"
+   ],
+   "capa": "midia/r-pb-2026-12-09-capa.jpg",
+   "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. 17 a 21 s, fala conferida com Whisper."
+  },
+  {
+   "id": "pb-1210-1900",
+   "conta": "pontes_brain",
+   "quando": "2026-12-10T19:00:00-03:00",
+   "formato": "reel",
+   "status": "agendado",
+   "titulo": "Reel: IA não decide por você",
+   "legenda": "IA não decide por você. Ela acelera o rascunho, e a decisão continua sendo sua.\n\nEu uso IA todo dia no trabalho de produto e de projetos. Rascunho em minutos, mas a revisão com critério continua humana.\n\nQuer aplicar IA no seu time? leopontes.com.br/mentoria-produto (link na bio).\n\n#inteligenciaartificial #produto #mentoria #consultoria #gestaodeprodutos",
+   "midia": [
+    "midia/r-pb-2026-12-10-narrado.mp4"
+   ],
+   "capa": "midia/r-pb-2026-12-10-capa.jpg",
+   "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. 17 a 21 s, fala conferida com Whisper."
+  },
+  {
+   "id": "pb-1211-1900",
+   "conta": "pontes_brain",
+   "quando": "2026-12-11T19:00:00-03:00",
+   "formato": "reel",
+   "status": "agendado",
+   "titulo": "Reel: Consultoria em governança de portfólio",
+   "legenda": "Consultoria em governança de portfólio: diagnóstico, plano e implementação.\n\nSem diagnóstico não tem plano. Projeto sem prioridade vira fila de espera, e a prioridade precisa ser decidida.\n\nQuer um diagnóstico do seu portfólio? leopontes.com.br/mentoria-produto (link na bio).\n\n#inteligenciaartificial #produto #mentoria #consultoria #gestaodeprodutos",
+   "midia": [
+    "midia/r-pb-2026-12-11-narrado.mp4"
+   ],
+   "capa": "midia/r-pb-2026-12-11-capa.jpg",
+   "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. 17 a 21 s, fala conferida com Whisper."
+  },
+  {
+   "id": "pb-1212-1900",
+   "conta": "pontes_brain",
+   "quando": "2026-12-12T19:00:00-03:00",
+   "formato": "reel",
+   "status": "agendado",
+   "titulo": "Reel: Produto, projetos e IA",
+   "legenda": "Produto, projetos e IA, num profissional só. Eu sou o Leonardo Pontes.\n\nEu criei o Portal PMO e o GiraHub, dois produtos que saíram do papel. Hoje levo essa experiência para mentorados e para empresas.\n\nQuer conversar? leopontes.com.br/mentoria-produto (link na bio).\n\n#inteligenciaartificial #produto #mentoria #consultoria #gestaodeprodutos",
+   "midia": [
+    "midia/r-pb-2026-12-12-narrado.mp4"
+   ],
+   "capa": "midia/r-pb-2026-12-12-capa.jpg",
+   "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. 17 a 21 s, fala conferida com Whisper."
   }
  ]
 }
