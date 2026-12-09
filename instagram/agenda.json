@@ -3160,28 +3160,34 @@
    "conta": "GiraHub",
    "quando": "2026-12-09T13:00:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Stories 09/12 — Gira cheia sem enquete (1/3)",
    "midia": [
     "midia/girahub/gh-1209-1300-s1.jpg"
    ],
    "legenda": "A gira encheu. A casa está em ordem? Pergunta de quem cuida da casa antes da gira.",
    "tentativas": 1,
-   "erro": "/me/media: Only photo or video can be accepted as media type. (The media could not be fetched from this URI: https://instagram.leopontes.com.br/m/444f073ef2a9fe01eea868c1122ad13c0772ef86/midia/girahub/gh-1209-1300-s1.jpg.Please check the limitations section in our development document for more information: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating)"
+   "erro": null,
+   "publicadoEm": "2026-12-09T17:12:51.270Z",
+   "midiaId": "17930333796202315",
+   "link": "https://www.instagram.com/stories/girahuboficial/4048479312718192144"
   },
   {
    "id": "gh-1128-1800b",
    "conta": "GiraHub",
    "quando": "2026-12-09T13:00:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Stories 09/12 — Gira cheia sem enquete (2/3)",
    "midia": [
     "midia/girahub/gh-1209-1300-s2.jpg"
    ],
    "legenda": "Gira cheia pede preparo. Gente certa, tempo certo e a casa organizada antes de abrir a porta.",
    "tentativas": 1,
-   "erro": "/me/media: Only photo or video can be accepted as media type. (The media could not be fetched from this URI: https://instagram.leopontes.com.br/m/444f073ef2a9fe01eea868c1122ad13c0772ef86/midia/girahub/gh-1209-1300-s2.jpg.Please check the limitations section in our development document for more information: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating)"
+   "erro": null,
+   "publicadoEm": "2026-12-09T17:13:08.942Z",
+   "midiaId": "17873357823659033",
+   "link": "https://www.instagram.com/stories/girahuboficial/4048479379407630735"
   },
   {
    "id": "gh-1128-1800c",
