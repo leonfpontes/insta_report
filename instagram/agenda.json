@@ -3672,7 +3672,7 @@
    "conta": "GiraHub",
    "quando": "2026-12-09T12:00:00-03:00",
    "formato": "carrossel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Carrossel 09/12 — Cadastro de médiuns sem caderno",
    "legenda": "Cadastro de médiuns: toda casa tem aquela lista da corrente que só uma pessoa entende. 📒\n\nNo GiraHub, a corrente fica num lugar que qualquer um da direção consegue abrir:\n• nome, contato e data de entrada de cada médium\n• quem é de atendimento e quem trabalha de cambone\n• isenção de mensalidade marcada no próprio cadastro\n• os aniversariantes da semana logo na tela inicial\n\nE na gira, cada senha atendida fica com o nome do médium e do cambone.\n\nO cadastro de médiuns começa no plano Basic, e dá para testar 30 dias do Premium sem cartão.\n\nManda pra quem guarda a lista da corrente aí na sua casa. 🤍\n\n🌐 girahub.com.br (link na bio)\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
    "midia": [
@@ -3680,7 +3680,11 @@
     "midia/girahub/gh-1209-1200-02.jpg",
     "midia/girahub/gh-1209-1200-03.jpg",
     "midia/girahub/gh-1209-1200-04.jpg"
-   ]
+   ],
+   "publicadoEm": "2026-12-09T15:15:58.758Z",
+   "midiaId": "18079382441759558",
+   "link": "https://www.instagram.com/p/Dgu4PmCkRpj/",
+   "erro": null
   },
   {
    "id": "gh-0104-1200",
