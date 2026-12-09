@@ -3639,13 +3639,16 @@
    "conta": "pontes_brain",
    "quando": "2026-12-09T19:00:00-03:00",
    "formato": "story-video",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Story vídeo 12/06 — story-s26-2026-11-11.mp4",
    "midia": [
     "midia/stories/sv-2026-12-06.mp4"
    ],
    "nota": "Lote 1 da faxina do board (04/12/2026): vídeo sem alteração, publicado sem figurinha. Reagendado em 07/12: o caminho da mídia tinha \"instagram/\" duplicado (URL 404, container ERROR). Narração Achird (Gemini TTS) acrescentada pelo Mercúrio em 07/12/2026, a pedido do Leonardo; imagem idêntica à original.",
-   "erro": null
+   "erro": null,
+   "publicadoEm": "2026-12-09T22:14:28.236Z",
+   "midiaId": "18103724027402120",
+   "link": "https://www.instagram.com/stories/pontes_brain/4048630867946788592"
   },
   {
    "id": "sv-1207",
@@ -4141,14 +4144,18 @@
    "conta": "pontes_brain",
    "quando": "2026-12-09T19:00:00-03:00",
    "formato": "reel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Reel: Sua ideia está organizada?",
    "legenda": "Sua ideia de produto está organizada? Ou ela ainda vive só na sua cabeça?\n\nNa mentoria 1:1, a gente transforma a sua ideia em plano, passo a passo, com método. O método tem quatro gates: em cada um, você decide o que passa e o que para.\n\nQuer organizar a sua ideia? leopontes.com.br/mentoria-produto (link na bio).\n\n#inteligenciaartificial #produto #mentoria #consultoria #gestaodeprodutos",
    "midia": [
     "midia/r-pb-2026-12-09-narrado.mp4"
    ],
    "capa": "midia/r-pb-2026-12-09-capa.jpg",
-   "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. 17 a 21 s, fala conferida com Whisper."
+   "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. 17 a 21 s, fala conferida com Whisper.",
+   "publicadoEm": "2026-12-09T22:15:31.646Z",
+   "midiaId": "18021924362990393",
+   "link": "https://www.instagram.com/reel/DgvoN4LvpwJ/",
+   "erro": null
   },
   {
    "id": "pb-1210-1900",
