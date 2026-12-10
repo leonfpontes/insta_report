@@ -496,3 +496,32 @@ test("página do meio que falha com o histórico fora de ordem: posts sai do mai
   const r = await coletar("GiraHub", "tk", { postsAnteriores: conhecidos });
   assert.deepEqual([...r.posts, ...r.postsAnteriores].map((p) => p.id), posts.map((p) => p.id));
 });
+
+test("post antigo já lido e barrado pelo limite mantém o insightsEm e os insights de antes", async () => {
+  const posts = gerarPosts(20, { passo: 2 }); // 15 recentes e 5 antigos, todos já lidos há 2 dias
+  const lidoEm = new Date(Date.now() - 2 * DIA).toISOString();
+  apiFalsa({ posts, trocar: (rota) => (Number(rota.split("/")[1]?.slice(1)) >= 15 && /\/insights$/.test(rota) ? LIMITE : undefined) });
+  const anterior = { posts: posts.map((p) => ({ id: p.id, quando: p.timestamp, insights: { reach: 5 }, insightsEm: lidoEm })) };
+  const r = await coletar("GiraHub", "tk", anterior);
+  const antigos = r.posts.filter((p) => Number(p.id.slice(1)) >= 15);
+  assert.equal(r.coleta.limiteAtingido, true);
+  assert.equal(antigos.length, 5);
+  for (const p of antigos) {
+    assert.equal(p.insightsEm, lidoEm, `${p.id}: a leitura barrada não conta como tentativa`);
+    assert.equal(p.insights.reach, 5);
+  }
+});
+
+for (const [nome, resposta] of [
+  ["HTTP 429", { status: 429, body: {} }],
+  ["código 17", erroApi(400, 17, "User request limit reached")],
+  ["código 32", erroApi(400, 32, "Page request limit reached")],
+  ["código 613", erroApi(400, 613, "Calls within one hour have exceeded the rate")],
+]) {
+  test(`limite por ${nome}: conta como limite e nada vira recusa`, async () => {
+    apiFalsa({ posts: gerarPosts(3), trocar: (rota) => (/\/insights$/.test(rota) ? resposta : undefined) });
+    const r = await coletar("GiraHub", "tk", undefined);
+    assert.equal(r.coleta.limiteAtingido, true);
+    assert.deepEqual(r.limitesApi, []);
+  });
+}
