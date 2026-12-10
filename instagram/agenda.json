@@ -4365,6 +4365,20 @@
       ],
       "capa": "midia/r-pb-2026-12-21-capa.jpg",
       "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. Até 16 s, fala conferida com Whisper medium."
+    },
+    {
+      "id": "gh-1229-1200",
+      "conta": "GiraHub",
+      "quando": "2026-12-29T12:00:00-03:00",
+      "formato": "reel",
+      "status": "agendado",
+      "titulo": "Reels 29/12 — Planilha de mensalidade",
+      "legenda": "Planilha de mensalidade\n\nPlanilha de mensalidade: quem ainda usa? O mês some na pasta do caixa. Quem paga em partes precisa de um lugar só. Conta a sua história nos comentários.\n\nLink na bio. girahub.com.br\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
+      "midia": [
+        "midia/girahub/gh-1229-1200-01.mp4"
+      ],
+      "capa": "midia/girahub/gh-1229-1200-capa.jpg",
+      "nota": "Aprovado pelo Fera em nome do Leonardo no Trello em 10/12/2026 (card jm3yC6VR), v3 de 11,5 s do Flash, voz Achird, sem música. Recurso no ar: pagamento em partes."
     }
   ]
 }
