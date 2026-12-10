@@ -93,8 +93,9 @@ async function api(rota, params, token) {
   const json = await resposta.json().catch(() => ({}));
   if (!resposta.ok || json.error) {
     const codigo = json.error?.code ?? null;
-    if (CODIGOS_LIMITE.has(codigo) || resposta.status === 429) medicao.limite = true;
-    throw Object.assign(new Error(json.error?.message ?? `HTTP ${resposta.status}`), { codigo });
+    const limite = CODIGOS_LIMITE.has(codigo) || resposta.status === 429;
+    if (limite) medicao.limite = true;
+    throw Object.assign(new Error(json.error?.message ?? `HTTP ${resposta.status}`), { codigo, limite });
   }
   return json;
 }
@@ -156,7 +157,7 @@ async function insightsMidia(m, token, ctx) {
     try {
       insights = valores(await api(`/${m.id}/insights`, { metric: METRICAS[tipo] }, token));
     } catch (error) {
-      return { erroInsights: error.message };
+      return { erroInsights: error.message, limite: Boolean(error.limite) };
     }
     for (const metrica of extras) {
       try {
@@ -343,7 +344,10 @@ async function coletar(conta, token, anterior) {
   const ctx = completa
     ? {
         recusadas: new Set(lista(anterior?.limitesApi).filter((l) => l?.data === hojeSP && l.tipo !== "CONTA").map((l) => `${l.tipo}:${l.metrica}`)),
-        recusa: (l) => limites.set(`${l.tipo}:${l.metrica}`, l),
+        // Limite de chamadas não é recusa da métrica: depois dele, nenhum erro vira "a API não permite".
+        recusa: (l) => {
+          if (!medicao.limite) limites.set(`${l.tipo}:${l.metrica}`, l);
+        },
       }
     : null;
   const perfil = await api("/me", { fields: "user_id,username,name,account_type,biography,website,profile_picture_url,followers_count,follows_count,media_count" }, token);
@@ -378,7 +382,9 @@ async function coletar(conta, token, anterior) {
       if (recente || (antigos.has(m.id) && temCota())) {
         const lido = await insightsMidia(m, token, ctx);
         insightsLidos++;
-        item.insightsEm = new Date().toISOString();
+        // Leitura barrada pelo limite não conta como tentativa: o post segue na frente da fila.
+        if (!lido.limite) item.insightsEm = new Date().toISOString();
+        else if (antes?.insightsEm) item.insightsEm = antes.insightsEm;
         if (lido.insights) item.insights = lido.insights;
         else {
           // Falhou agora: fica o número da última leitura boa, com o motivo da falha.
@@ -555,7 +561,9 @@ async function coletar(conta, token, anterior) {
     const desde = new Map(lista(anterior?.limitesApi).filter((l) => l?.tipo && l?.metrica).map((l) => [`${l.tipo}:${l.metrica}`, l]));
     for (const l of lista(anterior?.limitesApi)) {
       const chave = `${l?.tipo}:${l?.metrica}`;
-      if (l?.data === hojeSP && l.tipo !== "CONTA" && ctx.recusadas.has(chave) && !limites.has(chave)) limites.set(chave, l);
+      if (limites.has(chave) || !l?.tipo || !l?.metrica) continue;
+      // Com o limite atingido, o que não deu para testar de novo fica como estava.
+      if (medicao.limite || (l.data === hojeSP && l.tipo !== "CONTA" && ctx.recusadas.has(chave))) limites.set(chave, l);
     }
     r.limitesApi = [...limites.entries()].map(([chave, l]) => ({
       metrica: l.metrica,
@@ -569,9 +577,9 @@ async function coletar(conta, token, anterior) {
   return r;
 }
 
-async function main() {
-  const agenda = JSON.parse(fs.readFileSync(AGENDA, "utf8"));
-  const anterior = fs.existsSync(SAIDA) ? JSON.parse(fs.readFileSync(SAIDA, "utf8")) : { contas: {} };
+export async function main({ arquivoAgenda = AGENDA, arquivoSaida = SAIDA } = {}) {
+  const agenda = JSON.parse(fs.readFileSync(arquivoAgenda, "utf8"));
+  const anterior = fs.existsSync(arquivoSaida) ? JSON.parse(fs.readFileSync(arquivoSaida, "utf8")) : { contas: {} };
   const saida = { geradoEm: new Date().toISOString(), esquema: ESQUEMA, contas: {} };
   for (const conta of Object.keys(agenda.contas ?? {})) {
     const token = process.env[tokenEnv(conta)];
@@ -613,8 +621,8 @@ async function main() {
     console.log(`${conta}: ${medicao.chamadas} chamadas em ${((Date.now() - inicio) / 1000).toFixed(1)} s, uso da cota ${medicao.usoPct ?? "não informado"}${medicao.limite ? ", LIMITE ATINGIDO" : ""}`);
   }
   for (const aviso of new Set(avisos)) console.log(aviso);
-  fs.writeFileSync(SAIDA, JSON.stringify(saida, null, 1) + "\n");
-  console.log(`metricas.json: ${fs.statSync(SAIDA).size} bytes`);
+  fs.writeFileSync(arquivoSaida, JSON.stringify(saida, null, 1) + "\n");
+  console.log(`metricas.json: ${fs.statSync(arquivoSaida).size} bytes`);
 }
 
 export { coletar };

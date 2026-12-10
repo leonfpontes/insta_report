@@ -115,7 +115,10 @@ inteiro em [metricas-exemplo-v2.json](metricas-exemplo-v2.json); o teste
 - `online_followers` é `{ dia, porHora: { "0": n, …, "23": n } }` ou `{ erro }`.
 - `limitesApi` lista o que a API recusou, sem repetir (tipo, métrica): `desde` é a primeira data (em
   São Paulo) em que a recusa apareceu e `data`, a última. Uma métrica de mídia recusada só volta a
-  ser pedida no dia seguinte. Detalhes e datas dos testes em [limites-da-api.md](limites-da-api.md).
+  ser pedida no dia seguinte. Quando a rodada bate no limite de chamadas, nenhum erro vira recusa e
+  as recusas anteriores ficam como estavam; um post cuja leitura foi barrada pelo limite não ganha
+  `insightsEm` e segue na frente da fila. Detalhes e datas dos testes em
+  [limites-da-api.md](limites-da-api.md).
 - `coleta` mede a rodada: chamadas, duração, páginas de posts, leituras de insights, uso da cota
   informado pela API (`null` quando ela não informa) e se o limite foi atingido. A coleta para os
   posts antigos com 150 chamadas na conta, quando a API responde com o código de limite ou quando o

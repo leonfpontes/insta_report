@@ -2,9 +2,11 @@
 // acumulados, período anterior, online_followers e recusas. Nenhuma chamada sai para a rede.
 import { test, beforeEach, after } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, mkdtempSync, writeFileSync, readFileSync, rmSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import {
-  coletar, listarMidia, juntarDiario, online, escolherAntigos, usoDaCota, medicao,
+  coletar, main, listarMidia, juntarDiario, online, escolherAntigos, usoDaCota, medicao,
   ANTIGOS_POR_RODADA, TETO_CHAMADAS, ESQUEMA,
 } from "../metricas.mjs";
 
@@ -378,4 +380,119 @@ test("a saída do coletor cumpre o contrato do metricas.json (duas rodadas, trê
   const texto = JSON.stringify(doc, null, 1);
   assert.deepEqual(conferir(JSON.parse(texto), { bytes: Buffer.byteLength(texto) }), []);
   assert.ok(g2.postsAnteriores.length > 0 && g2.limitesApi.length > 0, "o teste cobre os campos novos");
+});
+
+// QA do Demolidor (bug FVVkkr3V): limite de chamadas não é recusa, nem tentativa de leitura.
+const LIMITE = erroApi(400, 4, "Application request limit reached");
+
+test("limite de chamadas na conta: nada vira 'a API não permite' e as recusas anteriores ficam", async () => {
+  const posts = gerarPosts(3);
+  apiFalsa({ posts, trocar: (rota) => (/\/insights$/.test(rota) ? LIMITE : undefined) });
+  const antes = [
+    { metrica: "follows", tipo: "REELS", mensagem: "não suportado", desde: "2026-12-01", data: "2026-12-09" },
+    { metrica: "online_followers", tipo: "CONTA", mensagem: "vazio", desde: "2026-12-02", data: "2026-12-09" },
+  ];
+  const r = await coletar("GiraHub", "tk", { limitesApi: antes });
+  assert.equal(r.coleta.limiteAtingido, true);
+  assert.deepEqual(r.limitesApi, antes, "sem recusa nova e sem perder as de antes");
+  assert.ok(r.diario.reach.erro && r.resumoAnterior["7d"].erro, "os erros ficam nos próprios campos");
+});
+
+test("post antigo barrado pelo limite não ganha insightsEm e segue na frente da fila", async () => {
+  const posts = gerarPosts(40, { passo: 2 }); // 15 recentes, 25 antigos
+  const antigo = (id) => Number(id.slice(1)) >= 15;
+  apiFalsa({ posts, trocar: (rota) => (antigo(rota.split("/")[1] ?? "m0") && /\/insights$/.test(rota) ? LIMITE : undefined) });
+  const lidoEm = "2026-11-01T00:00:00.000Z";
+  const anterior = { posts: [{ id: "m0039", quando: posts[39].timestamp, insights: { reach: 5 }, insightsEm: lidoEm }] };
+  const r = await coletar("GiraHub", "tk", anterior);
+  const todos = [...r.posts, ...r.postsAnteriores];
+  const antigos = todos.filter((p) => antigo(p.id));
+  assert.ok(antigos.filter((p) => p.id !== "m0039").every((p) => p.insightsEm === undefined), "nenhum antigo nunca lido ganha insightsEm");
+  assert.equal(todos.find((p) => p.id === "m0039").insightsEm, lidoEm);
+  const fila = escolherAntigos(posts, new Map(todos.map((p) => [p.id, p])));
+  assert.equal(fila.length, 25, "todos os antigos continuam na fila");
+});
+
+test("valores fixos: 40 leituras antigas por rodada, 20 h entre leituras, teto 150, esquema 2", () => {
+  assert.equal(ANTIGOS_POR_RODADA, 40);
+  assert.equal(TETO_CHAMADAS, 150);
+  assert.equal(ESQUEMA, 2);
+  const agora = Date.now();
+  const midia = Array.from({ length: 45 }, (_, i) => ({ id: `x${i}`, timestamp: iso(agora - (40 + i) * DIA) }));
+  midia.push({ id: "h19", timestamp: iso(agora - 100 * DIA) }, { id: "h21", timestamp: iso(agora - 101 * DIA) });
+  const antes = new Map([
+    ["h19", { insightsEm: new Date(agora - 19.5 * 3600_000).toISOString() }],
+    ["h21", { insightsEm: new Date(agora - 20.5 * 3600_000).toISOString() }],
+  ]);
+  const fila = escolherAntigos(midia, antes, agora);
+  assert.equal(fila.length, 40);
+  assert.ok(!fila.includes("h19"), "lido há 19,5 h espera");
+  assert.deepEqual(escolherAntigos(midia.slice(45), antes, agora), ["h21"], "lido há 20,5 h volta; há 19,5 h espera");
+});
+
+test("teto de 150 chamadas: com 160 posts recentes, os antigos ficam para a próxima rodada", async () => {
+  const recentes = gerarPosts(160, { passo: 0.15 });
+  const antigos = gerarPosts(10, { passo: 1 }).map((p, i) => ({ ...p, id: `a${i}`, timestamp: iso(Date.now() - (40 + i) * DIA) }));
+  apiFalsa({ posts: [...recentes, ...antigos] });
+  const r = await coletar("GiraHub", "tk", undefined);
+  const todos = [...r.posts, ...r.postsAnteriores];
+  assert.ok(r.coleta.chamadas >= 150);
+  assert.ok(todos.filter((p) => p.id.startsWith("a")).every((p) => /ainda não lidos/.test(p.erroInsights) && !p.insightsEm));
+  assert.equal(r.coleta.limiteAtingido, false);
+});
+
+test("main(): grava esquema 2 no topo, conexão por conta e lê a rodada anterior", async () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "metricas-main-"));
+  const arquivoAgenda = path.join(dir, "agenda.json");
+  const arquivoSaida = path.join(dir, "metricas.json");
+  writeFileSync(arquivoAgenda, JSON.stringify({ contas: { GiraHub: {}, leopontesrp: {}, pontes_brain: {} } }));
+  const env = { ...process.env };
+  process.env.IG_TOKEN_GIRAHUB = "tk";
+  process.env.IG_TOKEN_LEOPONTESRP = "tk";
+  delete process.env.IG_TOKEN_PONTES_BRAIN;
+  const log = console.log;
+  console.log = () => {};
+  try {
+    apiFalsa({ posts: gerarPosts(70, { passo: 0.5 }) });
+    await main({ arquivoAgenda, arquivoSaida });
+    const d1 = JSON.parse(readFileSync(arquivoSaida, "utf8"));
+    assert.deepEqual(Object.keys(d1).slice(0, 2), ["geradoEm", "esquema"]);
+    assert.equal(d1.esquema, 2);
+    assert.equal(d1.contas.GiraHub.conexao.ok, true);
+    assert.equal(d1.contas.GiraHub.postsAnteriores.length, 20);
+    assert.equal(d1.contas.leopontesrp.postsAnteriores, undefined);
+    assert.equal(d1.contas.pontes_brain.conexao.ok, false, "sem token, a conta fica com o erro");
+    await main({ arquivoAgenda, arquivoSaida });
+    const d2 = JSON.parse(readFileSync(arquivoSaida, "utf8"));
+    assert.equal(d2.contas.GiraHub.resumoHistorico.length, 1, "a segunda rodada junta à primeira, sem repetir o dia");
+    if (existsSync(CONTRATO)) {
+      const { conferir } = await import(CONTRATO);
+      const texto = readFileSync(arquivoSaida, "utf8");
+      assert.deepEqual(conferir(JSON.parse(texto), { bytes: Buffer.byteLength(texto) }), []);
+    }
+  } finally {
+    console.log = log;
+    process.env = env;
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("limite numa métrica extra de um reel não tira a métrica dos outros reels da rodada", async () => {
+  const posts = gerarPosts(2, { reels: [0, 1] });
+  let barrou = false;
+  apiFalsa({
+    posts,
+    recusaReels: ["follows"],
+    trocar: (rota, q) => (rota === "/m0000/insights" && q.metric === "likes" && !barrou ? ((barrou = true), LIMITE) : undefined),
+  });
+  const r = await coletar("pontes_brain", "tk", undefined);
+  assert.equal(r.posts[1].insights.likes, 7);
+});
+
+test("página do meio que falha com o histórico fora de ordem: posts sai do mais novo para o mais velho", async () => {
+  const posts = gerarPosts(120);
+  apiFalsa({ posts, trocar: (rota, q) => (rota === "/me/media" && q.after === "50" ? erroApi(500, 2, "falha temporária") : undefined) });
+  const conhecidos = posts.slice(50).map((p) => ({ id: p.id, quando: p.timestamp, insights: { reach: 1 } })).reverse();
+  const r = await coletar("GiraHub", "tk", { postsAnteriores: conhecidos });
+  assert.deepEqual([...r.posts, ...r.postsAnteriores].map((p) => p.id), posts.map((p) => p.id));
 });
