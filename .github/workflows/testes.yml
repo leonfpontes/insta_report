@@ -1,0 +1,29 @@
+name: Testes
+
+# Roda os testes dos scripts (npm test) e a checagem de sintaxe (npm run check) em todo PR e em
+# todo push na main que mexa em código. Não precisa de npm ci: os scripts não têm dependências.
+
+on:
+  pull_request:
+    paths: ["scripts/**", "lib/**", "api/**", "package.json", ".github/workflows/**"]
+  push:
+    branches: [main]
+    paths: ["scripts/**", "lib/**", "api/**", "package.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: npm test
+        run: npm test
+      - name: npm run check
+        run: npm run check

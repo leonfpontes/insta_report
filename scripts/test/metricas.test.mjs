@@ -1,0 +1,346 @@
+// Coletor de métricas (scripts/metricas.mjs) contra uma API falsa: paginação, teto de chamadas,
+// acumulados, período anterior, online_followers e recusas. Nenhuma chamada sai para a rede.
+import { test, beforeEach, after } from "node:test";
+import assert from "node:assert/strict";
+import {
+  coletar, listarMidia, juntarDiario, online, escolherAntigos, usoDaCota, medicao,
+  ANTIGOS_POR_RODADA, TETO_CHAMADAS, ESQUEMA,
+} from "../metricas.mjs";
+
+const fetchOriginal = globalThis.fetch;
+after(() => {
+  globalThis.fetch = fetchOriginal;
+});
+
+const DIA = 86400_000;
+const iso = (ms) => new Date(ms).toISOString().replace(/\.\d+Z$/, "+0000");
+const hojeSP = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+
+/** n posts, do mais novo para o mais velho, um a cada `passo` dias. */
+function gerarPosts(n, { passo = 1, reels = [] } = {}) {
+  return Array.from({ length: n }, (_, i) => ({
+    id: `m${String(i).padStart(4, "0")}`,
+    caption: `post ${i}`,
+    media_type: reels.includes(i) ? "VIDEO" : "IMAGE",
+    media_product_type: reels.includes(i) ? "REELS" : "FEED",
+    permalink: `https://www.instagram.com/p/${i}/`,
+    timestamp: iso(Date.now() - (i * passo + 0.5) * DIA),
+    like_count: i,
+    comments_count: 0,
+    media_url: `https://cdn.example/${i}.jpg`,
+  }));
+}
+
+const erroApi = (status, code, message) => ({ status, body: { error: { code, message } } });
+
+/**
+ * API falsa. `posts`: mídias da conta. `recusaReels`: métricas que a API recusa em Reels.
+ * `trocar(rota, q)` devolve uma resposta {status, body, headers} para mudar o padrão.
+ */
+function apiFalsa({ posts = [], recusaReels = [], trocar = () => undefined, pagina = 50 } = {}) {
+  const chamadas = [];
+  globalThis.fetch = async (endereco) => {
+    const url = new URL(endereco);
+    const q = Object.fromEntries(url.searchParams);
+    assert.ok(q.access_token, "toda chamada leva o token");
+    delete q.access_token;
+    const rota = url.pathname.replace(/^\/v[\d.]+/, "");
+    chamadas.push({ rota, q });
+    const r = trocar(rota, q) ?? padrao(rota, q);
+    return new Response(JSON.stringify(r.body), { status: r.status ?? 200, headers: r.headers ?? {} });
+  };
+  const porId = new Map(posts.map((p) => [p.id, p]));
+  function padrao(rota, q) {
+    if (rota === "/me") return { body: { user_id: "u1", username: "conta", followers_count: 50, follows_count: 9, media_count: posts.length } };
+    if (rota === "/me/media") {
+      const inicio = Number(q.after ?? 0);
+      const fim = Math.min(inicio + Number(q.limit ?? pagina), posts.length);
+      const body = { data: posts.slice(inicio, fim) };
+      if (fim < posts.length) body.paging = { cursors: { after: String(fim) }, next: "https://graph.instagram.com/next" };
+      return { body };
+    }
+    if (rota === "/me/stories") return { body: { data: [] } };
+    const id = rota.split("/")[1];
+    if (porId.has(id)) {
+      const metricas = q.metric.split(",");
+      if (porId.get(id).media_product_type === "REELS" && metricas.some((m) => recusaReels.includes(m))) {
+        return erroApi(400, 100, "(#100) metric not supported for this media product type");
+      }
+      return { body: { data: metricas.map((name) => ({ name, values: [{ value: 7 }] })) } };
+    }
+    if (id === "u1") {
+      if (q.metric === "online_followers") return erroApi(400, 100, "(#100) online_followers requires 100 followers");
+      if (q.breakdown && q.breakdown !== "follow_type") return erroApi(400, 100, "(#100) Not enough users");
+      if (q.metric_type === "total_value" && !q.breakdown) {
+        return { body: { data: q.metric.split(",").map((name) => ({ name, total_value: { value: (Number(q.until) - Number(q.since)) / 86400 } })) } };
+      }
+      if (q.breakdown === "follow_type") return { body: { data: [] } };
+      // Série diária: os 3 últimos dias.
+      return { body: { data: [{ values: [3, 2, 1].map((d) => ({ end_time: iso(Date.now() - d * DIA).slice(0, 10) + "T08:00:00+0000", value: 10 * d })) }] } };
+    }
+    return erroApi(404, 803, "rota desconhecida no teste");
+  }
+  return chamadas;
+}
+
+beforeEach(() => {
+  Object.assign(medicao, { chamadas: 0, usoPct: null, limite: false });
+});
+
+test("pagina todos os posts: 144 posts viram 50 em posts e 94 em postsAnteriores", async () => {
+  const posts = gerarPosts(144, { passo: 0.5 });
+  const chamadas = apiFalsa({ posts });
+  const r = await coletar("GiraHub", "tk", undefined);
+  assert.equal(chamadas.filter((c) => c.rota === "/me/media").length, 3);
+  assert.equal(r.coleta.paginas, 3);
+  assert.equal(r.posts.length, 50);
+  assert.equal(r.postsAnteriores.length, 94);
+  assert.deepEqual([...r.posts, ...r.postsAnteriores].map((p) => p.id), posts.map((p) => p.id), "mesma ordem, sem id repetido");
+  for (const p of [...r.posts, ...r.postsAnteriores]) assert.ok(p.insights || p.erroInsights, `${p.id} tem insights ou erro`);
+  for (const p of r.postsAnteriores) {
+    assert.equal(p.imagem, undefined);
+    assert.equal(p.filhos, undefined);
+    assert.equal(p.serie, undefined);
+  }
+  assert.ok(r.posts.every((p) => Array.isArray(p.serie)));
+});
+
+test("leopontesrp segue a coleta de antes: uma página, sem campos novos", async () => {
+  const chamadas = apiFalsa({ posts: gerarPosts(80) });
+  const r = await coletar("leopontesrp", "tk", undefined);
+  assert.equal(chamadas.filter((c) => c.rota === "/me/media").length, 1);
+  assert.equal(r.posts.length, 50);
+  for (const campo of ["postsAnteriores", "diarioHistorico", "resumoAnterior", "resumoHistorico", "online_followers", "limitesApi", "coleta"]) {
+    assert.equal(r[campo], undefined, campo);
+  }
+  assert.ok(r.posts.every((p) => p.insightsEm === undefined));
+  // Posts com mais de 90 dias continuam sem insights nessa conta.
+  assert.ok(r.posts.filter((p) => Date.now() - new Date(p.quando) > 90 * DIA).every((p) => !p.insights));
+  assert.ok(!chamadas.some((c) => c.q.metric === "online_followers"));
+});
+
+test("página do meio que falha: para ali e mantém os posts que já conhecia", async () => {
+  const posts = gerarPosts(120);
+  apiFalsa({ posts, trocar: (rota, q) => (rota === "/me/media" && q.after === "50" ? erroApi(500, 2, "falha temporária") : undefined) });
+  const anterior = { posts: posts.slice(0, 50).map((p) => ({ id: p.id })), postsAnteriores: posts.slice(50).map((p) => ({ id: p.id, quando: p.timestamp, insights: { reach: 1 } })) };
+  const r = await coletar("GiraHub", "tk", anterior);
+  assert.equal(r.posts.length + r.postsAnteriores.length, 120);
+  assert.equal(r.postsAnteriores[0].insights.reach, 1);
+});
+
+test("listarMidia resiste a resposta estranha: data null, objeto, id faltando, cursor de outro tipo", async () => {
+  for (const body of [{ data: null }, { data: {} }, {}, { data: [{ caption: "sem id" }, null, 3] }]) {
+    apiFalsa({ trocar: (rota) => (rota === "/me/media" ? { body } : undefined) });
+    const { midia } = await listarMidia("GiraHub", "tk", true);
+    assert.deepEqual(midia, []);
+  }
+  apiFalsa({ trocar: (rota) => (rota === "/me/media" ? { body: { data: gerarPosts(2), paging: { next: "x", cursors: { after: 5 } } } } : undefined) });
+  const { midia, paginas } = await listarMidia("GiraHub", "tk", true);
+  assert.equal(midia.length, 2);
+  assert.equal(paginas, 1, "cursor que não é texto não pagina");
+});
+
+test("paginação sem fim para no teto de páginas e não repete post", async () => {
+  const chamadas = apiFalsa({ trocar: (rota) => (rota === "/me/media" ? { body: { data: gerarPosts(3), paging: { next: "x", cursors: { after: "igual" } } } } : undefined) });
+  const { midia, paginas, incompleta } = await listarMidia("GiraHub", "tk", true);
+  assert.equal(midia.length, 3);
+  assert.equal(paginas, 40);
+  assert.equal(incompleta, true);
+  assert.equal(chamadas.length, 40);
+});
+
+test("token recusado numa página do meio derruba a conta (como hoje)", async () => {
+  apiFalsa({ posts: gerarPosts(120), trocar: (rota, q) => (rota === "/me/media" && q.after ? erroApi(400, 190, "Error validating access token") : undefined) });
+  await assert.rejects(coletar("GiraHub", "tk", undefined), /access token/);
+});
+
+test("posts antigos: no máximo ANTIGOS_POR_RODADA leituras por rodada; o resto entra na fila e sai na próxima", async () => {
+  const posts = gerarPosts(130, { passo: 2 }); // 15 recentes (< 30 dias) e 115 antigos
+  const recentes = posts.filter((p) => Date.now() - new Date(p.timestamp) < 30 * DIA).length;
+  apiFalsa({ posts });
+  const r1 = await coletar("GiraHub", "tk", undefined);
+  const todos1 = [...r1.posts, ...r1.postsAnteriores];
+  assert.equal(r1.coleta.insightsLidos, recentes + ANTIGOS_POR_RODADA);
+  const fila = todos1.filter((p) => /ainda não lidos/.test(p.erroInsights ?? ""));
+  assert.equal(fila.length, 130 - recentes - ANTIGOS_POR_RODADA);
+  assert.ok(r1.coleta.chamadas <= TETO_CHAMADAS);
+  // Próxima rodada: os que estavam na fila (nunca lidos) vêm primeiro; os lidos agora esperam 20 h.
+  apiFalsa({ posts });
+  const r2 = await coletar("GiraHub", "tk", r1);
+  const lidosAgora = [...r2.posts, ...r2.postsAnteriores].filter((p) => p.insightsEm >= r2.coletadoEm && Date.now() - new Date(p.quando) >= 30 * DIA);
+  assert.equal(lidosAgora.length, ANTIGOS_POR_RODADA);
+  assert.ok(lidosAgora.every((p) => fila.some((f) => f.id === p.id)));
+});
+
+test("escolherAntigos: nunca lido primeiro, depois o lido há mais tempo; lido há menos de 20 h fica", () => {
+  const agora = Date.now();
+  const midia = [{ id: "a", timestamp: iso(agora - 40 * DIA) }, { id: "b", timestamp: iso(agora - 50 * DIA) }, { id: "c", timestamp: iso(agora - 60 * DIA) }, { id: "d", timestamp: iso(agora - 70 * DIA) }, { id: "novo", timestamp: iso(agora - DIA) }];
+  const antes = new Map([
+    ["a", { insights: {}, insightsEm: new Date(agora - 2 * DIA).toISOString() }],
+    ["b", { insights: {}, insightsEm: new Date(agora - 5 * 3600_000).toISOString() }],
+    ["c", { insights: {} }],
+  ]);
+  assert.deepEqual(escolherAntigos(midia, antes, agora), ["d", "c", "a"]);
+});
+
+test("limite de chamadas da API (código 4): para os posts antigos e mantém o número anterior", async () => {
+  const posts = gerarPosts(60, { passo: 2 });
+  let lidas = 0;
+  apiFalsa({
+    posts,
+    trocar: (rota) => {
+      if (/^\/m\d+\/insights$/.test(rota) && ++lidas > 20) return erroApi(400, 4, "Application request limit reached");
+      return undefined;
+    },
+  });
+  const anterior = { posts: posts.map((p) => ({ id: p.id, insights: { reach: 99 }, insightsEm: "2026-01-01T00:00:00.000Z" })) };
+  const r = await coletar("GiraHub", "tk", anterior);
+  assert.equal(r.coleta.limiteAtingido, true);
+  const todos = [...r.posts, ...r.postsAnteriores];
+  assert.ok(todos.every((p) => p.insights), "nenhum post perde os insights");
+  assert.ok(todos.filter((p) => p.insights.reach === 99).length >= 39);
+  assert.deepEqual(r.limitesApi.filter((l) => l.tipo !== "CONTA"), [], "limite de chamadas não vira recusa de métrica");
+});
+
+test("Reels: follows e profile_visits recusados vão para limitesApi e não são pedidos de novo no mesmo dia", async () => {
+  const posts = gerarPosts(5, { reels: [0, 2] });
+  apiFalsa({ posts, recusaReels: ["follows", "profile_visits"] });
+  const r1 = await coletar("pontes_brain", "tk", undefined);
+  const reels = r1.limitesApi.filter((l) => l.tipo === "REELS").map((l) => l.metrica).sort();
+  assert.deepEqual(reels, ["follows", "profile_visits"]);
+  for (const l of r1.limitesApi) {
+    assert.equal(l.data, hojeSP());
+    assert.equal(l.desde, hojeSP());
+    assert.match(l.mensagem, /\S/);
+  }
+  assert.equal(r1.posts[0].insights.likes, 7, "as outras métricas do reel continuam");
+  const chamadas = apiFalsa({ posts, recusaReels: ["follows", "profile_visits"] });
+  const r2 = await coletar("pontes_brain", "tk", { ...r1, limitesApi: r1.limitesApi.map((l) => ({ ...l, desde: "2026-12-01" })) });
+  assert.ok(!chamadas.some((c) => /follows/.test(c.q.metric ?? "") && c.rota.startsWith("/m0000")));
+  const follows = r2.limitesApi.find((l) => l.tipo === "REELS" && l.metrica === "follows");
+  assert.equal(follows.desde, "2026-12-01", "desde é a primeira data");
+  assert.equal(follows.data, hojeSP());
+  const chaves = r2.limitesApi.map((l) => `${l.tipo}:${l.metrica}`);
+  assert.equal(new Set(chaves).size, chaves.length, "sem recusa repetida");
+});
+
+test("diarioHistorico: dias fora da janela ficam, sem repetir dia; um erro não apaga nada", async () => {
+  apiFalsa();
+  const velho = [{ dia: "2026-01-01", valor: 5 }, { dia: "2026-01-02", valor: 6 }];
+  const r = await coletar("GiraHub", "tk", { diarioHistorico: { reach: velho, follower_count: velho } });
+  assert.equal(r.diario.reach.length, 3, "diario continua só com a janela da API");
+  assert.equal(r.diarioHistorico.reach.length, 5);
+  assert.deepEqual(r.diarioHistorico.reach.slice(0, 2), velho);
+  apiFalsa({ trocar: (rota, q) => (rota === "/u1/insights" && q.metric === "reach" && q.period === "day" && !q.metric_type ? erroApi(500, 1, "instável") : undefined) });
+  const r2 = await coletar("GiraHub", "tk", r);
+  assert.deepEqual(r2.diario.reach, { erro: "instável" });
+  assert.deepEqual(r2.diarioHistorico.reach, r.diarioHistorico.reach);
+});
+
+test("juntarDiario: o novo vence, null não apaga número, dia inválido e tipo trocado saem, teto respeitado", () => {
+  const antigo = [{ dia: "2026-12-01", valor: 1 }, { dia: "2026-12-02", valor: 2 }];
+  const novo = [{ dia: "2026-12-02", valor: 3 }, { dia: "2026-12-01", valor: null }, { dia: "2026-12-03", valor: "4" }, { dia: "ontem", valor: 1 }, null, { valor: 9 }];
+  assert.deepEqual(juntarDiario(antigo, novo), [{ dia: "2026-12-01", valor: 1 }, { dia: "2026-12-02", valor: 3 }, { dia: "2026-12-03", valor: null }]);
+  assert.deepEqual(juntarDiario({ erro: "x" }, "nada"), []);
+  const muitos = Array.from({ length: 1200 }, (_, i) => ({ dia: new Date(Date.UTC(2023, 0, 1) + i * DIA).toISOString().slice(0, 10), valor: i }));
+  const out = juntarDiario(muitos, []);
+  assert.equal(out.length, 1100);
+  assert.equal(out.at(-1).valor, 1199, "o teto corta os mais velhos");
+});
+
+test("resumo traz o período imediatamente anterior, com as mesmas métricas", async () => {
+  const chamadas = apiFalsa();
+  const r = await coletar("GiraHub", "tk", undefined);
+  assert.deepEqual(Object.keys(r.resumoAnterior), ["7d", "28d"]);
+  assert.deepEqual(Object.keys(r.resumoAnterior["7d"]), Object.keys(r.resumo["7d"]));
+  const totais = chamadas.filter((c) => c.rota === "/u1/insights" && c.q.metric_type === "total_value" && !c.q.breakdown);
+  const atual7 = totais.find((c) => Number(c.q.until) - Number(c.q.since) === 7 * 86400 && Math.abs(Number(c.q.until) - Date.now() / 1000) < 60);
+  const ant7 = totais.find((c) => Number(c.q.until) === Number(atual7.q.since));
+  assert.ok(ant7, "o anterior de 7d termina onde o atual começa");
+  assert.equal(Number(ant7.q.until) - Number(ant7.q.since), 7 * 86400);
+  const ant28 = totais.filter((c) => Number(c.q.until) - Number(c.q.since) === 28 * 86400).sort((a, b) => a.q.until - b.q.until)[0];
+  assert.ok(Math.abs(Number(ant28.q.until) - (Date.now() / 1000 - 28 * 86400)) < 60);
+});
+
+test("resumoAnterior com erro fica com o motivo; a coleta segue", async () => {
+  apiFalsa({ trocar: (rota, q) => (rota === "/u1/insights" && q.metric_type === "total_value" && !q.breakdown && Number(q.until) < Date.now() / 1000 - 3600 ? erroApi(400, 100, "(#100) since too old") : undefined) });
+  const r = await coletar("GiraHub", "tk", undefined);
+  assert.deepEqual(r.resumoAnterior["28d"], { erro: "(#100) since too old" });
+  assert.equal(typeof r.resumo["28d"].reach, "number");
+  assert.ok(r.limitesApi.some((l) => l.metrica === "resumo 28d anterior"));
+});
+
+test("resumoHistorico: um por dia; janela com erro não entra nem apaga um valor bom do dia", async () => {
+  apiFalsa();
+  const r1 = await coletar("GiraHub", "tk", { resumoHistorico: [{ data: "2026-01-01", "7d": { reach: 1 } }, "lixo", { data: 3 }] });
+  assert.equal(r1.resumoHistorico.length, 2);
+  assert.equal(r1.resumoHistorico.at(-1).data, hojeSP());
+  apiFalsa({ trocar: (rota, q) => (rota === "/u1/insights" && q.metric_type === "total_value" && !q.breakdown && Number(q.until) - Number(q.since) === 7 * 86400 ? erroApi(500, 1, "instável") : undefined) });
+  const r2 = await coletar("GiraHub", "tk", r1);
+  assert.equal(r2.resumoHistorico.length, 2, "mesmo dia não repete");
+  assert.deepEqual(r2.resumoHistorico.at(-1)["7d"], r1.resumoHistorico.at(-1)["7d"], "erro não apaga o valor bom do dia");
+  apiFalsa({ trocar: (rota, q) => (rota === "/u1/insights" && q.metric_type === "total_value" && !q.breakdown && Number(q.until) - Number(q.since) === 7 * 86400 ? erroApi(500, 1, "instável") : undefined) });
+  const r3 = await coletar("GiraHub", "tk", undefined);
+  assert.equal(r3.resumoHistorico.at(-1)["7d"], undefined, "janela com erro nunca entra");
+  assert.equal(typeof r3.resumoHistorico.at(-1)["28d"].reach, "number");
+});
+
+test("online_followers: recusa vira erro e limitesApi; valores viram porHora", async () => {
+  apiFalsa();
+  const r = await coletar("GiraHub", "tk", undefined);
+  assert.match(r.online_followers.erro, /100 followers/);
+  assert.ok(r.limitesApi.some((l) => l.tipo === "CONTA" && l.metrica === "online_followers"));
+  apiFalsa({ trocar: (rota, q) => (q.metric === "online_followers" ? { body: { data: [{ name: "online_followers", values: [{ end_time: "2026-12-09T08:00:00+0000", value: { 0: 3, 13: 8 } }, { end_time: "2026-12-10T08:00:00+0000", value: {} }] }] } } : undefined) });
+  const r2 = await coletar("GiraHub", "tk", undefined);
+  assert.deepEqual(r2.online_followers, { dia: "2026-12-09", porHora: { 0: 3, 13: 8 } });
+  assert.ok(!r2.limitesApi.some((l) => l.metrica === "online_followers"));
+});
+
+test("online(): null, array, campo faltando e tipo trocado não quebram", () => {
+  for (const json of [null, {}, { data: null }, { data: [{}] }, { data: [{ values: "x" }] }, { data: [{ values: [{ value: [1, 2] }] }] }, { data: [{ values: [{ value: { 0: "3", 99: 1 } }] }] }]) {
+    assert.deepEqual(online(json), { erro: "a API não devolveu valores" });
+  }
+  assert.deepEqual(online({ data: [{ values: [{ value: { "07": 2 } }] }] }), { dia: null, porHora: { 7: 2 } });
+});
+
+test("usoDaCota lê só números dos cabeçalhos e ignora lixo", () => {
+  const h = (o) => new Headers(o);
+  assert.equal(usoDaCota(h({ "x-app-usage": JSON.stringify({ call_count: 12, total_time: 30, total_cputime: 4 }) })), 30);
+  assert.equal(usoDaCota(h({ "x-business-use-case-usage": JSON.stringify({ 1789: [{ type: "instagram", call_count: 55, total_time: 2 }] }) })), 55);
+  assert.equal(usoDaCota(h({ "x-app-usage": "não é json" })), null);
+  assert.equal(usoDaCota(h({ "x-app-usage": JSON.stringify({ call_count: "90" }) })), null);
+  assert.equal(usoDaCota(h({})), null);
+  assert.equal(usoDaCota(undefined), null);
+});
+
+test("uso da cota acima de 80% para as leituras de posts antigos", async () => {
+  const posts = gerarPosts(60, { passo: 2 });
+  apiFalsa({ posts, trocar: (rota) => (rota === "/me" ? { body: { user_id: "u1", username: "c" }, headers: { "x-app-usage": JSON.stringify({ call_count: 85 }) } } : undefined) });
+  const r = await coletar("GiraHub", "tk", undefined);
+  assert.equal(r.coleta.usoApiPct, 85);
+  const recentes = posts.filter((p) => Date.now() - new Date(p.timestamp) < 30 * DIA).length;
+  assert.equal(r.coleta.insightsLidos, recentes, "só os recentes");
+});
+
+test("coleta registra a medição da rodada", async () => {
+  const chamadas = apiFalsa({ posts: gerarPosts(3) });
+  const r = await coletar("pontes_brain", "tk", undefined);
+  assert.equal(r.coleta.chamadas, chamadas.length);
+  assert.equal(typeof r.coleta.duracaoMs, "number");
+  assert.equal(r.coleta.paginas, 1);
+  assert.equal(r.coleta.limiteAtingido, false);
+  assert.equal(ESQUEMA, 2);
+});
+
+test("limite de chamadas no meio das métricas extras de um reel não vira recusa da métrica", async () => {
+  const posts = gerarPosts(1, { reels: [0] });
+  apiFalsa({
+    posts,
+    recusaReels: ["follows"],
+    trocar: (rota, q) => (rota === "/m0000/insights" && q.metric === "likes" ? erroApi(400, 4, "Application request limit reached") : undefined),
+  });
+  const r = await coletar("pontes_brain", "tk", undefined);
+  assert.equal(r.coleta.limiteAtingido, true);
+  assert.deepEqual(r.limitesApi.filter((l) => l.tipo === "REELS"), []);
+  assert.equal(r.posts[0].insights.views, 7, "as métricas base ficam");
+});
