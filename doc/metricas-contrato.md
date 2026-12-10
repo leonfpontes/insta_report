@@ -53,6 +53,10 @@ veio com `dia = 2026-12-10`: o rótulo marca o **fim** do dia medido. Para cruza
 ⚠️ **Fuso das horas de `online_followers`.** Ainda não confirmado: sai no teste real do coletor
 (workflow_dispatch na branch).
 
+⚠️ **Total de posts.** No teste real, o perfil da GiraHub dizia `media_count` 144 e `/me/media`
+listou 106. A causa não está confirmada (ver `doc/limites-da-api.md`). Por isso
+`posts` + `postsAnteriores` pode ficar abaixo de `perfil.media_count`, e o contrato não cobra a igualdade.
+
 ⚠️ **Revisão de valores.** Em 6 versões do arquivo, 5 de 82 valores diários mudaram depois de
 gravados, sempre nos últimos 1 a 3 dias e para cima. Por isso o valor novo vence em
 `diarioHistorico`.
@@ -80,6 +84,8 @@ Projeção do arquivo inteiro (a parte de antes fica estável: `posts` tem teto 
 | Fim do 1º ano | cerca de 3,6 MB | cerca de 3,9 MB |
 | Fim do 2º ano | cerca de 4,4 MB | cerca de 5,0 MB (no teto) |
 
+`postsAnteriores` não tem teto de itens, de propósito: o pedido é guardar todos os posts, e cortar
+os mais velhos apagaria justamente o que não se recupera de outro jeito. A trava é o teto do arquivo.
 Quando passar de 4 MB, a saída é tirar `postsAnteriores` para um arquivo próprio
 (`instagram/metricas-posts.json`). Isso já não é acréscimo: exige um contrato novo.
 

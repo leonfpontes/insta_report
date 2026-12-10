@@ -66,7 +66,10 @@ coletas anteriores que o próprio script guarda no arquivo.
 ## Campos da coleta completa (`esquema: 2`, desde 10/12/2026)
 
 Só em `pontes_brain` e `GiraHub`; a `leopontesrp` continua com a coleta de antes. Todo campo que já
-existia mantém o nome, o tipo e o significado. Exemplo com dados fictícios:
+existia mantém o nome, o tipo e o significado. O contrato completo (tipos, unidades, regras de
+acúmulo, teto de tamanho) está em [metricas-contrato.md](metricas-contrato.md), com um exemplo
+inteiro em [metricas-exemplo-v2.json](metricas-exemplo-v2.json); o teste
+`scripts/test/contrato-metricas.test.mjs` cobra tudo isso. Exemplo curto com dados fictícios:
 
 ```jsonc
 {
