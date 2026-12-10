@@ -589,8 +589,8 @@ async function main() {
       for (const [k, v] of Object.entries(c.diario ?? {})) console.log(`${conta} diário ${k}: ${Array.isArray(v) ? v.length + " dias" : v.erro}`);
       if (c.erroStories) console.log(`${conta}: stories recusados (${c.erroStories})`);
       if (c.coleta) {
-        const pend = c.posts.filter((p) => /ainda não lidos/.test(p.erroInsights ?? "")).length;
-        console.log(`${conta}: ${c.coleta.paginas} páginas de posts, ${c.coleta.insightsLidos} leituras de insights, ${pend} posts na fila`);
+        const pend = [...c.posts, ...c.postsAnteriores].filter((p) => /ainda não lidos/.test(p.erroInsights ?? "")).length;
+        console.log(`${conta}: ${c.coleta.paginas} páginas de posts, ${c.posts.length + c.postsAnteriores.length} listados pela API (o perfil diz ${c.perfil.media_count ?? "?"}), ${c.coleta.insightsLidos} leituras de insights, ${pend} posts na fila`);
         console.log(`${conta}: online_followers ${c.online_followers?.erro ? "recusado (" + c.online_followers.erro + ")" : Object.keys(c.online_followers?.porHora ?? {}).length + " horas"}`);
         for (const l of c.limitesApi ?? []) console.log(`${conta}: a API não permite ${l.tipo}:${l.metrica} (${l.mensagem})`);
         console.log(`${conta}: diarioHistorico ${c.diarioHistorico.reach.length} dias de alcance, resumoHistorico ${c.resumoHistorico.length} dias, ${Buffer.byteLength(JSON.stringify(c))} bytes`);

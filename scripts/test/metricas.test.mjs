@@ -2,6 +2,7 @@
 // acumulados, período anterior, online_followers e recusas. Nenhuma chamada sai para a rede.
 import { test, beforeEach, after } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import {
   coletar, listarMidia, juntarDiario, online, escolherAntigos, usoDaCota, medicao,
   ANTIGOS_POR_RODADA, TETO_CHAMADAS, ESQUEMA,
@@ -343,4 +344,23 @@ test("limite de chamadas no meio das métricas extras de um reel não vira recus
   assert.equal(r.coleta.limiteAtingido, true);
   assert.deepEqual(r.limitesApi.filter((l) => l.tipo === "REELS"), []);
   assert.equal(r.posts[0].insights.views, 7, "as métricas base ficam");
+});
+
+// O contrato é da Oráculo (scripts/test/contrato-metricas.mjs); enquanto ele não estiver no
+// repositório, este teste fica pulado.
+const CONTRATO = new URL("./contrato-metricas.mjs", import.meta.url);
+test("a saída do coletor cumpre o contrato do metricas.json (duas rodadas, três contas)", { skip: !existsSync(CONTRATO) }, async () => {
+  const { conferir } = await import(CONTRATO);
+  const posts = gerarPosts(144, { passo: 0.5, reels: [0, 3, 60, 100] });
+  apiFalsa({ posts, recusaReels: ["follows", "profile_visits"] });
+  const g1 = await coletar("GiraHub", "tk", undefined);
+  const g2 = await coletar("GiraHub", "tk", g1);
+  const p = await coletar("pontes_brain", "tk", undefined);
+  const l = await coletar("leopontesrp", "tk", undefined);
+  // main() acrescenta a conexão de cada conta, como em scripts/metricas.mjs.
+  for (const c of [g2, p, l]) c.conexao = { ok: true, verificadoEm: new Date().toISOString(), usuario: c.perfil.username ?? null };
+  const doc = { geradoEm: new Date().toISOString(), esquema: ESQUEMA, contas: { GiraHub: g2, pontes_brain: p, leopontesrp: l } };
+  const texto = JSON.stringify(doc, null, 1);
+  assert.deepEqual(conferir(JSON.parse(texto), { bytes: Buffer.byteLength(texto) }), []);
+  assert.ok(g2.postsAnteriores.length > 0 && g2.limitesApi.length > 0, "o teste cobre os campos novos");
 });
