@@ -3708,6 +3708,43 @@
       "erro": null
     },
     {
+      "id": "gh-1228-1900",
+      "conta": "GiraHub",
+      "quando": "2026-12-28T19:00:00-03:00",
+      "formato": "carrossel",
+      "status": "agendado",
+      "titulo": "Carrossel 28/12 — Balanço do ano da casa",
+      "midia": [
+        "midia/girahub/gh-1228-1900-01.jpg",
+        "midia/girahub/gh-1228-1900-02.jpg",
+        "midia/girahub/gh-1228-1900-03.jpg",
+        "midia/girahub/gh-1228-1900-04.jpg",
+        "midia/girahub/gh-1228-1900-05.jpg",
+        "midia/girahub/gh-1228-1900-06.jpg",
+        "midia/girahub/gh-1228-1900-07.jpg"
+      ],
+      "legenda": "Balanço do ano da casa: 5 números para olhar em janeiro. Quanto entrou, quanto saiu, o que ficou em aberto, quantos médiuns pagaram em dia e quantas giras a casa fez.\n\nSalve e mande para quem cuida do caixa.\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
+      "nota": "Plano Gram 17/12 a 03/01. v2 (7 telas) aprovada pelo Fera em nome do Leonardo no card yVxbUIv8 (10/12). Publicar às 19h, não às 12h (ajuste do Fera)."
+    },
+    {
+      "id": "gh-1230-1900",
+      "conta": "GiraHub",
+      "quando": "2026-12-30T19:00:00-03:00",
+      "formato": "carrossel",
+      "status": "agendado",
+      "titulo": "Carrossel 30/12 — Checklist de caixa de 2026",
+      "midia": [
+        "midia/girahub/gh-1230-1900-01.jpg",
+        "midia/girahub/gh-1230-1900-02.jpg",
+        "midia/girahub/gh-1230-1900-03.jpg",
+        "midia/girahub/gh-1230-1900-04.jpg",
+        "midia/girahub/gh-1230-1900-05.jpg",
+        "midia/girahub/gh-1230-1900-06.jpg"
+      ],
+      "legenda": "Fechar o mês sem susto começa com uma lista: contas a pagar, contas a receber, saldo da conta e mensalidades do mês.\n\nGuarde nota e comprovante.\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
+      "nota": "Plano Gram 17/12 a 03/01. v2 (6 telas) aprovada pelo Fera em nome do Leonardo no card KrXLm87z (10/12). Publicar às 19h."
+    },
+    {
       "id": "gh-0104-1200",
       "conta": "GiraHub",
       "quando": "2027-01-04T12:00:00-03:00",
