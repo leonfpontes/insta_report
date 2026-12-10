@@ -398,16 +398,25 @@ async function coletar(conta, token, anterior) {
         : lista(antes?.serie).filter((p) => Date.now() - new Date(p?.t) < 60 * 86400_000);
       r.posts.push(item);
     }
-    // Página do meio que falhou: mantém os posts já conhecidos que não vieram desta vez.
+    // Página do meio que falhou: mantém os posts já conhecidos que ficaram depois do ponto da
+    // falha (mais velhos que o último listado). Um conhecido mais novo que isso não veio porque foi
+    // apagado, e não volta.
+    const quandoMs = (p) => {
+      const t = Date.parse(String(p?.quando ?? "").replace(/([+-]\d{2})(\d{2})$/, "$1:$2"));
+      return Number.isNaN(t) ? -Infinity : t;
+    };
     if (incompleta) {
       const vieram = new Set(r.posts.map((p) => p.id));
+      const corte = r.posts.length ? Math.min(...r.posts.map(quandoMs)) : Infinity;
       for (const p of [...lista(anterior?.posts), ...lista(anterior?.postsAnteriores)]) {
-        if (p?.id && !vieram.has(p.id)) {
+        if (p?.id && !vieram.has(p.id) && quandoMs(p) < corte) {
           vieram.add(p.id);
           r.posts.push(p);
         }
       }
     }
+    // Do mais novo para o mais velho, como a API devolve (garante a ordem quando há conhecidos).
+    r.posts.sort((x, y) => quandoMs(y) - quandoMs(x));
     // `posts` fica com os 50 mais recentes, como sempre (o painel manda todos na resposta do
     // /api/dados). Os demais vão para `postsAnteriores`, sem links temporários e sem série.
     const anteriores = r.posts.splice(MAX_POSTS);

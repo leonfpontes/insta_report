@@ -129,6 +129,21 @@ test("página do meio que falha: para ali e mantém os posts que já conhecia", 
   assert.equal(r.postsAnteriores[0].insights.reach, 1);
 });
 
+test("página do meio que falha com post recente apagado: o apagado não volta e a ordem se mantém", async () => {
+  // Achado da Oráculo: 144 posts, falha em after=100 e m0005 apagado.
+  const posts = gerarPosts(144, { passo: 0.5 });
+  const conhecidos = posts.map((p) => ({ id: p.id, quando: p.timestamp, insights: { reach: 1 } }));
+  const anterior = { posts: conhecidos.slice(0, 50), postsAnteriores: conhecidos.slice(50) };
+  apiFalsa({
+    posts: posts.filter((p) => p.id !== "m0005"),
+    trocar: (rota, q) => (rota === "/me/media" && q.after === "100" ? erroApi(500, 2, "falha temporária") : undefined),
+  });
+  const r = await coletar("GiraHub", "tk", anterior);
+  const ids = [...r.posts, ...r.postsAnteriores].map((p) => p.id);
+  assert.deepEqual(ids, posts.map((p) => p.id).filter((id) => id !== "m0005"), "sem o apagado, na ordem, sem repetir");
+  assert.equal(r.posts.length, 50);
+});
+
 test("listarMidia resiste a resposta estranha: data null, objeto, id faltando, cursor de outro tipo", async () => {
   for (const body of [{ data: null }, { data: {} }, {}, { data: [{ caption: "sem id" }, null, 3] }]) {
     apiFalsa({ trocar: (rota) => (rota === "/me/media" ? { body } : undefined) });
