@@ -4226,6 +4226,104 @@
       ],
       "capa": "midia/r-pb-2026-12-14-capa.jpg",
       "nota": "Reel narrado (voz Achird, modelo gemini-3.8-flash-lite-tts), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Professor X, fala conferida com Whisper medium. 22 s."
+    },
+    {
+      "id": "pb-1512-1900",
+      "conta": "pontes_brain",
+      "quando": "2026-12-15T19:00:00-03:00",
+      "formato": "reel",
+      "status": "agendado",
+      "titulo": "Reel: Como funciona a mentoria 1:1?",
+      "legenda": "Como funciona a mentoria 1:1?\n\nSão duas sessões por mês, de 60 minutos. Entre uma e outra, você tem suporte por WhatsApp. E você sai com um plano, não com uma lista de dicas.\n\nQuer conversar? leopontes.com.br/mentoria-produto (link na bio).\n\n#inteligenciaartificial #produto #mentoria #consultoria #gestaodeprodutos",
+      "midia": [
+        "midia/r-pb-2026-12-15-narrado.mp4"
+      ],
+      "capa": "midia/r-pb-2026-12-15-capa.jpg",
+      "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. Até 16 s, fala conferida com Whisper medium."
+    },
+    {
+      "id": "pb-1612-1900",
+      "conta": "pontes_brain",
+      "quando": "2026-12-16T19:00:00-03:00",
+      "formato": "reel",
+      "status": "agendado",
+      "titulo": "Reel: Consultoria começa com diagnóstico",
+      "legenda": "A consultoria começa com um diagnóstico. São de duas a três semanas de trabalho, e a entrega é um relatório de maturidade com um roteiro recomendado.\n\nA implementação entra depois, sob proposta, com o escopo da sua empresa.\n\nLeopontes.com.br/mentoria-produto (link na bio).\n\n#inteligenciaartificial #produto #mentoria #consultoria #gestaodeprodutos",
+      "midia": [
+        "midia/r-pb-2026-12-16-narrado.mp4"
+      ],
+      "capa": "midia/r-pb-2026-12-16-capa.jpg",
+      "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. Até 16 s, fala conferida com Whisper medium."
+    },
+    {
+      "id": "pb-1712-1900",
+      "conta": "pontes_brain",
+      "quando": "2026-12-17T19:00:00-03:00",
+      "formato": "reel",
+      "status": "agendado",
+      "titulo": "Reel: Seu currículo diz o que você fez?",
+      "legenda": "Seu currículo diz o que você fez, ou o que mudou? Recrutador procura resultado, não lista de tarefas.\n\nTroque a tarefa pelo resultado, com número sempre que puder. E só coloque número que você consegue provar.\n\nLeopontes.com.br/mentoria-produto (link na bio).\n\n#inteligenciaartificial #produto #mentoria #consultoria #gestaodeprodutos",
+      "midia": [
+        "midia/r-pb-2026-12-17-narrado.mp4"
+      ],
+      "capa": "midia/r-pb-2026-12-17-capa.jpg",
+      "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. Até 16 s, fala conferida com Whisper medium."
+    },
+    {
+      "id": "pb-1812-1900",
+      "conta": "pontes_brain",
+      "quando": "2026-12-18T19:00:00-03:00",
+      "formato": "reel",
+      "status": "agendado",
+      "titulo": "Reel: A IA não publica nada sem revisão",
+      "legenda": "Aqui a IA não publica nada sem revisão. Primeira rodada: o agente de conteúdo confere a checklist. Segunda rodada: outro agente revisa a marca e as promessas.\n\nSó depois disso, o post entra na fila.\n\nLeopontes.com.br/mentoria-produto (link na bio).\n\n#inteligenciaartificial #produto #mentoria #consultoria #gestaodeprodutos",
+      "midia": [
+        "midia/r-pb-2026-12-18-narrado.mp4"
+      ],
+      "capa": "midia/r-pb-2026-12-18-capa.jpg",
+      "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. Até 16 s, fala conferida com Whisper medium."
+    },
+    {
+      "id": "pb-1912-1900",
+      "conta": "pontes_brain",
+      "quando": "2026-12-19T19:00:00-03:00",
+      "formato": "reel",
+      "status": "agendado",
+      "titulo": "Reel: Como eu posso ajudar você?",
+      "legenda": "Ideia que não sai do papel? Eu organizo o plano. Portfólio que trava? Eu faço o diagnóstico.\n\nEscolha o caminho que faz sentido para você e me chame.\n\nLeopontes.com.br/mentoria-produto (link na bio).\n\n#inteligenciaartificial #produto #mentoria #consultoria #gestaodeprodutos",
+      "midia": [
+        "midia/r-pb-2026-12-19-narrado.mp4"
+      ],
+      "capa": "midia/r-pb-2026-12-19-capa.jpg",
+      "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. Até 16 s, fala conferida com Whisper medium."
+    },
+    {
+      "id": "pb-2012-1900",
+      "conta": "pontes_brain",
+      "quando": "2026-12-20T19:00:00-03:00",
+      "formato": "reel",
+      "status": "agendado",
+      "titulo": "Reel: Minha rotina de produto em três partes",
+      "legenda": "A minha rotina de produto tem três partes: priorizar, acompanhar e medir. Cada projeto passa por decisões antes de avançar.\n\nÉ essa base que eu levo para mentorados e empresas.\n\nLeopontes.com.br/mentoria-produto (link na bio).\n\n#inteligenciaartificial #produto #mentoria #consultoria #gestaodeprodutos",
+      "midia": [
+        "midia/r-pb-2026-12-20-narrado.mp4"
+      ],
+      "capa": "midia/r-pb-2026-12-20-capa.jpg",
+      "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. Até 16 s, fala conferida com Whisper medium."
+    },
+    {
+      "id": "pb-2112-1900",
+      "conta": "pontes_brain",
+      "quando": "2026-12-21T19:00:00-03:00",
+      "formato": "reel",
+      "status": "agendado",
+      "titulo": "Reel: Quatro gates para decidir o portfólio",
+      "legenda": "Quatro gates para decidir o que entra no portfólio: G1 Intake, a entrada; G2 Business case, o caso de negócio; G3 Delivery, a entrega; G4 Benefits, o resultado.\n\nEm cada um, você decide o que passa e o que para.\n\nLeopontes.com.br/mentoria-produto (link na bio).\n\n#inteligenciaartificial #produto #mentoria #consultoria #gestaodeprodutos",
+      "midia": [
+        "midia/r-pb-2026-12-21-narrado.mp4"
+      ],
+      "capa": "midia/r-pb-2026-12-21-capa.jpg",
+      "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. Até 16 s, fala conferida com Whisper medium."
     }
   ]
 }
