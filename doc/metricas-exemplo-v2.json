@@ -1,0 +1,177 @@
+{
+ "_exemplo": "Dados fictícios, só para mostrar o formato (doc/metricas-contrato.md). Em posts aparecem 2 itens no lugar de 50; links e legendas são inventados.",
+ "geradoEm": "2026-12-10T12:19:05.000Z",
+ "esquema": 2,
+ "contas": {
+  "pontes_brain": {
+   "coletadoEm": "2026-12-10T12:17:40.000Z",
+   "perfil": {
+    "user_id": "1000000000000001",
+    "username": "pontes_brain",
+    "name": "Conta de exemplo",
+    "account_type": "BUSINESS",
+    "biography": "Biografia de exemplo.",
+    "website": "https://example.com",
+    "followers_count": 87,
+    "follows_count": 12,
+    "media_count": 53,
+    "id": "2000000000000001",
+    "foto": "perfil/pontes_brain.jpg"
+   },
+   "posts": [
+    {
+     "id": "18000000000000052",
+     "tipo": "VIDEO",
+     "produto": "REELS",
+     "quando": "2026-12-09T22:00:10+0000",
+     "link": "https://example.com/p/reel-52/",
+     "legenda": "Legenda de exemplo de um reel.",
+     "curtidas": 14,
+     "comentarios": 2,
+     "itens": null,
+     "imagem": "https://example.com/cdn/reel-52.jpg",
+     "insights": { "views": 410, "reach": 233, "saved": 3, "shares": 1, "total_interactions": 20, "ig_reels_avg_watch_time": 5210, "likes": 14, "comments": 2, "ig_reels_video_view_total_time": 1301000, "reels_skip_rate": 41.2 },
+     "insightsEm": "2026-12-10T12:17:52.000Z",
+     "serie": [
+      { "t": "2026-12-09T23:17Z", "views": 120, "reach": 80, "curtidas": 5, "comentarios": 1, "saved": 1, "shares": 0, "total_interactions": 7, "follows": null, "profile_visits": null },
+      { "t": "2026-12-10T12:17Z", "views": 410, "reach": 233, "curtidas": 14, "comentarios": 2, "saved": 3, "shares": 1, "total_interactions": 20, "follows": null, "profile_visits": null }
+     ]
+    },
+    {
+     "id": "18000000000000051",
+     "tipo": "CAROUSEL_ALBUM",
+     "produto": "FEED",
+     "quando": "2026-12-08T21:30:00+0000",
+     "link": "https://example.com/p/carrossel-51/",
+     "legenda": "Legenda de exemplo de um carrossel.",
+     "curtidas": 22,
+     "comentarios": 0,
+     "itens": 2,
+     "filhos": [ { "img": "https://example.com/cdn/51-1.jpg" }, { "img": "https://example.com/cdn/51-2.jpg" } ],
+     "imagem": "https://example.com/cdn/51-1.jpg",
+     "insights": { "views": 690, "reach": 301, "saved": 6, "shares": 2, "total_interactions": 30, "follows": 1, "profile_visits": 9, "likes": 22, "comments": 0 },
+     "insightsEm": "2026-12-10T12:17:55.000Z",
+     "serie": [
+      { "t": "2026-12-09T09:17Z", "views": 500, "reach": 250, "curtidas": 18, "comentarios": 0, "saved": 4, "shares": 2, "total_interactions": 24, "follows": 1, "profile_visits": 7 },
+      { "t": "2026-12-10T12:17Z", "views": 690, "reach": 301, "curtidas": 22, "comentarios": 0, "saved": 6, "shares": 2, "total_interactions": 30, "follows": 1, "profile_visits": 9 }
+     ]
+    }
+   ],
+   "postsAnteriores": [
+    {
+     "id": "18000000000000003",
+     "tipo": "IMAGE",
+     "produto": "FEED",
+     "quando": "2026-08-30T20:00:00+0000",
+     "link": "https://example.com/p/antigo-3/",
+     "legenda": "Legenda de exemplo de um post antigo.",
+     "curtidas": 9,
+     "comentarios": 1,
+     "itens": null,
+     "insights": { "views": 150, "reach": 98, "saved": 0, "shares": 0, "total_interactions": 10, "follows": 0, "profile_visits": 2, "likes": 9, "comments": 1 },
+     "insightsEm": "2026-12-09T15:17:31.000Z"
+    },
+    {
+     "id": "18000000000000002",
+     "tipo": "IMAGE",
+     "produto": "FEED",
+     "quando": "2026-08-29T20:00:00+0000",
+     "link": "https://example.com/p/antigo-2/",
+     "legenda": "Post antigo ainda sem leitura de insights.",
+     "curtidas": 4,
+     "comentarios": 0,
+     "itens": null,
+     "erroInsights": "insights ainda não lidos: a rodada chegou ao teto de chamadas; ficam para a próxima"
+    }
+   ],
+   "stories": [],
+   "storiesRecentes": [],
+   "diario": {
+    "reach": [ { "dia": "2026-12-08", "valor": 140 }, { "dia": "2026-12-09", "valor": 188 }, { "dia": "2026-12-10", "valor": 61 } ],
+    "follower_count": []
+   },
+   "diarioHistorico": {
+    "reach": [ { "dia": "2026-11-01", "valor": 95 }, { "dia": "2026-12-08", "valor": 140 }, { "dia": "2026-12-09", "valor": 188 }, { "dia": "2026-12-10", "valor": 61 } ],
+    "follower_count": []
+   },
+   "publico": {
+    "porSeguidor": { "reach:FOLLOWER": 40, "reach:NON_FOLLOWER": 900, "views:FOLLOWER": 120, "views:NON_FOLLOWER": 2100 },
+    "seguidores": { "erro": "(#100) Not enough users to show demographics" },
+    "engajados": { "erro": "(#100) Not enough users to show demographics" }
+   },
+   "resumo": {
+    "7d": { "reach": 950, "views": 2300, "accounts_engaged": 41, "total_interactions": 120, "likes": 90, "comments": 8, "saves": 12, "shares": 10, "profile_links_taps": 1 },
+    "28d": { "reach": 3100, "views": 7900, "accounts_engaged": 130, "total_interactions": 420, "likes": 300, "comments": 30, "saves": 50, "shares": 40, "profile_links_taps": 4 }
+   },
+   "resumoAnterior": {
+    "7d": { "reach": 700, "views": 1800, "accounts_engaged": 35, "total_interactions": 95, "likes": 70, "comments": 6, "saves": 10, "shares": 9, "profile_links_taps": 0 },
+    "28d": { "erro": "(#100) exemplo de recusa do período anterior" }
+   },
+   "resumoHistorico": [
+    { "data": "2026-12-09", "7d": { "reach": 930, "views": 2250, "accounts_engaged": 40, "total_interactions": 118, "likes": 88, "comments": 8, "saves": 12, "shares": 10, "profile_links_taps": 1 }, "28d": { "reach": 3050, "views": 7800, "accounts_engaged": 128, "total_interactions": 410, "likes": 295, "comments": 29, "saves": 49, "shares": 37, "profile_links_taps": 4 } },
+    { "data": "2026-12-10", "7d": { "reach": 950, "views": 2300, "accounts_engaged": 41, "total_interactions": 120, "likes": 90, "comments": 8, "saves": 12, "shares": 10, "profile_links_taps": 1 }, "28d": { "reach": 3100, "views": 7900, "accounts_engaged": 130, "total_interactions": 420, "likes": 300, "comments": 30, "saves": 50, "shares": 40, "profile_links_taps": 4 } }
+   ],
+   "online_followers": { "erro": "(#100) exemplo: conta com menos de 100 seguidores" },
+   "limitesApi": [
+    { "metrica": "follows", "tipo": "REELS", "mensagem": "(#100) exemplo de métrica recusada para este tipo de mídia", "desde": "2026-12-10", "data": "2026-12-10" },
+    { "metrica": "online_followers", "tipo": "CONTA", "mensagem": "(#100) exemplo: conta com menos de 100 seguidores", "desde": "2026-12-10", "data": "2026-12-10" },
+    { "metrica": "follower_demographics", "tipo": "CONTA", "mensagem": "(#100) Not enough users to show demographics", "desde": "2026-12-10", "data": "2026-12-10" }
+   ],
+   "coleta": { "chamadas": 61, "duracaoMs": 48210, "paginas": 2, "insightsLidos": 17, "usoApiPct": 12, "limiteAtingido": false },
+   "historico": [
+    { "data": "2026-12-09", "seguidores": 86, "seguindo": 12, "posts": 52 },
+    { "data": "2026-12-10", "seguidores": 87, "seguindo": 12, "posts": 53 }
+   ],
+   "conexao": { "ok": true, "verificadoEm": "2026-12-10T12:17:39.000Z", "usuario": "pontes_brain" }
+  },
+  "GiraHub": {
+   "coletadoEm": "2026-12-10T12:18:20.000Z",
+   "perfil": { "user_id": "1000000000000002", "username": "girahuboficial", "followers_count": 120, "follows_count": 30, "media_count": 1, "id": "2000000000000002" },
+   "posts": [
+    {
+     "id": "18000000000000101",
+     "tipo": "IMAGE",
+     "produto": "FEED",
+     "quando": "2026-12-10T11:00:00+0000",
+     "link": "https://example.com/p/gira-101/",
+     "legenda": "Legenda de exemplo.",
+     "curtidas": 3,
+     "comentarios": 0,
+     "itens": null,
+     "imagem": "https://example.com/cdn/gira-101.jpg",
+     "insights": { "views": 40, "reach": 31, "saved": 0, "shares": 0, "total_interactions": 3 },
+     "erroInsights": "(#4) exemplo: falha nesta rodada; ficou o último número bom",
+     "insightsEm": "2026-12-10T12:18:30.000Z",
+     "serie": [ { "t": "2026-12-10T12:18Z", "views": 40, "reach": 31, "curtidas": 3, "comentarios": 0, "saved": 0, "shares": 0, "total_interactions": 3, "follows": null, "profile_visits": null } ]
+    }
+   ],
+   "postsAnteriores": [],
+   "stories": [],
+   "storiesRecentes": [],
+   "diario": { "reach": [ { "dia": "2026-12-10", "valor": 70 } ], "follower_count": { "erro": "(#100) exemplo de recusa" } },
+   "diarioHistorico": { "reach": [ { "dia": "2026-12-10", "valor": 70 } ], "follower_count": [] },
+   "publico": { "porSeguidor": {}, "seguidores": {}, "engajados": {} },
+   "resumo": { "7d": { "erro": "(#2) exemplo de falha temporária" }, "28d": { "reach": 400, "views": 900, "accounts_engaged": 20, "total_interactions": 50, "likes": 40, "comments": 2, "saves": 4, "shares": 4, "profile_links_taps": 0 } },
+   "resumoAnterior": { "7d": { "reach": 80, "views": 160 }, "28d": { "reach": 300, "views": 650 } },
+   "resumoHistorico": [ { "data": "2026-12-10", "28d": { "reach": 400, "views": 900, "accounts_engaged": 20, "total_interactions": 50, "likes": 40, "comments": 2, "saves": 4, "shares": 4, "profile_links_taps": 0 } } ],
+   "online_followers": { "dia": "2026-12-09", "porHora": { "0": 3, "1": 2, "2": 1, "3": 1, "4": 1, "5": 2, "6": 4, "7": 6, "8": 8, "9": 9, "10": 10, "11": 11, "12": 12, "13": 12, "14": 11, "15": 11, "16": 12, "17": 13, "18": 15, "19": 17, "20": 18, "21": 16, "22": 10, "23": 6 } },
+   "limitesApi": [],
+   "coleta": { "chamadas": 9, "duracaoMs": 7100, "paginas": 1, "insightsLidos": 1, "usoApiPct": null, "limiteAtingido": false },
+   "historico": [ { "data": "2026-12-10", "seguidores": 120, "seguindo": 30, "posts": 1 } ],
+   "conexao": { "ok": true, "verificadoEm": "2026-12-10T12:18:19.000Z", "usuario": "girahuboficial" }
+  },
+  "leopontesrp": {
+   "_nota": "Conta sem novidade: mesmo formato de antes, nenhum campo do esquema 2.",
+   "coletadoEm": "2026-12-10T12:18:50.000Z",
+   "perfil": { "user_id": "1000000000000003", "username": "leopontesrp", "followers_count": 500, "follows_count": 200, "media_count": 0, "id": "2000000000000003" },
+   "posts": [],
+   "stories": [],
+   "storiesRecentes": [],
+   "diario": { "reach": [], "follower_count": [] },
+   "publico": { "porSeguidor": {}, "seguidores": {}, "engajados": {} },
+   "resumo": { "7d": { "reach": 10, "views": 20, "accounts_engaged": 1, "total_interactions": 1, "likes": 1, "comments": 0, "saves": 0, "shares": 0, "profile_links_taps": 0 }, "28d": { "reach": 40, "views": 80, "accounts_engaged": 3, "total_interactions": 3, "likes": 3, "comments": 0, "saves": 0, "shares": 0, "profile_links_taps": 0 } },
+   "historico": [ { "data": "2026-12-10", "seguidores": 500, "seguindo": 200, "posts": 0 } ],
+   "conexao": { "ok": true, "verificadoEm": "2026-12-10T12:18:49.000Z", "usuario": "leopontesrp" }
+  }
+ }
+}
