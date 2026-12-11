@@ -3584,7 +3584,7 @@
    "conta": "GiraHub",
    "quando": "2026-12-11T19:00:00-03:00",
    "formato": "carrossel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Carrossel 05/01 — Área do Médium: Área do Médium: o que o médium encontra quando entra? 📲",
    "legenda": "Área do Médium: o que o médium encontra quando entra? 📲\nNo celular, cada médium da corrente vê:\n• a agenda das giras e atividades;\n• os avisos que a direção mandou;\n• a própria mensalidade, com PIX e envio do comprovante;\n• a presença, com Vou/Não vou e o Cheguei do dia;\n• o perfil e os próprios dados.\n\nA Área do Médium está disponível a partir do plano Basic. Escalas, estudos e ficha do médium ficam no Pro.\n\nSalva pra mostrar para a corrente da sua casa.\n\n🌐 girahub.com.br (link na bio)\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
    "midia": [
@@ -3595,7 +3595,11 @@
     "midia/girahub/gh-0105-1900-05.jpg",
     "midia/girahub/gh-0105-1900-06.jpg"
    ],
-   "nota": "Série Área do Médium em beta (decisão do Leonardo, 04/12/2026). Card Trello BGvGitSL; origem gh-1118-2100."
+   "nota": "Série Área do Médium em beta (decisão do Leonardo, 04/12/2026). Card Trello BGvGitSL; origem gh-1118-2100.",
+   "publicadoEm": "2026-12-11T22:15:04.349Z",
+   "midiaId": "18108415448380180",
+   "link": "https://www.instagram.com/p/Dg0xxWZIAu_/",
+   "erro": null
   },
   {
    "id": "ps-1212",
