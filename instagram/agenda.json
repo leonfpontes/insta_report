@@ -3606,12 +3606,16 @@
    "conta": "pontes_brain",
    "quando": "2026-12-12T10:00:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Story 12/12 — pergunta do dia (sem figurinha, v2)",
    "midia": [
     "midia/stories/ps-2026-12-12.jpg"
    ],
-   "nota": "Rodada 2 aplicada (04/12): CTA \"Responde este story\", balões sem promessa de feed, Natal em 24 e 25/12, horário 10:00."
+   "nota": "Rodada 2 aplicada (04/12): CTA \"Responde este story\", balões sem promessa de feed, Natal em 24 e 25/12, horário 10:00.",
+   "publicadoEm": "2026-12-12T13:13:18.990Z",
+   "midiaId": "18011442804006630",
+   "link": "https://www.instagram.com/stories/pontes_brain/4050533006628359030",
+   "erro": null
   },
   {
    "id": "pb-1212-1900",
