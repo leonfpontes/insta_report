@@ -3640,13 +3640,13 @@
    "conta": "pontes_brain",
    "quando": "2026-12-13T10:00:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "falhou",
    "titulo": "Story 13/12 — pergunta do dia (sem figurinha, v2)",
    "midia": [
     "midia/stories/ps-2026-12-13.jpg"
    ],
    "nota": "Rodada 2 aplicada (04/12): CTA \"Responde este story\", balões sem promessa de feed, Natal em 24 e 25/12, horário 10:00.",
-   "tentativas": 2,
+   "tentativas": 3,
    "erro": "/me/media: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
   },
   {
@@ -3678,7 +3678,9 @@
     "midia/r-pb-2026-12-13-narrado.mp4"
    ],
    "capa": "midia/r-pb-2026-12-13-capa.jpg",
-   "nota": "Reel narrado (voz Achird, modelo gemini-3.8-flash-lite-tts), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Professor X, fala conferida com Whisper medium. 27 s."
+   "nota": "Reel narrado (voz Achird, modelo gemini-3.8-flash-lite-tts), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Professor X, fala conferida com Whisper medium. 27 s.",
+   "tentativas": 1,
+   "erro": "/me/media: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
   },
   {
    "id": "ps-1214",
