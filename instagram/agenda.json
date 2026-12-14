@@ -4479,6 +4479,20 @@
         "midia/girahub/gh-0105-1900b-05.jpg"
       ],
       "nota": "Aprovado pelo Fera em 12/12 (card LKKQufFf). Preenche o buraco de 05/01. Texto do convite (validade de 7 dias) veio do código, sem checagem no banco de produção."
+    },
+    {
+      "id": "gh-1217-1200",
+      "conta": "GiraHub",
+      "quando": "2026-12-17T12:00:00-03:00",
+      "formato": "reel",
+      "status": "agendado",
+      "titulo": "Reels 17/12 — Comprovante de PIX perdido no WhatsApp?",
+      "legenda": "Comprovante de PIX perdido no WhatsApp?\n\nNo GiraHub, o médium manda o comprovante pela Área do Médium e a direção confere com um toque. A mensalidade entra como paga, até quando o médium paga em partes.\n\nManda pra quem cuida do financeiro da casa.\n\nLink na bio. girahub.com.br\n\n#GiraHub #GestãoDeTerreiro #Umbanda\n",
+      "midia": [
+        "midia/girahub/gh-1217-1200-01.mp4"
+      ],
+      "capa": "midia/girahub/gh-1217-1200-capa.jpg",
+      "nota": "Aprovado pelo Fera em nome do Leonardo (14/12, card 7lsbYVPe), caminho B: narração e legenda sem lançamento automático. Vídeo final-v-pix-caminho-b-10-8s.mp4 (10,8 s, demo marcada dados fictícios). Texto alternativo: descrever a conferência do comprovante na tela."
     }
   ]
 }
