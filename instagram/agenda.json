@@ -3699,23 +3699,6 @@
       "nota": "Rodada 2 aplicada (04/12): CTA \"Responde este story\", balões sem promessa de feed, Natal em 24 e 25/12, horário 10:00."
     },
     {
-      "id": "gh-1214-1200",
-      "conta": "GiraHub",
-      "quando": "2026-12-14T12:00:00-03:00",
-      "formato": "carrossel",
-      "status": "rascunho",
-      "titulo": "Carrossel 14/12 — Mensalidade por PIX sem conferir comprovante",
-      "legenda": "Mensalidade do terreiro que fecha sozinha: no plano Pro, o Pix pago dá baixa automática no sistema. Sem caderno e sem conferir comprovante à mão.\n\nManda pra quem cuida do financeiro da casa.\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
-      "midia": [
-        "midia/girahub/gh-1214-1200-01.jpg",
-        "midia/girahub/gh-1214-1200-02.jpg",
-        "midia/girahub/gh-1214-1200-03.jpg",
-        "midia/girahub/gh-1214-1200-04.jpg",
-        "midia/girahub/gh-1214-1200-05.jpg"
-      ],
-      "nota": "Plano W51 do Gram; aprovado pelo Leonardo no Trello em 07/12/2026 (card 6b172ec3). Arte PNG 2160x2700 convertida para JPG. Pausado em 14/12 pelo Capitão América (pedido do Fera): o texto e os slides prometem baixa automática do Pix, que ainda não existe no produto (docs/fluxo-pagamento-mensalidade.md, em implementação). Reabrir só com nova data e texto corrigido, com aprovação."
-    },
-    {
       "id": "pb-1214-1900",
       "conta": "pontes_brain",
       "quando": "2026-12-14T12:00:00-03:00",
