@@ -14,8 +14,14 @@
  *
  * Também guarda um histórico diário de seguidores e posts (um ponto por dia, o último da rodada),
  * que a API não devolve para contas com menos de 100 seguidores.
+ *
+ * Nas contas de CONTAS_COMPLETAS (não na leopontesrp, que segue a coleta de antes), a coleta também
+ * pagina todos os posts, lê os insights dos posts antigos em rodízio (com teto por rodada), acumula
+ * o alcance e os seguidores por dia e o resumo de cada dia, guarda o período anterior do resumo, o
+ * horário online dos seguidores, o que a API recusou (limitesApi) e a medição da rodada (coleta).
  */
 import fs from "node:fs";
+import path from "node:path";
 import { tokenEnv } from "./publicar.mjs";
 
 const AGENDA = process.env.AGENDA_ARQUIVO ?? "instagram/agenda.json";
@@ -26,6 +32,51 @@ const MAX_POSTS = 50;
 const DIAS_INSIGHTS = 90;
 const DIAS_HISTORICO = 400;
 
+// Coleta completa (card CUwDCcZm, 10/12/2026): só nestas contas. A leopontesrp fica como estava.
+export const CONTAS_COMPLETAS = new Set(["pontes_brain", "GiraHub"]);
+// Trava contra laço sem fim na paginação: 40 páginas de 50 = 2.000 posts.
+const MAX_PAGINAS = 40;
+// Posts com mais de 30 dias: no máximo isto de leituras de insights por rodada, os mais velhos
+// primeiro, e cada post no máximo uma vez a cada 20 h. A API permite 200 chamadas por hora por conta.
+export const ANTIGOS_POR_RODADA = 40;
+const HORAS_ENTRE_LEITURAS = 20;
+// Teto de chamadas por conta numa rodada; passou dele, a leitura dos posts antigos espera a próxima.
+export const TETO_CHAMADAS = 150;
+// Uso da cota informado pela API (cabeçalho x-app-usage ou x-business-use-case-usage), em %.
+const USO_MAXIMO = 80;
+// Teto do acumulado diário: 1.100 dias dão comparação ano a ano (contrato ZXAO3Mqv).
+const DIAS_DIARIO_HISTORICO = 1100;
+// Versão do formato do metricas.json (contrato ZXAO3Mqv). 2 = campos da coleta completa.
+export const ESQUEMA = 2;
+// Códigos de limite de chamadas da Graph API.
+const CODIGOS_LIMITE = new Set([4, 17, 32, 613]);
+
+/** Medição da conta da vez: chamadas, uso informado pela API e se o limite foi atingido. */
+export const medicao = { chamadas: 0, usoPct: null, limite: false };
+function zerarMedicao() {
+  Object.assign(medicao, { chamadas: 0, usoPct: null, limite: false });
+}
+
+/** Maior % de uso nos cabeçalhos de cota da API (só os números; o resto é ignorado). */
+export function usoDaCota(headers) {
+  let maior = null;
+  for (const nome of ["x-app-usage", "x-business-use-case-usage"]) {
+    let valor;
+    try {
+      valor = JSON.parse(headers?.get?.(nome) ?? "null");
+    } catch {
+      continue;
+    }
+    const blocos = Array.isArray(valor) ? valor : valor && typeof valor === "object" ? (nome === "x-app-usage" ? [valor] : Object.values(valor).flat()) : [];
+    for (const b of blocos) {
+      for (const k of ["call_count", "total_cputime", "total_time"]) {
+        if (typeof b?.[k] === "number" && Number.isFinite(b[k])) maior = Math.max(maior ?? 0, b[k]);
+      }
+    }
+  }
+  return maior;
+}
+
 const METRICAS = {
   FEED: "views,reach,saved,shares,total_interactions",
   REELS: "views,reach,saved,shares,total_interactions,ig_reels_avg_watch_time",
@@ -35,12 +86,23 @@ const METRICAS = {
 async function api(rota, params, token) {
   const url = new URL(GRAPH + rota);
   url.search = new URLSearchParams({ ...params, access_token: token }).toString();
+  medicao.chamadas++;
   const resposta = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  const uso = usoDaCota(resposta.headers);
+  if (uso != null) medicao.usoPct = Math.max(medicao.usoPct ?? 0, uso);
   const json = await resposta.json().catch(() => ({}));
   if (!resposta.ok || json.error) {
-    throw Object.assign(new Error(json.error?.message ?? `HTTP ${resposta.status}`), { codigo: json.error?.code ?? null });
+    const codigo = json.error?.code ?? null;
+    const limite = CODIGOS_LIMITE.has(codigo) || resposta.status === 429;
+    if (limite) medicao.limite = true;
+    throw Object.assign(new Error(json.error?.message ?? `HTTP ${resposta.status}`), { codigo, limite });
   }
   return json;
+}
+
+/** Ainda dá para gastar chamadas com o que pode esperar (posts antigos)? */
+function temCota() {
+  return !medicao.limite && medicao.chamadas < TETO_CHAMADAS && (medicao.usoPct ?? 0) < USO_MAXIMO;
 }
 
 /** Token recusado (código 190 da Graph API, sessão expirada ou token inválido)? */
@@ -64,6 +126,9 @@ const EXTRAS = {
   REELS: ["likes", "comments", "ig_reels_video_view_total_time", "reels_skip_rate"],
   STORY: ["follows", "profile_visits", "navigation"],
 };
+// Na coleta completa, os Reels também pedem follows e profile_visits: se a API recusar, o motivo
+// vai para limitesApi (e a métrica volta a ser testada no dia seguinte).
+const EXTRAS_COMPLETA = { ...EXTRAS, REELS: [...EXTRAS.REELS, "follows", "profile_visits"] };
 const recusadas = new Set();
 export const avisos = [];
 
@@ -76,9 +141,14 @@ function quebra(json) {
   return out;
 }
 
-async function insightsMidia(m, token) {
+/**
+ * Insights de um post ou story. `ctx` (coleta completa) traz as listas da conta: extras pedidos,
+ * métricas já recusadas e onde anotar uma recusa nova. Sem ctx, é a coleta de antes.
+ */
+async function insightsMidia(m, token, ctx) {
   const tipo = m.media_product_type === "REELS" ? "REELS" : m.media_product_type === "STORY" ? "STORY" : "FEED";
-  const extras = EXTRAS[tipo].filter((x) => !recusadas.has(`${tipo}:${x}`));
+  const jaRecusadas = ctx?.recusadas ?? recusadas;
+  const extras = (ctx ? EXTRAS_COMPLETA : EXTRAS)[tipo].filter((x) => !jaRecusadas.has(`${tipo}:${x}`));
   let insights;
   try {
     // Uma chamada só, no caso comum; se a API recusar alguma métrica, cai para uma a uma.
@@ -87,14 +157,17 @@ async function insightsMidia(m, token) {
     try {
       insights = valores(await api(`/${m.id}/insights`, { metric: METRICAS[tipo] }, token));
     } catch (error) {
-      return { erroInsights: error.message };
+      return { erroInsights: error.message, limite: Boolean(error.limite) };
     }
     for (const metrica of extras) {
       try {
         Object.assign(insights, valores(await api(`/${m.id}/insights`, { metric: metrica }, token)));
       } catch (error) {
-        recusadas.add(`${tipo}:${metrica}`);
+        // Limite de chamadas não é recusa da métrica: para aqui, sem anotar.
+        if (medicao.limite) break;
+        jaRecusadas.add(`${tipo}:${metrica}`);
         avisos.push(`${tipo}:${metrica} recusada: ${error.message}`);
+        ctx?.recusa({ metrica, tipo, mensagem: error.message });
       }
     }
   }
@@ -155,8 +228,9 @@ function serie(anterior = [], item) {
   return [...saida, ...porDia.values()].sort((a, b) => a.t.localeCompare(b.t));
 }
 
-async function resumoConta(userId, token, dias) {
-  const until = Math.floor(Date.now() / 1000);
+/** Resumo da conta nos últimos `dias` dias; com `antes` = dias, o período imediatamente anterior. */
+async function resumoConta(userId, token, dias, antes = 0) {
+  const until = Math.floor(Date.now() / 1000) - antes * 86400;
   const since = until - dias * 86400;
   return valores(
     await api(`/${userId}/insights`, {
@@ -169,8 +243,113 @@ async function resumoConta(userId, token, dias) {
   );
 }
 
+const lista = (x) => (Array.isArray(x) ? x : []);
+const diaSP = (d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(d);
+
+/**
+ * Lista as mídias da conta. Na coleta completa, segue o cursor `after` até a última página.
+ * Se uma página do meio falhar, para ali e devolve `incompleta: true` (o chamador mantém os posts
+ * que já conhecia e não vieram).
+ */
+export async function listarMidia(conta, token, completa) {
+  const campos = "id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count,media_url,thumbnail_url";
+  const pagina = (fields, after) => api("/me/media", { fields, limit: String(MAX_POSTS), ...(after ? { after } : {}) }, token);
+  // Pede as mídias de cada carrossel; se a API recusar o campo aninhado, segue só com os ids.
+  let fields = campos + ",children{id,media_type,media_url,thumbnail_url}";
+  let json = await pagina(fields).catch((error) => {
+    if (erroDeToken(error)) throw error;
+    console.log(`${conta}: mídias do carrossel recusadas (${error.message})`);
+    fields = campos + ",children{id}";
+    return pagina(fields);
+  });
+  if (!completa) return { midia: json?.data ?? [], paginas: 1, incompleta: false };
+  const vistos = new Set();
+  const midia = [];
+  const juntar = (dados) => {
+    for (const m of lista(dados)) {
+      if (!m || typeof m.id !== "string" || vistos.has(m.id)) continue;
+      vistos.add(m.id);
+      midia.push(m);
+    }
+  };
+  juntar(json?.data);
+  let paginas = 1;
+  let incompleta = false;
+  while (json?.paging?.next && typeof json.paging.cursors?.after === "string" && json.paging.cursors.after) {
+    if (paginas >= MAX_PAGINAS) {
+      incompleta = true;
+      break;
+    }
+    try {
+      json = await pagina(fields, json.paging.cursors.after);
+    } catch (error) {
+      if (erroDeToken(error)) throw error;
+      console.log(`${conta}: parei na página ${paginas + 1} dos posts (${error.message})`);
+      incompleta = true;
+      break;
+    }
+    paginas++;
+    juntar(json?.data);
+  }
+  return { midia, paginas, incompleta };
+}
+
+/**
+ * Junta séries diárias [{dia, valor}]: o novo vence no mesmo dia (a API revisa os últimos dias),
+ * mas um null novo não apaga um número guardado. Sem dia repetido, em ordem.
+ */
+export function juntarDiario(antigo, novo, max = DIAS_DIARIO_HISTORICO) {
+  const porDia = new Map();
+  for (const x of [...lista(antigo), ...lista(novo)]) {
+    if (!x || typeof x.dia !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(x.dia)) continue;
+    const valor = typeof x.valor === "number" && Number.isFinite(x.valor) ? x.valor : null;
+    if (valor == null && porDia.get(x.dia)?.valor != null) continue;
+    porDia.set(x.dia, { dia: x.dia, valor });
+  }
+  return [...porDia.values()].sort((a, b) => a.dia.localeCompare(b.dia)).slice(-max);
+}
+
+/** Horário online dos seguidores: o último dia com valores ({"0": n, …, "23": n}). */
+export function online(json) {
+  for (const v of [...lista(json?.data?.[0]?.values)].reverse()) {
+    const valor = v?.value;
+    if (!valor || typeof valor !== "object" || Array.isArray(valor)) continue;
+    const porHora = {};
+    for (const [h, n] of Object.entries(valor)) if (/^([01]?\d|2[0-3])$/.test(h) && typeof n === "number") porHora[String(Number(h))] = n;
+    if (Object.keys(porHora).length) return { dia: typeof v.end_time === "string" ? v.end_time.slice(0, 10) : null, porHora };
+  }
+  return { erro: "a API não devolveu valores" };
+}
+
+/** Escolhe os posts com mais de 30 dias que leem insights nesta rodada (rodízio com teto). */
+export function escolherAntigos(midia, antesPorId, agora = Date.now()) {
+  return midia
+    .filter((m) => !(agora - new Date(m.timestamp) < 30 * 86400_000))
+    .map((m) => ({ id: m.id, antes: antesPorId.get(m.id) }))
+    .filter(({ antes }) => !antes?.insightsEm || !(agora - new Date(antes.insightsEm) < HORAS_ENTRE_LEITURAS * 3600_000))
+    // Nunca lidos primeiro; depois os lidos há mais tempo.
+    .sort((a, b) => String(a.antes?.insightsEm ?? "").localeCompare(String(b.antes?.insightsEm ?? "")) || (a.antes?.insights ? 1 : 0) - (b.antes?.insights ? 1 : 0))
+    .slice(0, ANTIGOS_POR_RODADA)
+    .map(({ id }) => id);
+}
+
 async function coletar(conta, token, anterior) {
+  zerarMedicao();
+  const inicio = Date.now();
+  const completa = CONTAS_COMPLETAS.has(conta);
   const r = { coletadoEm: new Date().toISOString() };
+  const hojeSP = diaSP();
+  // Coleta completa: recusas da conta nesta rodada; as de mídia já vistas hoje não são pedidas de novo.
+  const limites = new Map();
+  const ctx = completa
+    ? {
+        recusadas: new Set(lista(anterior?.limitesApi).filter((l) => l?.data === hojeSP && l.tipo !== "CONTA").map((l) => `${l.tipo}:${l.metrica}`)),
+        // Limite de chamadas não é recusa da métrica: depois dele, nenhum erro vira "a API não permite".
+        recusa: (l) => {
+          if (!medicao.limite) limites.set(`${l.tipo}:${l.metrica}`, l);
+        },
+      }
+    : null;
   const perfil = await api("/me", { fields: "user_id,username,name,account_type,biography,website,profile_picture_url,followers_count,follows_count,media_count" }, token);
   // O link da foto do perfil expira em poucos dias: guarda uma cópia no repositório.
   const { profile_picture_url: foto, ...resto } = perfil;
@@ -188,17 +367,67 @@ async function coletar(conta, token, anterior) {
     }
   }
 
-  const campos = "id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count,media_url,thumbnail_url";
-  // Pede as mídias de cada carrossel; se a API recusar o campo aninhado, segue só com os ids.
-  const { data: midia = [] } = await api("/me/media", { fields: campos + ",children{id,media_type,media_url,thumbnail_url}", limit: String(MAX_POSTS) }, token)
-    .catch((error) => {
-      if (erroDeToken(error)) throw error;
-      console.log(`${conta}: mídias do carrossel recusadas (${error.message})`);
-      return api("/me/media", { fields: campos + ",children{id}", limit: String(MAX_POSTS) }, token);
-    });
+  const { midia, paginas, incompleta } = await listarMidia(conta, token, completa);
   const limite = Date.now() - DIAS_INSIGHTS * 86400_000;
   r.posts = [];
-  for (const m of midia) {
+  let insightsLidos = 0;
+  if (completa) {
+    const antesPorId = new Map([...lista(anterior?.postsAnteriores), ...lista(anterior?.posts)].filter((p) => p && typeof p.id === "string").map((p) => [p.id, p]));
+    const antigos = new Set(escolherAntigos(midia, antesPorId));
+    for (const m of midia) {
+      const item = resumoMidia(m);
+      item.quando = m.timestamp;
+      const antes = antesPorId.get(m.id);
+      const recente = Date.now() - new Date(m.timestamp) < 30 * 86400_000;
+      if (recente || (antigos.has(m.id) && temCota())) {
+        const lido = await insightsMidia(m, token, ctx);
+        insightsLidos++;
+        // Leitura barrada pelo limite não conta como tentativa: o post segue na frente da fila.
+        if (!lido.limite) item.insightsEm = new Date().toISOString();
+        else if (antes?.insightsEm) item.insightsEm = antes.insightsEm;
+        if (lido.insights) item.insights = lido.insights;
+        else {
+          // Falhou agora: fica o número da última leitura boa, com o motivo da falha.
+          if (antes?.insights) item.insights = antes.insights;
+          item.erroInsights = lido.erroInsights;
+        }
+      } else if (antes?.insights || antes?.erroInsights) {
+        if (antes.insights) item.insights = antes.insights;
+        if (antes.erroInsights) item.erroInsights = antes.erroInsights;
+        if (antes.insightsEm) item.insightsEm = antes.insightsEm;
+      } else {
+        item.erroInsights = "insights ainda não lidos: a rodada chegou ao teto de chamadas; ficam para a próxima";
+      }
+      // A série serve para comparar posts na mesma idade: depois de 90 dias não ganha pontos novos.
+      item.serie = new Date(m.timestamp) >= limite
+        ? serie(lista(antes?.serie), item)
+        : lista(antes?.serie).filter((p) => Date.now() - new Date(p?.t) < 60 * 86400_000);
+      r.posts.push(item);
+    }
+    // Página do meio que falhou: mantém os posts já conhecidos que ficaram depois do ponto da
+    // falha (mais velhos que o último listado). Um conhecido mais novo que isso não veio porque foi
+    // apagado, e não volta.
+    const quandoMs = (p) => {
+      const t = Date.parse(String(p?.quando ?? "").replace(/([+-]\d{2})(\d{2})$/, "$1:$2"));
+      return Number.isNaN(t) ? -Infinity : t;
+    };
+    if (incompleta) {
+      const vieram = new Set(r.posts.map((p) => p.id));
+      const corte = r.posts.length ? Math.min(...r.posts.map(quandoMs)) : Infinity;
+      for (const p of [...lista(anterior?.posts), ...lista(anterior?.postsAnteriores)]) {
+        if (p?.id && !vieram.has(p.id) && quandoMs(p) < corte) {
+          vieram.add(p.id);
+          r.posts.push(p);
+        }
+      }
+    }
+    // Do mais novo para o mais velho, como a API devolve (garante a ordem quando há conhecidos).
+    r.posts.sort((x, y) => quandoMs(y) - quandoMs(x));
+    // `posts` fica com os 50 mais recentes, como sempre (o painel manda todos na resposta do
+    // /api/dados). Os demais vão para `postsAnteriores`, sem links temporários e sem série.
+    const anteriores = r.posts.splice(MAX_POSTS);
+    r.postsAnteriores = anteriores.map(({ imagem, filhos, serie: _serie, ...resto }) => resto);
+  } else for (const m of midia) {
     const item = resumoMidia(m);
     item.quando = m.timestamp;
     // Posts de até 30 dias: toda hora. Mais velhos (até 90 dias): uma vez por dia, de madrugada,
@@ -238,6 +467,14 @@ async function coletar(conta, token, anterior) {
       r.diario[metrica] = (json.data?.[0]?.values ?? []).map((v) => ({ dia: v.end_time?.slice(0, 10), valor: v.value }));
     } catch (error) {
       r.diario[metrica] = { erro: error.message };
+      ctx?.recusa({ metrica, tipo: "CONTA", mensagem: error.message });
+    }
+  }
+  if (completa) {
+    // Acumulado: os dias fora da janela da API ficam; um erro da API não apaga nada.
+    r.diarioHistorico = {};
+    for (const metrica of ["reach", "follower_count"]) {
+      r.diarioHistorico[metrica] = juntarDiario(anterior?.diarioHistorico?.[metrica], r.diario[metrica]);
     }
   }
 
@@ -276,20 +513,79 @@ async function coletar(conta, token, anterior) {
     }
   }
 
+  if (completa) {
+    // Período imediatamente anterior (dias 8 a 14 e 29 a 56), com as mesmas métricas.
+    r.resumoAnterior = {};
+    for (const dias of [7, 28]) {
+      try {
+        r.resumoAnterior[`${dias}d`] = await resumoConta(perfil.user_id, token, dias, dias);
+      } catch (error) {
+        r.resumoAnterior[`${dias}d`] = { erro: error.message };
+        ctx.recusa({ metrica: `resumo ${dias}d anterior`, tipo: "CONTA", mensagem: error.message });
+      }
+    }
+    // Um resumo por dia (o da última rodada do dia). Dia com erro mantém o que já havia.
+    const ok = (x) => x && typeof x === "object" && !x.erro;
+    const resumos = lista(anterior?.resumoHistorico).filter((h) => h && typeof h.data === "string");
+    const deHoje = resumos.find((h) => h.data === hojeSP);
+    const novo = { data: hojeSP };
+    for (const janela of ["7d", "28d"]) {
+      const v = ok(r.resumo[janela]) ? r.resumo[janela] : ok(deHoje?.[janela]) ? deHoje[janela] : null;
+      if (v) novo[janela] = v;
+    }
+    r.resumoHistorico = [...resumos.filter((h) => h.data !== hojeSP), ...(novo["7d"] || novo["28d"] ? [novo] : [])]
+      .sort((a, b) => a.data.localeCompare(b.data))
+      .slice(-DIAS_HISTORICO);
+
+    // Horário online dos seguidores (a API recusa ou devolve vazio em conta com menos de 100).
+    try {
+      const until = Math.floor(Date.now() / 1000);
+      r.online_followers = online(await api(`/${perfil.user_id}/insights`, { metric: "online_followers", period: "lifetime", since: String(until - 2 * 86400), until: String(until) }, token));
+    } catch (error) {
+      r.online_followers = { erro: error.message };
+    }
+    if (r.online_followers.erro) ctx.recusa({ metrica: "online_followers", tipo: "CONTA", mensagem: r.online_followers.erro });
+    for (const [nome, v] of Object.entries(r.publico)) {
+      const erro = nome === "erroPorSeguidor" ? v : v?.erro;
+      if (typeof erro === "string") ctx.recusa({ metrica: nome === "erroPorSeguidor" ? "reach,views por follow_type" : `${nome === "seguidores" ? "follower" : "engaged_audience"}_demographics`, tipo: "CONTA", mensagem: erro });
+    }
+  }
+
   const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
   const historico = (anterior?.historico ?? []).filter((h) => h.data !== hoje);
   historico.push({ data: hoje, seguidores: perfil.followers_count ?? null, seguindo: perfil.follows_count ?? null, posts: perfil.media_count ?? null });
   r.historico = historico.slice(-DIAS_HISTORICO);
+
+  if (completa) {
+    // O que a API recusou: as recusas desta rodada e as de mídia de hoje que não foram pedidas de novo.
+    const desde = new Map(lista(anterior?.limitesApi).filter((l) => l?.tipo && l?.metrica).map((l) => [`${l.tipo}:${l.metrica}`, l]));
+    for (const l of lista(anterior?.limitesApi)) {
+      const chave = `${l?.tipo}:${l?.metrica}`;
+      if (limites.has(chave) || !l?.tipo || !l?.metrica) continue;
+      // Com o limite atingido, o que não deu para testar de novo fica como estava.
+      if (medicao.limite || (l.data === hojeSP && l.tipo !== "CONTA" && ctx.recusadas.has(chave))) limites.set(chave, l);
+    }
+    r.limitesApi = [...limites.entries()].map(([chave, l]) => ({
+      metrica: l.metrica,
+      tipo: l.tipo,
+      mensagem: String(l.mensagem ?? "").slice(0, 300),
+      desde: desde.get(chave)?.desde ?? l.desde ?? hojeSP,
+      data: l.data ?? hojeSP,
+    }));
+    r.coleta = { chamadas: medicao.chamadas, duracaoMs: Date.now() - inicio, paginas, insightsLidos, usoApiPct: medicao.usoPct, limiteAtingido: medicao.limite };
+  }
   return r;
 }
 
-async function main() {
-  const agenda = JSON.parse(fs.readFileSync(AGENDA, "utf8"));
-  const anterior = fs.existsSync(SAIDA) ? JSON.parse(fs.readFileSync(SAIDA, "utf8")) : { contas: {} };
-  const saida = { geradoEm: new Date().toISOString(), contas: {} };
+export async function main({ arquivoAgenda = AGENDA, arquivoSaida = SAIDA } = {}) {
+  const agenda = JSON.parse(fs.readFileSync(arquivoAgenda, "utf8"));
+  const anterior = fs.existsSync(arquivoSaida) ? JSON.parse(fs.readFileSync(arquivoSaida, "utf8")) : { contas: {} };
+  const saida = { geradoEm: new Date().toISOString(), esquema: ESQUEMA, contas: {} };
   for (const conta of Object.keys(agenda.contas ?? {})) {
     const token = process.env[tokenEnv(conta)];
     const verificadoEm = new Date().toISOString();
+    zerarMedicao();
+    const inicio = Date.now();
     if (!token) {
       const erro = `sem o segredo ${tokenEnv(conta)}`;
       saida.contas[conta] = { ...anterior.contas?.[conta], erro, conexao: { ok: false, tipo: "token", erro, verificadoEm } };
@@ -301,6 +597,7 @@ async function main() {
       c.conexao = { ok: true, verificadoEm, usuario: c.perfil.username ?? null };
       const comInsights = c.posts.filter((p) => p.insights).length;
       console.log(`${conta}: @${c.perfil.username}, ${c.perfil.followers_count} seguidores, ${c.posts.length} posts (${comInsights} com insights), ${c.stories.length} stories no ar`);
+      if (c.postsAnteriores) console.log(`${conta}: mais ${c.postsAnteriores.length} posts anteriores (${c.postsAnteriores.filter((p) => p.insights).length} com insights)`);
       const erro = c.posts.find((p) => p.erroInsights)?.erroInsights;
       if (erro) console.log(`${conta}: insights de post recusados (${erro})`);
       for (const [k, v] of Object.entries(c.resumo)) console.log(`${conta} ${k}: ${JSON.stringify(v)}`);
@@ -308,14 +605,29 @@ async function main() {
       if (c.publico?.seguidores?.erro) console.log(`${conta}: demografia recusada (${c.publico.seguidores.erro})`);
       for (const [k, v] of Object.entries(c.diario ?? {})) console.log(`${conta} diário ${k}: ${Array.isArray(v) ? v.length + " dias" : v.erro}`);
       if (c.erroStories) console.log(`${conta}: stories recusados (${c.erroStories})`);
+      if (c.coleta) {
+        const pend = [...c.posts, ...c.postsAnteriores].filter((p) => /ainda não lidos/.test(p.erroInsights ?? "")).length;
+        console.log(`${conta}: ${c.coleta.paginas} páginas de posts, ${c.posts.length + c.postsAnteriores.length} listados pela API (o perfil diz ${c.perfil.media_count ?? "?"}), ${c.coleta.insightsLidos} leituras de insights, ${pend} posts na fila`);
+        console.log(`${conta}: online_followers ${c.online_followers?.erro ? "recusado (" + c.online_followers.erro + ")" : Object.keys(c.online_followers?.porHora ?? {}).length + " horas"}`);
+        for (const l of c.limitesApi ?? []) console.log(`${conta}: a API não permite ${l.tipo}:${l.metrica} (${l.mensagem})`);
+        console.log(`${conta}: diarioHistorico ${c.diarioHistorico.reach.length} dias de alcance, resumoHistorico ${c.resumoHistorico.length} dias, ${Buffer.byteLength(JSON.stringify(c))} bytes`);
+      }
     } catch (error) {
       const tipo = erroDeToken(error) ? "token" : "api";
       saida.contas[conta] = { ...anterior.contas?.[conta], erro: error.message, conexao: { ok: false, tipo, erro: error.message, verificadoEm } };
       console.log(`${conta}: falhou (${error.message})`);
     }
+    // Medição da rodada (todas as contas): chamadas à API, tempo e uso da cota informado pela API.
+    console.log(`${conta}: ${medicao.chamadas} chamadas em ${((Date.now() - inicio) / 1000).toFixed(1)} s, uso da cota ${medicao.usoPct ?? "não informado"}${medicao.limite ? ", LIMITE ATINGIDO" : ""}`);
   }
   for (const aviso of new Set(avisos)) console.log(aviso);
-  fs.writeFileSync(SAIDA, JSON.stringify(saida, null, 1) + "\n");
+  fs.writeFileSync(arquivoSaida, JSON.stringify(saida, null, 1) + "\n");
+  console.log(`metricas.json: ${fs.statSync(arquivoSaida).size} bytes`);
 }
 
-await main();
+export { coletar };
+
+// Roda só como script; importado (testes), não coleta nada.
+if (path.resolve(process.argv[1] ?? "") === path.resolve(new URL(import.meta.url).pathname)) {
+  await main();
+}
