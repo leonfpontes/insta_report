@@ -4503,6 +4503,20 @@
    ],
    "capa": "midia/girahub/gh-1217-1200-capa.jpg",
    "nota": "Aprovado pelo Fera em nome do Leonardo (14/12, card 7lsbYVPe), caminho B: narração e legenda sem lançamento automático. Vídeo final-v-pix-caminho-b-10-8s.mp4 (10,8 s, demo marcada dados fictícios). Texto alternativo: descrever a conferência do comprovante na tela."
+  },
+  {
+   "id": "pb-1227-1200",
+   "conta": "pontes_brain",
+   "quando": "2026-12-27T12:00:00-03:00",
+   "formato": "reel",
+   "status": "agendado",
+   "titulo": "Reel 27/12 — Bastidor do cérebro: metodologia em 4 gates",
+   "legenda": "Centenas de notas. Zero clareza.\n\nMetodologia em 4 gates: G1 Intake e G2 Business case (Plan), G3 Delivery (Do), G4 Benefits (Check · Act). O PDCA organiza a jornada.\n\nleopontes.com.br/mentoria-produto\n",
+   "midia": [
+    "midia/pb-1227-1200-01.mp4"
+   ],
+   "capa": "midia/pb-1227-1200-capa.jpg",
+   "nota": "Aprovado pelo Fera em nome do Leonardo (16/12, card CqzWWsTu). Reel de 32 s, 1080x1920, sem música e sem sticker, montado a partir de metodologia-4-gates.md. Entra no lugar do carrossel checklist de 27/12 12h (plano W52)."
   }
  ]
 }
