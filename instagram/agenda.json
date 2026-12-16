@@ -3751,13 +3751,13 @@
    "conta": "pontes_brain",
    "quando": "2026-12-16T10:00:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "falhou",
    "titulo": "Story 16/12 — pergunta do dia (sem figurinha, v2)",
    "midia": [
     "midia/stories/ps-2026-12-16.jpg"
    ],
    "nota": "Rodada 2 aplicada (04/12): CTA \"Responde este story\", balões sem promessa de feed, Natal em 24 e 25/12, horário 10:00.",
-   "tentativas": 2,
+   "tentativas": 3,
    "erro": "/me/media: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
   },
   {
@@ -3765,14 +3765,18 @@
    "conta": "GiraHub",
    "quando": "2026-12-16T12:00:00-03:00",
    "formato": "reel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Reels 16/12 — Área do Médium: Pagou em partes? O mês fecha sozinho",
    "legenda": "Pagou em partes? O mês fecha sozinho.\n\nCada comprovante entra na conta da casa e o total aparece na tela do médium.\n\nLink na bio. girahub.com.br\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
    "midia": [
     "midia/girahub/gh-1216-1900-01.mp4"
    ],
    "capa": "midia/girahub/gh-1216-1900-capa.jpg",
-   "nota": "Plano W51 do Gram; aprovado pelo Leonardo no Trello em 07/12/2026 (card 6b172ec4cafc). Vídeo do Flash com tela gravada pelo Time Dev (dados fictícios) e voz Achird. Série Área do Médium em beta (decisão do Leonardo, 04/12/2026): linha de beta acrescentada à legenda."
+   "nota": "Plano W51 do Gram; aprovado pelo Leonardo no Trello em 07/12/2026 (card 6b172ec4cafc). Vídeo do Flash com tela gravada pelo Time Dev (dados fictícios) e voz Achird. Série Área do Médium em beta (decisão do Leonardo, 04/12/2026): linha de beta acrescentada à legenda.",
+   "publicadoEm": "2026-12-16T15:11:10.178Z",
+   "midiaId": "18134317985488811",
+   "link": "https://www.instagram.com/reel/DhA5NApBdKP/",
+   "erro": null
   },
   {
    "id": "pb-1216-1900",
