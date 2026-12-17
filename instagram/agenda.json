@@ -3799,13 +3799,13 @@
    "conta": "pontes_brain",
    "quando": "2026-12-17T10:00:00-03:00",
    "formato": "story",
-   "status": "agendado",
+   "status": "falhou",
    "titulo": "Story 17/12 — pergunta do dia (sem figurinha, v2)",
    "midia": [
     "midia/stories/ps-2026-12-17.jpg"
    ],
    "nota": "Rodada 2 aplicada (04/12): CTA \"Responde este story\", balões sem promessa de feed, Natal em 24 e 25/12, horário 10:00.",
-   "tentativas": 2,
+   "tentativas": 3,
    "erro": "/me/media: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
   },
   {
@@ -4503,14 +4503,18 @@
    "conta": "GiraHub",
    "quando": "2026-12-17T12:00:00-03:00",
    "formato": "reel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Reels 17/12 — Comprovante de PIX perdido no WhatsApp?",
    "legenda": "Comprovante de PIX perdido no WhatsApp?\n\nNo GiraHub, o médium manda o comprovante pela Área do Médium e a direção confere com um toque. A mensalidade entra como paga, até quando o médium paga em partes.\n\nManda pra quem cuida do financeiro da casa.\n\nLink na bio. girahub.com.br\n\n#GiraHub #GestãoDeTerreiro #Umbanda\n",
    "midia": [
     "midia/girahub/gh-1217-1200-01.mp4"
    ],
    "capa": "midia/girahub/gh-1217-1200-capa.jpg",
-   "nota": "Aprovado pelo Fera em nome do Leonardo (14/12, card 7lsbYVPe), caminho B: narração e legenda sem lançamento automático. Vídeo final-v-pix-caminho-b-10-8s.mp4 (10,8 s, demo marcada dados fictícios). Texto alternativo: descrever a conferência do comprovante na tela."
+   "nota": "Aprovado pelo Fera em nome do Leonardo (14/12, card 7lsbYVPe), caminho B: narração e legenda sem lançamento automático. Vídeo final-v-pix-caminho-b-10-8s.mp4 (10,8 s, demo marcada dados fictícios). Texto alternativo: descrever a conferência do comprovante na tela.",
+   "publicadoEm": "2026-12-17T15:11:32.225Z",
+   "midiaId": "18121683893037092",
+   "link": "https://www.instagram.com/reel/DhDeCoZuioz/",
+   "erro": null
   },
   {
    "id": "pb-1227-1200",
