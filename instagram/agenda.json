@@ -4531,6 +4531,20 @@
    ],
    "capa": "midia/pb-1227-1200-capa.jpg",
    "nota": "Aprovado pelo Fera em nome do Leonardo (16/12, card CqzWWsTu). Reel de 32 s, 1080x1920, sem música e sem sticker, montado a partir de metodologia-4-gates.md. Entra no lugar do carrossel checklist de 27/12 12h (plano W52)."
+  },
+  {
+   "id": "pb-1225-1200",
+   "conta": "pontes_brain",
+   "quando": "2026-12-25T12:00:00-03:00",
+   "formato": "reel",
+   "status": "agendado",
+   "titulo": "Reel 25/12 — Priorização em 15 s",
+   "legenda": "A sua prioridade cabe em uma frase?\nSe não cabe, ela ainda não é prioridade.\n\nEm 15 segundos, um teste rápido para ver o que merece o seu foco agora.\n\nQuer organizar o produto com método? leopontes.com.br/mentoria-produto\n",
+   "midia": [
+    "midia/pb-1225-1200-01.mp4"
+   ],
+   "capa": "midia/pb-1225-1200-capa.jpg",
+   "nota": "Aprovado pelo Fera em nome do Leonardo (18/12, card aU6tf8a3). Reel de 14,95 s, 1080x1920, narração conferida, música Pixabay com licença, sem sticker (plano W50)."
   }
  ]
 }
