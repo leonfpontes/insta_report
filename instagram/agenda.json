@@ -3843,7 +3843,7 @@
    "conta": "GiraHub",
    "quando": "2026-12-18T19:00:00-03:00",
    "formato": "carrossel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Carrossel 18/12 — Área do Médium: Escalas da corrente",
    "legenda": "Escalas da corrente: quem trabalha em qual função na próxima gira? ⚓\nNo GiraHub, a direção monta a escala da gira por função e o rodízio da faxina do mês. Na Área do Médium, cada um vê a própria escala, confirma Vou ou Não vou e, se precisar, pede a troca com um colega, com aprovação da direção.\n\nDisponível no plano Pro. Salva pra mostrar a quem monta as escalas da sua casa.\n\n🌐 girahub.com.br (link na bio)\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
    "midia": [
@@ -3854,7 +3854,11 @@
     "midia/girahub/gh-0107-1900-05.jpg",
     "midia/girahub/gh-0107-1900-06.jpg"
    ],
-   "nota": "Série Área do Médium em beta (decisão do Leonardo, 04/12/2026). Card Trello GxzF4Pan; origem gh-1119-1900. | Antecipado para 18/12 19h a pedido do Fera (aprovado no card JdVIiSN3, 11/12)."
+   "nota": "Série Área do Médium em beta (decisão do Leonardo, 04/12/2026). Card Trello GxzF4Pan; origem gh-1119-1900. | Antecipado para 18/12 19h a pedido do Fera (aprovado no card JdVIiSN3, 11/12).",
+   "publicadoEm": "2026-12-18T22:09:43.677Z",
+   "midiaId": "17868442518695230",
+   "link": "https://www.instagram.com/p/DhGyufKkWXn/",
+   "erro": null
   },
   {
    "id": "pb-1218-1900",
@@ -3868,7 +3872,9 @@
     "midia/r-pb-2026-12-18-narrado.mp4"
    ],
    "capa": "midia/r-pb-2026-12-18-capa.jpg",
-   "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. Até 16 s, fala conferida com Whisper medium."
+   "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. Até 16 s, fala conferida com Whisper medium.",
+   "tentativas": 1,
+   "erro": "/me/media: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
   },
   {
    "id": "ps-1219",
