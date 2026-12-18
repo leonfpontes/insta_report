@@ -3873,7 +3873,7 @@
    ],
    "capa": "midia/r-pb-2026-12-18-capa.jpg",
    "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. Até 16 s, fala conferida com Whisper medium.",
-   "tentativas": 1,
+   "tentativas": 2,
    "erro": "/me/media: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
   },
   {
