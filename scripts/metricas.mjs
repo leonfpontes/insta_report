@@ -135,6 +135,16 @@ function temCota() {
   return !medicao.limite && medicao.chamadas < TETO_CHAMADAS && (medicao.usoPct ?? 0) < USO_MAXIMO;
 }
 
+/**
+ * Erro que vale tentar de novo na próxima coleta: limite de chamadas, rede, resposta sem código
+ * (HTTP 5xx) ou os códigos 1 e 2 da Graph API (erro desconhecido, serviço fora do ar). Recusa da
+ * métrica ("Not enough users", código 100) não passa na próxima coleta e não conta.
+ */
+export function erroPassageiro(error) {
+  if (!error || CODIGOS_TOKEN.has(error.codigo)) return false;
+  return Boolean(error.limite) || error.codigo == null || error.codigo === 1 || error.codigo === 2;
+}
+
 /** Token recusado (código 190 da Graph API, sessão expirada ou token inválido)? */
 export function erroDeToken(error) {
   return CODIGOS_TOKEN.has(error?.codigo) || /access token|oauth|session has expired/i.test(error?.message ?? "");
@@ -379,8 +389,12 @@ const serieGuardada = (antes) => lista(antes?.serie).filter((p) => Date.now() - 
  * Coleta de uma conta. `diaria` (a primeira coleta do dia da conta) pagina todos os posts e lê
  * a série diária, o público, o período anterior e online_followers; sem ela, esses ficam com o
  * que já estava guardado.
+ *
+ * Na diária, uma leitura que falha não apaga o número guardado: fica o da última leitura boa.
+ * Se a falha foi passageira (erroPassageiro), `estado.refazerDiaria` fica true e a próxima
+ * coleta do dia faz a diária de novo, em vez de copiar o que está guardado.
  */
-async function coletar(conta, token, anterior, { diaria = true } = {}) {
+async function coletar(conta, token, anterior, { diaria = true, estado = {} } = {}) {
   zerarMedicao();
   const inicio = Date.now();
   const completa = CONTAS_COMPLETAS.has(conta);
@@ -429,6 +443,15 @@ async function coletar(conta, token, anterior, { diaria = true } = {}) {
   const seguidores = perfil.followers_count;
   const poucos = !(typeof seguidores === "number" && seguidores >= SEGUIDORES_MINIMOS);
   const naoPedido = `não pedido: a API só informa com ${SEGUIDORES_MINIMOS} seguidores ou mais (a conta tem ${seguidores ?? "?"})`;
+  // Leitura da diária que falhou: a próxima coleta refaz a diária se a falha foi passageira, e o
+  // valor guardado (se era bom) fica no lugar do erro.
+  const bom = (x) => x != null && typeof x === "object" && !x.erro;
+  const falhaDiaria = (oQue, error, guardado) => {
+    if (erroPassageiro(error)) estado.refazerDiaria = true;
+    const fica = bom(guardado);
+    console.log(`${conta}: ${oQue} falhou (${error.message})${fica ? "; fica o valor guardado" : ""}`);
+    return fica ? guardado : null;
+  };
 
   const { midia, paginas, incompleta } = await listarMidia(conta, token, completa && diaria);
   r.posts = [];
@@ -531,7 +554,7 @@ async function coletar(conta, token, anterior, { diaria = true } = {}) {
         const json = await api(`/${perfil.user_id}/insights`, { metric: metrica, period: "day", since: String(until - 29 * 86400), until: String(until) }, token);
         r.diario[metrica] = (json.data?.[0]?.values ?? []).map((v) => ({ dia: v.end_time?.slice(0, 10), valor: v.value }));
       } catch (error) {
-        r.diario[metrica] = { erro: error.message };
+        r.diario[metrica] = falhaDiaria(`diário ${metrica}`, error, anterior?.diario?.[metrica]) ?? { erro: error.message };
         ctx?.recusa({ metrica, tipo: "CONTA", mensagem: error.message });
       }
     }
@@ -557,7 +580,9 @@ async function coletar(conta, token, anterior, { diaria = true } = {}) {
         since: String(until - 7 * 86400), until: String(until),
       }, token));
     } catch (error) {
-      r.publico.erroPorSeguidor = error.message;
+      const guardado = falhaDiaria("seguidores × não seguidores", error, anterior?.publico?.porSeguidor);
+      if (guardado) r.publico.porSeguidor = guardado;
+      else r.publico.erroPorSeguidor = error.message;
       ctx?.recusa({ metrica: "reach,views por follow_type", tipo: "CONTA", mensagem: error.message });
     }
     for (const [nome, metrica] of [["seguidores", "follower_demographics"], ["engajados", "engaged_audience_demographics"]]) {
@@ -574,7 +599,7 @@ async function coletar(conta, token, anterior, { diaria = true } = {}) {
             ...(nome === "engajados" ? { timeframe: "this_month" } : {}),
           }, token));
         } catch (error) {
-          r.publico[nome].erro = error.message;
+          r.publico[nome] = falhaDiaria(`público ${metrica}`, error, anterior?.publico?.[nome]) ?? { ...r.publico[nome], erro: error.message };
           ctx?.recusa({ metrica, tipo: "CONTA", mensagem: error.message });
           break;
         }
@@ -602,7 +627,7 @@ async function coletar(conta, token, anterior, { diaria = true } = {}) {
         try {
           r.resumoAnterior[`${dias}d`] = await resumoConta(perfil.user_id, token, dias, dias);
         } catch (error) {
-          r.resumoAnterior[`${dias}d`] = { erro: error.message };
+          r.resumoAnterior[`${dias}d`] = falhaDiaria(`resumo ${dias}d anterior`, error, anterior?.resumoAnterior?.[`${dias}d`]) ?? { erro: error.message };
           ctx.recusa({ metrica: `resumo ${dias}d anterior`, tipo: "CONTA", mensagem: error.message });
         }
       }
@@ -633,7 +658,8 @@ async function coletar(conta, token, anterior, { diaria = true } = {}) {
         const until = Math.floor(Date.now() / 1000);
         r.online_followers = online(await api(`/${perfil.user_id}/insights`, { metric: "online_followers", period: "lifetime", since: String(until - 2 * 86400), until: String(until) }, token));
       } catch (error) {
-        r.online_followers = { erro: error.message };
+        r.online_followers = falhaDiaria("online_followers", error, anterior?.online_followers) ?? { erro: error.message };
+        if (!r.online_followers.erro) ctx.recusa({ metrica: "online_followers", tipo: "CONTA", mensagem: error.message });
       }
       if (r.online_followers.erro) ctx.recusa({ metrica: "online_followers", tipo: "CONTA", mensagem: r.online_followers.erro });
     }
@@ -728,13 +754,19 @@ export async function main({ arquivoAgenda = AGENDA, arquivoSaida = SAIDA, pasta
       }
       const diaria = diarias[conta] !== hoje;
       modos[conta] = diaria ? "diaria" : "curta";
+      const estado = {};
       try {
-        const c = await coletar(conta, token, ant, { diaria });
+        const c = await coletar(conta, token, ant, { diaria, estado });
         // Um 190 no meio da coleta (o /me passou, um pedido depois não): a conta caiu nesta rodada.
         const caiu = reg.desconexao(conta, token);
         if (caiu) throw Object.assign(new Error(`token recusado no meio da coleta (código ${caiu.codigo}: ${caiu.erro})`), { codigo: caiu.codigo });
         saida.contas[conta] = c;
-        if (diaria) diarias[conta] = hoje;
+        // Diária com falha passageira (limite, rede, 5xx): a próxima coleta do dia faz a diária de novo.
+        if (diaria && !estado.refazerDiaria) diarias[conta] = hoje;
+        if (diaria && estado.refazerDiaria) {
+          modos[conta] = "diaria incompleta";
+          console.log(`${conta}: a diária teve falha passageira; a próxima coleta do dia faz a diária de novo`);
+        }
         c.conexao = { ok: true, verificadoEm, usuario: c.perfil.username ?? null };
         const comInsights = c.posts.filter((p) => p.insights).length;
         console.log(`${conta}: coleta ${modos[conta]}, @${c.perfil.username}, ${c.perfil.followers_count} seguidores, ${c.posts.length} posts (${comInsights} com insights), ${c.stories.length} stories no ar`);

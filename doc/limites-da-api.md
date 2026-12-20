@@ -32,7 +32,7 @@ Testes de 10/12/2026: execução real do workflow **Métricas** na branch `feat/
 O passo "Coletar métricas" levou 1 min 18 s, contra um `timeout-minutes` de 10. O limite da API é de
 200 chamadas por hora por conta, e a rodada de produção das 12:33 UTC caiu na mesma hora que este
 teste. A coleta para os posts antigos em 150 chamadas, quando a API responde com o código de limite
-(4, 17, 32 ou 613, ou HTTP 429) ou quando o uso informado passa de 80%.
+(4, 17, 32, 613 ou 80002, ou HTTP 429) ou quando o uso informado passa de 80%.
 
 ## Como refazer o teste
 

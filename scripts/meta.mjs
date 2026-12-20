@@ -13,8 +13,12 @@
  *   token (sha256 truncado, que não deixa voltar ao token). Enquanto o token for o mesmo, nenhum
  *   script chama a API por ela, nem nesta rodada nem nas próximas. Token novo = impressão nova =
  *   uma tentativa; se der certo, a marca sai.
- * - Limite de chamadas (códigos 4, 17, 32, 613 ou HTTP 429). A conta para até o fim da rodada; no
- *   código 4 (limite do app inteiro), param todas.
+ * - Limite de chamadas (códigos 4, 17, 32, 613, 80002 ou HTTP 429). A conta para até o fim da
+ *   rodada; no código 4 (limite do app inteiro), param todas.
+ * - Gravação a cada chamada. O relatório é regravado depois de cada chamada, então um processo
+ *   morto no meio (tempo do workflow esgotado) deixa gravadas as chamadas e a marca de desconexão.
+ * - Relatório ilegível (JSON quebrado, marcas de conflito do git): nenhuma chamada sai, porque a
+ *   marca de desconexão dele não pode ser lida. O script para com o nome do arquivo.
  *
  * Cada script grava só o próprio arquivo (um escritor por arquivo, porque cada workflow tem o seu
  * grupo de concorrência), mas lê a marca de desconexão de todos.
@@ -28,8 +32,11 @@ export const PASTA_CHAMADAS = process.env.CHAMADAS_PASTA ?? "instagram/chamadas"
 /** Rodadas guardadas no relatório: 60 dias, e no máximo isto de rodadas por arquivo. */
 export const DIAS_RODADAS = 60;
 export const MAX_RODADAS = 1500;
-/** Códigos de limite de chamadas da Graph API. O 4 é do app inteiro (vale para todas as contas). */
-export const CODIGOS_LIMITE = new Set([4, 17, 32, 613]);
+/**
+ * Códigos de limite de chamadas da Graph API. O 4 é do app inteiro (vale para todas as contas); o
+ * 80002 é o limite de uso da conta do Instagram (X-Business-Use-Case-Usage).
+ */
+export const CODIGOS_LIMITE = new Set([4, 17, 32, 613, 80002]);
 /** Token recusado: 190 (token inválido, vencido ou revogado) e 102 (sessão inválida). */
 export const CODIGOS_TOKEN = new Set([190, 102]);
 const ESQUEMA = 1;
@@ -101,17 +108,21 @@ export function semSegredo(texto) {
   return String(texto ?? "").replace(/[A-Za-z0-9_\-|.]{40,}/g, "[…]").slice(0, 300);
 }
 
+/** Relatório de um script. Só a falta do arquivo vale como vazio; um arquivo ilegível para tudo. */
 function lerArquivo(arquivo) {
+  let d;
   try {
-    const d = JSON.parse(fs.readFileSync(arquivo, "utf8"));
-    return {
-      esquema: ESQUEMA,
-      desconectadas: d?.desconectadas && typeof d.desconectadas === "object" && !Array.isArray(d.desconectadas) ? d.desconectadas : {},
-      rodadas: Array.isArray(d?.rodadas) ? d.rodadas : [],
-    };
-  } catch {
-    return { esquema: ESQUEMA, desconectadas: {}, rodadas: [] };
+    d = JSON.parse(fs.readFileSync(arquivo, "utf8"));
+  } catch (error) {
+    if (error?.code === "ENOENT") return { esquema: ESQUEMA, desconectadas: {}, rodadas: [] };
+    throw new Error(`${arquivo} não pôde ser lido (${error.message}); nenhuma chamada à API até ele ser corrigido, porque a marca de desconexão dele ficaria de fora`);
   }
+  if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error(`${arquivo} não é um relatório de chamadas; nenhuma chamada à API até ele ser corrigido`);
+  return {
+    esquema: ESQUEMA,
+    desconectadas: d.desconectadas && typeof d.desconectadas === "object" && !Array.isArray(d.desconectadas) ? d.desconectadas : {},
+    rodadas: Array.isArray(d.rodadas) ? d.rodadas : [],
+  };
 }
 
 /**
@@ -121,19 +132,24 @@ function lerArquivo(arquivo) {
  * - `pasta`: onde ficam os relatórios do repositório (todos são lidos para a marca de desconexão).
  * - `arquivo`: o relatório deste script (padrão: <pasta>/<script>.json). As conversas gravam fora
  *   do repositório e passam o caminho aqui.
+ * - `gravarACada`: regrava o relatório depois de cada chamada (padrão). As conversas desligam,
+ *   porque conferem o caminho antes de gravar.
  */
-export function criarRegistro({ script, agenda, pasta = PASTA_CHAMADAS, arquivo, agora = () => new Date() } = {}) {
+export function criarRegistro({ script, agenda, pasta = PASTA_CHAMADAS, arquivo, agora = () => new Date(), gravarACada = true } = {}) {
   if (!script) throw new Error("criarRegistro: falta o nome do script");
   const meu = path.resolve(arquivo ?? path.join(pasta, `${script}.json`));
   const proprio = lerArquivo(meu);
   const outros = [];
+  let nomes = [];
   try {
-    for (const nome of fs.readdirSync(pasta)) {
-      const caminho = path.resolve(pasta, nome);
-      if (nome.endsWith(".json") && caminho !== meu) outros.push(lerArquivo(caminho).desconectadas);
-    }
-  } catch {
+    nomes = fs.readdirSync(pasta);
+  } catch (error) {
     // Pasta que não existe: só vale o arquivo deste script.
+    if (error?.code !== "ENOENT") throw error;
+  }
+  for (const nome of nomes) {
+    const caminho = path.resolve(pasta, nome);
+    if (nome.endsWith(".json") && caminho !== meu) outros.push(lerArquivo(caminho).desconectadas);
   }
   const inicio = agora().toISOString();
   const porConta = new Map();
@@ -187,6 +203,7 @@ export function criarRegistro({ script, agenda, pasta = PASTA_CHAMADAS, arquivo,
       resposta = await globalThis.fetch(url, opts);
     } catch (error) {
       c.erros.rede = (c.erros.rede ?? 0) + 1;
+      if (gravarACada) gravar();
       throw error;
     }
     const uso = lerUso(resposta.headers);
@@ -207,6 +224,7 @@ export function criarRegistro({ script, agenda, pasta = PASTA_CHAMADAS, arquivo,
       delete proprio.desconectadas[conta];
       mudouEstado = true;
     }
+    if (gravarACada) gravar();
     return resposta;
   }
 
@@ -214,6 +232,23 @@ export function criarRegistro({ script, agenda, pasta = PASTA_CHAMADAS, arquivo,
     const contas = Object.fromEntries([...porConta.entries()].sort(([a], [b]) => a.localeCompare(b)));
     const chamadas = [...porConta.values()].reduce((s, c) => s + c.chamadas, 0);
     return { script, inicio, fim: agora().toISOString(), chamadas, ...extra, contas };
+  }
+
+  /**
+   * Grava a rodada no relatório deste script, se ela fez alguma chamada ou mudou a marca de
+   * desconexão. Pode ser chamada várias vezes: a rodada entra uma vez só, com os números de agora.
+   * Devolve o resumo gravado, ou null se não gravou nada.
+   */
+  function gravar() {
+    const r = resumo();
+    if (!r.chamadas && !mudouEstado) return null;
+    const corte = agora().getTime() - DIAS_RODADAS * 86400_000;
+    const rodadas = [...proprio.rodadas, ...(r.chamadas ? [r] : [])]
+      .filter((x) => x && Date.parse(x.inicio) >= corte)
+      .slice(-MAX_RODADAS);
+    fs.mkdirSync(path.dirname(meu), { recursive: true });
+    fs.writeFileSync(meu, JSON.stringify({ esquema: ESQUEMA, desconectadas: proprio.desconectadas, rodadas }, null, 1) + "\n");
+    return r;
   }
 
   return {
@@ -232,21 +267,7 @@ export function criarRegistro({ script, agenda, pasta = PASTA_CHAMADAS, arquivo,
     },
     chamadas: (conta) => (conta ? porConta.get(conta)?.chamadas ?? 0 : [...porConta.values()].reduce((s, c) => s + c.chamadas, 0)),
     resumo,
-    /**
-     * Grava a rodada no relatório deste script, se ela fez alguma chamada ou mudou a marca de
-     * desconexão. Devolve o resumo gravado, ou null se não gravou nada.
-     */
-    gravar() {
-      const r = resumo();
-      if (!r.chamadas && !mudouEstado) return null;
-      const corte = agora().getTime() - DIAS_RODADAS * 86400_000;
-      const rodadas = [...proprio.rodadas, ...(r.chamadas ? [r] : [])]
-        .filter((x) => x && Date.parse(x.inicio) >= corte)
-        .slice(-MAX_RODADAS);
-      fs.mkdirSync(path.dirname(meu), { recursive: true });
-      fs.writeFileSync(meu, JSON.stringify({ esquema: ESQUEMA, desconectadas: proprio.desconectadas, rodadas }, null, 1) + "\n");
-      return r;
-    },
+    gravar,
     /** Uma linha por conta para o log do Actions. */
     linhas() {
       return [...porConta.entries()].map(([conta, c]) => {

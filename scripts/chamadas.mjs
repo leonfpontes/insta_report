@@ -36,6 +36,8 @@ function lerRodadas(arquivo) {
 /**
  * Soma as rodadas dos arquivos. Devolve `dias` (dia → conta → script → chamadas), `total` por
  * conta, `ultimoUso` (conta → o uso mais recente informado) e `desconectadas` (conta → marca).
+ * Cada script apaga só a própria marca: uma marca fica de fora quando outro script teve chamada
+ * aceita para a conta numa rodada que começou depois dela (token novo).
  */
 export function resumirChamadas(arquivos, { dias = 7, agora = new Date() } = {}) {
   const corte = agora.getTime() - dias * 86400_000;
@@ -43,6 +45,7 @@ export function resumirChamadas(arquivos, { dias = 7, agora = new Date() } = {})
   const total = {};
   const ultimoUso = {};
   const desconectadas = {};
+  const ultimaAceita = {};
   for (const arquivo of arquivos) {
     const { rodadas, desconectadas: marcas } = lerRodadas(arquivo);
     for (const [conta, m] of Object.entries(marcas)) {
@@ -52,6 +55,10 @@ export function resumirChamadas(arquivos, { dias = 7, agora = new Date() } = {})
     }
     for (const r of rodadas) {
       const t = Date.parse(r?.inicio);
+      for (const [conta, c] of Object.entries(r?.contas ?? {})) {
+        const erros = Object.values(c?.erros ?? {}).reduce((s, n) => s + (Number(n) || 0), 0);
+        if ((Number(c?.chamadas) || 0) > erros && Number.isFinite(t) && t > (ultimaAceita[conta] ?? -Infinity)) ultimaAceita[conta] = t;
+      }
       if (!Number.isFinite(t) || t < corte) continue;
       const dia = diaSP(r.inicio);
       for (const [conta, c] of Object.entries(r.contas ?? {})) {
@@ -65,6 +72,9 @@ export function resumirChamadas(arquivos, { dias = 7, agora = new Date() } = {})
         }
       }
     }
+  }
+  for (const [conta, m] of Object.entries(desconectadas)) {
+    if ((ultimaAceita[conta] ?? -Infinity) > Date.parse(m.desde)) delete desconectadas[conta];
   }
   const diasOrdenados = Object.fromEntries(Object.entries(porDia).sort(([a], [b]) => a.localeCompare(b)));
   return { dias: diasOrdenados, total, ultimoUso, desconectadas };

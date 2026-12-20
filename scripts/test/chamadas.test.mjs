@@ -190,6 +190,113 @@ test("limite de chamadas: código 17 para só a conta; código 4 para todas, at�
   assert.equal(chamadas4.length, 1);
 });
 
+for (const [nome, resposta] of [
+  ["código 80002 (limite da conta do Instagram)", erro(80002, "There have been too many calls to this Instagram account")],
+  ["HTTP 429 sem código", { status: 429, body: {} }],
+  ["código 32", erro(32, "Page request limit reached")],
+  ["código 613", erro(613, "Calls within one hour have exceeded the rate")],
+]) {
+  test(`limite por ${nome}: a conta para até o fim da rodada; a outra segue`, async () => {
+    const chamadas = apiFalsa({ trocar: ({ token }) => (token === "tk-gira" ? resposta : undefined) });
+    const reg = criarRegistro({ script: "teste", agenda: { contas: { GiraHub: { status: "ativa" }, pontes_brain: { status: "ativa" } } }, pasta: pasta() });
+    reg.usar("GiraHub", "tk-gira");
+    reg.usar("pontes_brain", "tk-brain");
+    await reg.fetch("https://graph.instagram.com/v23.0/me?access_token=tk-gira");
+    await assert.rejects(reg.fetch("https://graph.instagram.com/v23.0/me/media?access_token=tk-gira"), (e) => e.semChamada && e.limite);
+    await reg.fetch("https://graph.instagram.com/v23.0/me?access_token=tk-brain");
+    assert.equal(chamadas.length, 2);
+  });
+}
+
+test("erro que não é limite nem token (código 100, HTTP 500, código 80001 de outro produto) não para a conta", async () => {
+  for (const resposta of [erro(100, "(#100) Not enough users"), { status: 500, body: {} }, erro(80001, "Page rate limit")]) {
+    const chamadas = apiFalsa({ trocar: ({ rota }) => (rota === "/me" ? resposta : undefined) });
+    const reg = criarRegistro({ script: "teste", agenda: { contas: { GiraHub: { status: "ativa" } } }, pasta: pasta(), gravarACada: false });
+    reg.usar("GiraHub", "tk-gira");
+    await reg.fetch("https://graph.instagram.com/v23.0/me?access_token=tk-gira");
+    await reg.fetch("https://graph.instagram.com/v23.0/me/media?access_token=tk-gira");
+    assert.equal(chamadas.length, 2, JSON.stringify(resposta.body));
+  }
+});
+
+test("token recusado: 102 e 190 dentro de HTTP 200 também desconectam a conta", async () => {
+  for (const [codigo, status] of [[102, 400], [190, 200]]) {
+    fs.rmSync(pasta(), { recursive: true, force: true });
+    const chamadas = apiFalsa({ trocar: () => erro(codigo, "Session has expired", status) });
+    const reg = criarRegistro({ script: "teste", agenda: { contas: { GiraHub: { status: "ativa" } } }, pasta: pasta() });
+    reg.usar("GiraHub", "tk-gira");
+    await reg.fetch("https://graph.instagram.com/v23.0/me?access_token=tk-gira");
+    await assert.rejects(reg.fetch("https://graph.instagram.com/v23.0/me/media?access_token=tk-gira"), (e) => e.semChamada && e.codigo === codigo);
+    assert.equal(chamadas.length, 1, `código ${codigo} em HTTP ${status}`);
+    assert.equal(lerJson(path.join(pasta(), "teste.json")).desconectadas.GiraHub.codigo, codigo);
+  }
+});
+
+test("gravação a cada chamada: processo morto depois do 190 deixa a chamada e a marca gravadas", async () => {
+  const chamadas = apiFalsa({ trocar: () => erro(190, "Error validating access token") });
+  const agendaAtiva = { contas: { GiraHub: { status: "ativa" } } };
+  const reg = criarRegistro({ script: "metricas", agenda: agendaAtiva, pasta: pasta() });
+  reg.usar("GiraHub", "tk-gira");
+  await reg.fetch("https://graph.instagram.com/v23.0/me?access_token=tk-gira");
+  // Sem reg.gravar(): é o que fica no disco se o workflow matar o processo aqui.
+  const d = lerJson(path.join(pasta(), "metricas.json"));
+  assert.equal(d.desconectadas.GiraHub.codigo, 190);
+  assert.equal(d.rodadas.length, 1);
+  assert.equal(d.rodadas[0].contas.GiraHub.chamadas, 1);
+  const depois = criarRegistro({ script: "publicar", agenda: agendaAtiva, pasta: pasta() });
+  depois.usar("GiraHub", "tk-gira");
+  await assert.rejects(depois.fetch("https://graph.instagram.com/v23.0/me?access_token=tk-gira"), { semChamada: true });
+  assert.equal(chamadas.length, 1, "o próximo script não chama com o token recusado");
+  reg.gravar();
+  reg.gravar();
+  assert.equal(lerJson(path.join(pasta(), "metricas.json")).rodadas.length, 1, "gravar de novo não repete a rodada");
+
+  // Desligada (conversas): nada no disco até gravar().
+  const so = criarRegistro({ script: "conversas", agenda: agendaAtiva, pasta: path.join(dir, "outra"), gravarACada: false });
+  so.usar("GiraHub", "tk-outro");
+  await so.fetch("https://graph.instagram.com/v23.0/me?access_token=tk-outro");
+  assert.equal(fs.existsSync(path.join(dir, "outra", "conversas.json")), false);
+  so.gravar();
+  assert.equal(lerJson(path.join(dir, "outra", "conversas.json")).rodadas.length, 1);
+
+  // Erro de rede: a chamada que saiu também fica gravada.
+  globalThis.fetch = async () => {
+    throw new TypeError("fetch failed");
+  };
+  const rede = criarRegistro({ script: "publicar", agenda: agendaAtiva, pasta: path.join(dir, "rede") });
+  rede.usar("GiraHub", "tk-novo");
+  await assert.rejects(rede.fetch("https://graph.instagram.com/v23.0/me?access_token=tk-novo"), /fetch failed/);
+  assert.deepEqual(lerJson(path.join(dir, "rede", "publicar.json")).rodadas[0].contas.GiraHub.erros, { rede: 1 });
+});
+
+test("relatório de chamadas ilegível: nenhuma chamada sai; arquivo que falta vale como vazio", async () => {
+  const chamadas = apiFalsa();
+  const agendaAtiva = { contas: { GiraHub: { status: "ativa" } } };
+  fs.mkdirSync(pasta());
+  const outro = path.join(pasta(), "publicar.json");
+  for (const quebrado of ['{"desconectadas": {"GiraHub": {}}\n<<<<<<< HEAD\n', "[]", "null"]) {
+    fs.writeFileSync(outro, quebrado);
+    assert.throws(() => criarRegistro({ script: "metricas", agenda: agendaAtiva, pasta: pasta() }), /publicar\.json/, `de outro script: ${quebrado}`);
+    assert.throws(() => criarRegistro({ script: "publicar", agenda: agendaAtiva, pasta: pasta() }), /publicar\.json/, `o próprio: ${quebrado}`);
+  }
+  // A coleta inteira para antes da primeira chamada e não mexe no metricas.json.
+  const arquivoAgenda = agenda(SO_GIRAHUB);
+  const arquivoSaida = path.join(dir, "metricas.json");
+  fs.writeFileSync(arquivoSaida, '{"contas":{}}\n');
+  await assert.rejects(metricas({ arquivoAgenda, arquivoSaida, pasta: pasta() }), /publicar\.json/);
+  assert.equal(chamadas.length, 0);
+  assert.equal(fs.readFileSync(arquivoSaida, "utf8"), '{"contas":{}}\n');
+  fs.rmSync(outro);
+  // Pasta que não dá para ler (é um arquivo): também para; só a pasta que não existe vale como vazia.
+  const arquivoNoLugar = path.join(dir, "nao-e-pasta");
+  fs.writeFileSync(arquivoNoLugar, "x");
+  assert.throws(() => criarRegistro({ script: "publicar", agenda: agendaAtiva, pasta: arquivoNoLugar, arquivo: path.join(dir, "p.json") }), { code: "ENOTDIR" });
+  const reg = criarRegistro({ script: "publicar", agenda: agendaAtiva, pasta: pasta() });
+  reg.usar("GiraHub", "tk-gira");
+  await reg.fetch("https://graph.instagram.com/v23.0/me?access_token=tk-gira");
+  assert.equal(chamadas.length, 1, "sem o arquivo, a chamada sai");
+});
+
 // ---------- critério 2: conta pausada recebe zero chamadas ----------
 
 test("pausada: métricas, publicar (rodada, SOMENTE e VERIFICAR), renovar-token e conversas não chamam a API", async () => {
@@ -286,6 +393,16 @@ test("190: a conta fica desconectada em todos os scripts até o token mudar; tok
   assert.ok(r3.chamadas > 0);
   assert.deepEqual(lerJson(path.join(pasta(), "metricas.json")).desconectadas, {});
   assert.equal(lerJson(arquivoSaida).contas.GiraHub.conexao.ok, true);
+});
+
+test("conversas --verificar dentro de um repositório git: chama, mas não grava o relatório de chamadas lá", async () => {
+  const arquivoAgenda = agenda(SO_GIRAHUB);
+  const repo = path.join(dir, "repo");
+  fs.mkdirSync(path.join(repo, ".git"), { recursive: true });
+  const chamadas = apiFalsa();
+  await conversas({ soVerificar: true, saida: path.join(repo, "instagram", "conversas.json"), arquivoAgenda, pasta: pasta(), env: process.env });
+  assert.ok(chamadas.length > 0);
+  assert.equal(fs.existsSync(path.join(repo, "instagram", "chamadas-conversas.json")), false);
 });
 
 test("190 no meio da rodada: nenhuma chamada sai depois dele (métricas e conversas)", async () => {
@@ -414,6 +531,24 @@ test("métricas: a terceira rodada do dia não chama a API nem grava nada", asyn
 });
 
 // ---------- relatório por dia ----------
+
+test("relatório: a marca de outro script sai quando uma rodada que começou depois dela teve chamada aceita", () => {
+  fs.mkdirSync(pasta());
+  const marcaEm = Date.now() - 2 * 3600_000;
+  const marca = { desde: new Date(marcaEm).toISOString(), codigo: 190, erro: "x", token: impressao("tk-velho") };
+  fs.writeFileSync(path.join(pasta(), "publicar.json"), JSON.stringify({ esquema: 1, desconectadas: { GiraHub: marca }, rodadas: [] }));
+  const rodada = (inicioMs, conta) => ({ script: "metricas", inicio: new Date(inicioMs).toISOString(), chamadas: conta.chamadas, contas: { GiraHub: conta } });
+  const casos = [
+    ["rodada aceita depois da marca", rodada(marcaEm + 60_000, { chamadas: 3, erros: {} }), false],
+    ["rodada aceita antes da marca", rodada(marcaEm - 60_000, { chamadas: 3, erros: {} }), true],
+    ["rodada depois da marca só com erro", rodada(marcaEm + 60_000, { chamadas: 1, erros: { 190: 1 } }), true],
+  ];
+  for (const [nome, r, fica] of casos) {
+    fs.writeFileSync(path.join(pasta(), "metricas.json"), JSON.stringify({ esquema: 1, desconectadas: {}, rodadas: [r] }));
+    const arquivos = fs.readdirSync(pasta()).map((n) => path.join(pasta(), n));
+    assert.equal("GiraHub" in resumirChamadas(arquivos).desconectadas, fica, nome);
+  }
+});
 
 test("relatório por dia (Brasília), conta e script", () => {
   fs.mkdirSync(pasta());

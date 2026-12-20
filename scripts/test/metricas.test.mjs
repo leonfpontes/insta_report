@@ -6,7 +6,7 @@ import { existsSync, mkdtempSync, writeFileSync, readFileSync, rmSync } from "no
 import os from "node:os";
 import path from "node:path";
 import {
-  coletar, main, listarMidia, juntarDiario, online, usoDaCota, medicao, recusaDeMetrica, postRecente,
+  coletar, main, listarMidia, juntarDiario, online, usoDaCota, medicao, recusaDeMetrica, postRecente, erroPassageiro,
   TETO_CHAMADAS, ESQUEMA, DIAS_INSIGHTS, COLETAS_POR_DIA, DIAS_RECUSA, SEGUIDORES_MINIMOS,
 } from "../metricas.mjs";
 
@@ -205,6 +205,9 @@ test("14 dias, vizinhos: post de 13,9 dias lê insights; de 14,1 dias não", asy
   assert.match(r.posts[1].erroInsights, /só lê posts com até 14 dias/);
   assert.equal(postRecente(iso(Date.now() - 13.99 * DIA)), true);
   assert.equal(postRecente(iso(Date.now() - 14.01 * DIA)), false);
+  const agora = Date.parse("2026-12-20T12:00:00Z");
+  assert.equal(postRecente(new Date(agora - 14 * DIA).toISOString(), agora), false, "14 dias exatos já ficam de fora");
+  assert.equal(postRecente(new Date(agora - 14 * DIA + 1).toISOString(), agora), true);
   assert.equal(postRecente("lixo"), false);
 });
 
@@ -286,7 +289,7 @@ test("diarioHistorico: dias fora da janela ficam, sem repetir dia; um erro não 
   assert.deepEqual(r.diarioHistorico.reach.slice(0, 2), velho);
   apiFalsa({ trocar: (rota, q) => (rota === "/u1/insights" && q.metric === "reach" && q.period === "day" && !q.metric_type ? erroApi(500, 1, "instável") : undefined) });
   const r2 = await coletar("GiraHub", "tk", r);
-  assert.deepEqual(r2.diario.reach, { erro: "instável" });
+  assert.deepEqual(r2.diario.reach, r.diario.reach, "o erro não apaga a última leitura boa da janela");
   assert.deepEqual(r2.diarioHistorico.reach, r.diarioHistorico.reach);
 });
 
@@ -510,6 +513,102 @@ test("teto de 150 chamadas: com 200 posts recentes, os que sobram ficam para a p
   assert.equal(r.coleta.limiteAtingido, false);
 });
 
+test("diária com falha passageira: fica o valor guardado e a próxima coleta do dia refaz a diária; recusa de métrica não refaz", async () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "metricas-diaria-"));
+  const arquivoAgenda = path.join(dir, "agenda.json");
+  const arquivoSaida = path.join(dir, "metricas.json");
+  const pasta = path.join(dir, "chamadas");
+  writeFileSync(arquivoAgenda, JSON.stringify({ contas: { GiraHub: { status: "ativa" } } }));
+  const env = { ...process.env };
+  process.env.IG_TOKEN_GIRAHUB = "tk-gira";
+  const log = console.log;
+  console.log = () => {};
+  // API boa: online_followers e demografia com resposta (o padrão da API falsa recusa os dois).
+  const boa = (rota, q) => {
+    if (rota !== "/u1/insights") return undefined;
+    if (q.metric === "online_followers") return { body: { data: [{ name: "online_followers", values: [{ end_time: "2026-12-09T08:00:00+0000", value: { 0: 3, 13: 8 } }] }] } };
+    if (q.breakdown && q.breakdown !== "follow_type") return { body: { data: [] } };
+    return undefined;
+  };
+  const ler = () => JSON.parse(readFileSync(arquivoSaida, "utf8"));
+  const diaD = (n) => new Date(Date.parse("2026-12-10T15:00:00Z") + n * DIA);
+  const diaSP = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(d);
+  const fezDiaria = (chamadas) => chamadas.some((c) => c.q.metric === "online_followers");
+  try {
+    apiFalsa({ trocar: boa });
+    await main({ arquivoAgenda, arquivoSaida, pasta, agora: diaD(0) });
+    const g1 = ler().contas.GiraHub;
+    assert.equal(ler().coletas.diaria.GiraHub, diaSP(diaD(0)));
+    assert.deepEqual(g1.online_followers, { dia: "2026-12-09", porHora: { 0: 3, 13: 8 } });
+    const guardados = ["diario", "publico", "resumoAnterior", "online_followers"];
+    const falhas = [
+      ["HTTP 500 com código 2", () => erroApi(500, 2, "An unexpected error has occurred")],
+      ["HTTP 502 sem código", () => ({ status: 502, body: {} })],
+      ["limite (código 17)", () => erroApi(400, 17, "User request limit reached")],
+      ["limite (código 80002)", () => erroApi(400, 80002, "There have been too many calls to this Instagram account")],
+    ];
+    for (const [i, [nome, falha]] of falhas.entries()) {
+      const dia = diaD(i + 1);
+      apiFalsa({ trocar: (rota, q) => (rota === "/u1/insights" ? falha() : boa(rota, q)) });
+      await main({ arquivoAgenda, arquivoSaida, pasta, agora: dia });
+      const a = ler();
+      assert.equal(a.coletas.diaria.GiraHub, diaSP(diaD(i)), `${nome}: a diária não fica marcada`);
+      for (const campo of guardados) assert.deepEqual(a.contas.GiraHub[campo], g1[campo], `${nome}: ${campo} fica o guardado`);
+      const chamadas = apiFalsa({ trocar: boa });
+      await main({ arquivoAgenda, arquivoSaida, pasta, agora: new Date(dia.getTime() + 3600_000) });
+      const b = ler();
+      assert.ok(fezDiaria(chamadas), `${nome}: a segunda coleta do dia refaz a diária`);
+      assert.equal(b.coletas.diaria.GiraHub, diaSP(dia));
+      assert.equal(b.coletas.vezes, 2);
+      for (const campo of guardados) assert.deepEqual(b.contas.GiraHub[campo], g1[campo], `${nome}: ${campo}`);
+    }
+    // Recusa de métrica (código 100): não passa na próxima coleta, então a diária fica feita.
+    const dia = diaD(falhas.length + 1);
+    apiFalsa({ trocar: (rota, q) => (q.metric === "online_followers" ? erroApi(400, 100, "(#100) Not enough users") : boa(rota, q)) });
+    await main({ arquivoAgenda, arquivoSaida, pasta, agora: dia });
+    assert.equal(ler().coletas.diaria.GiraHub, diaSP(dia));
+    assert.deepEqual(ler().contas.GiraHub.online_followers, g1.online_followers, "a recusa também não apaga o guardado");
+    const chamadas = apiFalsa({ trocar: boa });
+    await main({ arquivoAgenda, arquivoSaida, pasta, agora: new Date(dia.getTime() + 3600_000) });
+    assert.equal(fezDiaria(chamadas), false, "a segunda coleta é a curta");
+  } finally {
+    console.log = log;
+    process.env = env;
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("diária com falha passageira e nada bom guardado: fica o erro de agora, não o antigo", async () => {
+  apiFalsa({ trocar: (rota) => (rota === "/u1/insights" ? erroApi(500, 2, "erro de agora") : undefined) });
+  const velho = { erro: "erro antigo" };
+  const anterior = { online_followers: velho, diario: { reach: velho }, resumoAnterior: { "7d": velho }, publico: { seguidores: velho } };
+  const estado = {};
+  const log = console.log;
+  console.log = () => {};
+  try {
+    const r = await coletar("GiraHub", "tk", anterior, { diaria: true, estado });
+    assert.equal(estado.refazerDiaria, true);
+    assert.match(r.online_followers.erro, /erro de agora/);
+    assert.match(r.diario.reach.erro, /erro de agora/);
+    assert.match(r.resumoAnterior["7d"].erro, /erro de agora/);
+    assert.match(r.publico.seguidores.erro, /erro de agora/);
+  } finally {
+    console.log = log;
+  }
+});
+
+test("erroPassageiro: limite, rede, 5xx e códigos 1 e 2 sim; recusa de métrica e token não", () => {
+  assert.equal(erroPassageiro({ limite: true, codigo: 17 }), true);
+  assert.equal(erroPassageiro(new TypeError("fetch failed")), true);
+  assert.equal(erroPassageiro({ codigo: null, message: "HTTP 502" }), true);
+  assert.equal(erroPassageiro({ codigo: 1 }), true);
+  assert.equal(erroPassageiro({ codigo: 2 }), true);
+  assert.equal(erroPassageiro({ codigo: 100, message: "Not enough users" }), false);
+  assert.equal(erroPassageiro({ codigo: 190 }), false);
+  assert.equal(erroPassageiro({ codigo: 102 }), false);
+  assert.equal(erroPassageiro(null), false);
+});
+
 test("main(): grava esquema 2 no topo, conexão por conta e lê a rodada anterior", async () => {
   const dir = mkdtempSync(path.join(os.tmpdir(), "metricas-main-"));
   const arquivoAgenda = path.join(dir, "agenda.json");
@@ -593,6 +692,7 @@ for (const [nome, resposta] of [
   ["código 17", erroApi(400, 17, "User request limit reached")],
   ["código 32", erroApi(400, 32, "Page request limit reached")],
   ["código 613", erroApi(400, 613, "Calls within one hour have exceeded the rate")],
+  ["código 80002", erroApi(400, 80002, "There have been too many calls to this Instagram account")],
 ]) {
   test(`limite por ${nome}: conta como limite e nada vira recusa`, async () => {
     apiFalsa({ posts: gerarPosts(3), trocar: (rota) => (/\/insights$/.test(rota) ? resposta : undefined) });

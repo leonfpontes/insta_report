@@ -78,7 +78,7 @@ sequenceDiagram
 | --- | --- |
 | Erro da API | `tentativas += 1`, `erro` com a mensagem. Na rodada seguinte tenta de novo |
 | Token recusado (190 ou 102) | Não conta tentativa: o post fica `agendado`, a conta fica desconectada e chega um e-mail. Nenhuma chamada por ela até o segredo mudar |
-| Limite de chamadas (4, 17, 32, 613 ou HTTP 429) | Não conta tentativa; tenta na rodada seguinte |
+| Limite de chamadas (4, 17, 32, 613, 80002 ou HTTP 429) | Não conta tentativa; tenta na rodada seguinte |
 | 3ª tentativa com erro | `status: "falhou"` e e-mail de alerta |
 | Passou mais de `JANELA_HORAS` (6 h) da hora marcada | `status: "falhou"` sem tentar, para não soltar post fora de hora, e e-mail |
 | Falta o segredo da conta | Não altera o post; manda e-mail e o workflow termina vermelho |

@@ -319,6 +319,8 @@ export async function main({
   const reg = criarRegistro({
     script: "conversas", agenda, pasta,
     arquivo: path.join(path.dirname(path.resolve(arquivoSaida)), "chamadas-conversas.json"),
+    // Grava só no fim, depois de conferir que o arquivo fica fora de um repositório git.
+    gravarACada: false,
   });
   usarRegistro(reg);
   const anterior = !soVerificar && fs.existsSync(arquivoSaida) ? JSON.parse(fs.readFileSync(arquivoSaida, "utf8")) : { contas: {} };

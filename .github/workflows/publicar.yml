@@ -43,9 +43,15 @@ jobs:
   publicar:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Só na main: um run em outro branch chamaria a API com os segredos reais sem contar no limite
+    # nem gravar o relatório (card hLMaEM8a).
+    if: github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
         with:
+          # A main de agora, não a do disparo: um run que esperou na fila lê o que o anterior gravou
+          # (contagem do dia, marca de desconexão, relatório de chamadas).
+          ref: main
           sparse-checkout: |
             scripts
             instagram/agenda.json
@@ -53,6 +59,8 @@ jobs:
           sparse-checkout-cone-mode: false
 
       - name: Publicar o que chegou na hora
+        # Antes do tempo do job, para o passo de gravar ainda rodar com o que já foi feito.
+        timeout-minutes: 17
         env:
           IG_TOKEN_PONTES_BRAIN: ${{ secrets.IG_TOKEN_PONTES_BRAIN }}
           IG_TOKEN_GIRAHUB: ${{ secrets.IG_TOKEN_GIRAHUB }}
@@ -66,7 +74,7 @@ jobs:
         run: node scripts/publicar.mjs
 
       - name: Gravar o resultado na agenda
-        if: always() && github.ref == 'refs/heads/main'
+        if: always()
         run: |
           [ -z "$(git status --porcelain -- instagram/agenda.json instagram/chamadas)" ] && exit 0
           git config user.name "insta-report"

@@ -9,6 +9,12 @@ de chamadas estão em [chamadas.md](chamadas.md).
 Nas frequências abaixo, **diária** é a primeira coleta do dia de cada conta, e **cada coleta**
 vale para as duas.
 
+Uma leitura da diária que falha não apaga o número guardado: fica o da última leitura boa. Se a
+falha foi passageira (limite de chamadas, rede, HTTP 5xx, códigos 1 e 2 da API), a diária não
+fica marcada (`modos` da rodada diz `diaria incompleta`) e a segunda coleta do dia faz a diária
+de novo. Recusa da métrica (código 100, como "Not enough users") não passa na coleta seguinte e
+não refaz.
+
 O Instagram só devolve o valor de agora. Toda a parte de "como esse número evoluiu" vem das
 coletas anteriores que o próprio script guarda no arquivo.
 
