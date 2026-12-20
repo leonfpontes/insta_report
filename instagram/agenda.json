@@ -3916,7 +3916,9 @@
    "midia": [
     "midia/stories/ps-2026-12-20.jpg"
    ],
-   "nota": "Rodada 2 aplicada (04/12): CTA \"Responde este story\", balões sem promessa de feed, Natal em 24 e 25/12, horário 10:00."
+   "nota": "Rodada 2 aplicada (04/12): CTA \"Responde este story\", balões sem promessa de feed, Natal em 24 e 25/12, horário 10:00.",
+   "tentativas": 1,
+   "erro": "/me/media: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
   },
   {
    "id": "gh-1219-1200",
