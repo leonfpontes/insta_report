@@ -3895,7 +3895,7 @@
    "conta": "pontes_brain",
    "quando": "2026-12-19T19:00:00-03:00",
    "formato": "reel",
-   "status": "agendado",
+   "status": "falhou",
    "titulo": "Reel: Como eu posso ajudar você?",
    "legenda": "Ideia que não sai do papel? Eu organizo o plano. Portfólio que trava? Eu faço o diagnóstico.\n\nEscolha o caminho que faz sentido para você e me chame.\n\nLeopontes.com.br/mentoria-produto (link na bio).\n\n#inteligenciaartificial #produto #mentoria #consultoria #gestaodeprodutos",
    "midia": [
@@ -3903,7 +3903,7 @@
    ],
    "capa": "midia/r-pb-2026-12-19-capa.jpg",
    "nota": "Reel narrado (voz Achird), série diária de dezembro pedida pelo Leonardo em 08/12/2026; produzido pelo Senhor das Estrelas com a ferramenta reel-narrado-pontes-brain. Até 16 s, fala conferida com Whisper medium.",
-   "tentativas": 2,
+   "tentativas": 3,
    "erro": "/me/media: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
   },
   {
