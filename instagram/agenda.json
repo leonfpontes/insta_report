@@ -4557,6 +4557,64 @@
    ],
    "capa": "midia/pb-1225-1200-capa.jpg",
    "nota": "Aprovado pelo Fera em nome do Leonardo (18/12, card aU6tf8a3). Reel de 14,95 s, 1080x1920, narração conferida, música Pixabay com licença, sem sticker (plano W50)."
+  },
+  {
+   "id": "pb-1222-1200",
+   "conta": "pontes_brain",
+   "quando": "2026-12-22T12:00:00-03:00",
+   "formato": "carrossel",
+   "status": "agendado",
+   "titulo": "Carrossel 22/12 — Os 4 gates do portfólio",
+   "legenda": "Os 4 gates da metodologia: G1 Intake e G2 Business case (Plan), G3 Delivery (Do) e G4 Benefits (Check · Act).\n\nSalva para o seu time.\n\nleopontes.com.br/mentoria-produto\n#Produto #Metodologia #LeoPontes\n",
+   "midia": [
+    "midia/pb-1222-1200-01.jpg",
+    "midia/pb-1222-1200-02.jpg",
+    "midia/pb-1222-1200-03.jpg",
+    "midia/pb-1222-1200-04.jpg",
+    "midia/pb-1222-1200-05.jpg"
+   ],
+   "nota": "Aprovado pelo Fera em nome do Leonardo (20/12, card no Trello). Senhor das Estrelas. Agendado depois do token da Meta. Telas a partir de metodologia-4-gates.md."
+  },
+  {
+   "id": "pb-1223-1200",
+   "conta": "pontes_brain",
+   "quando": "2026-12-23T12:00:00-03:00",
+   "formato": "reel",
+   "status": "agendado",
+   "titulo": "Reel 23/12 — Pergunta de roadmap em 15 s",
+   "legenda": "Seu roadmap tem data que ninguém cumpre?\n\nData sem dono é desejo. Dê um nome e uma data para cada item.\n\nMentoria de produto: leopontes.com.br/mentoria-produto\n#Produto #Roadmap #LeoPontes\n",
+   "midia": [
+    "midia/pb-1223-1200-01.mp4"
+   ],
+   "capa": "midia/pb-1223-1200-capa.jpg",
+   "nota": "Aprovado pelo Fera em nome do Leonardo (20/12, card no Trello). Senhor das Estrelas. Agendado depois do token da Meta."
+  },
+  {
+   "id": "pb-1224-1200",
+   "conta": "pontes_brain",
+   "quando": "2026-12-24T12:00:00-03:00",
+   "formato": "post",
+   "status": "agendado",
+   "titulo": "Estático 24/12 — O que a conta publicou em 2026",
+   "legenda": "Antes de virar o ano, a conta publicou sobre prioridade, portfólio e roadmap.\nQual desses temas você quer ver em 2027?\n\nleopontes.com.br/mentoria-produto\n",
+   "midia": [
+    "midia/pb-1224-1200-01.jpg"
+   ],
+   "nota": "Aprovado pelo Fera em nome do Leonardo (20/12, card no Trello). Senhor das Estrelas. Agendado depois do token da Meta. Só temas, sem número."
+  },
+  {
+   "id": "pb-1226-1200",
+   "conta": "pontes_brain",
+   "quando": "2026-12-26T12:00:00-03:00",
+   "formato": "reel",
+   "status": "agendado",
+   "titulo": "Reel 26/12 — Como eu posso ajudar você",
+   "legenda": "Como eu posso ajudar você?\n\nMentoria: você aprende a decidir. Consultoria: a gente entrega com o seu time. Diagnóstico: uma conversa para ver onde o projeto trava.\n\nleopontes.com.br/mentoria-produto\n#Mentoria #Consultoria #LeoPontes\n",
+   "midia": [
+    "midia/pb-1226-1200-01.mp4"
+   ],
+   "capa": "midia/pb-1226-1200-capa.jpg",
+   "nota": "Aprovado pelo Fera em nome do Leonardo (20/12, card no Trello). Senhor das Estrelas. Agendado depois do token da Meta. Versão corrigida: personagem não cobre o CTA."
   }
  ]
 }
