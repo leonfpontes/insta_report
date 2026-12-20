@@ -184,6 +184,9 @@ const EXTRAS = {
   REELS: ["likes", "comments", "ig_reels_video_view_total_time", "reels_skip_rate"],
   STORY: ["follows", "profile_visits", "navigation"],
 };
+/** Entrada de limitesApi lida do metricas.json com tipo e métrica em texto (o arquivo pode ter sido editado à mão). */
+const recusaLegivel = (l) => typeof l?.tipo === "string" && l.tipo !== "" && typeof l.metrica === "string" && l.metrica !== "";
+const DATA_ISO = /^\d{4}-\d{2}-\d{2}$/;
 /** A métrica ainda é pedida para esse tipo de mídia? (tipo vem do metricas.json: só chaves próprias). */
 const pedeExtra = (tipo, metrica) => Object.hasOwn(EXTRAS, tipo) && EXTRAS[tipo].includes(metrica);
 const recusadas = new Set();
@@ -436,7 +439,9 @@ async function coletar(conta, token, anterior, { diaria = true, estado = {} } = 
   const limites = new Map();
   // Métricas da conta pedidas nesta rodada: a recusa antiga de uma que não foi pedida continua valendo.
   const pedidas = new Set();
-  const recusasMidia = lista(anterior?.limitesApi).filter((l) => l?.tipo && l.tipo !== "CONTA" && l?.metrica && typeof l.data === "string");
+  // Recusa de mídia com campo estranho (tipo ou métrica que não é texto, data que não é AAAA-MM-DD) não
+  // vale: a métrica volta ao pedido agrupado e a entrada sai. Antes, "abc" ficava em vigor para sempre.
+  const recusasMidia = lista(anterior?.limitesApi).filter((l) => recusaLegivel(l) && l.tipo !== "CONTA" && typeof l.data === "string" && DATA_ISO.test(l.data));
   const emVigor = new Set(recusasMidia.filter((l) => l.data >= corteRecusa).map((l) => `${l.tipo}:${l.metrica}`));
   const ctx = completa
     ? {
@@ -709,10 +714,10 @@ async function coletar(conta, token, anterior, { diaria = true, estado = {} } = 
     // O que a API recusou: as recusas desta rodada, as de mídia dos últimos DIAS_RECUSA dias (que
     // por isso não foram pedidas de novo), as vencidas que não puderam ser testadas (nenhuma mídia
     // do tipo na rodada, ou erro passageiro no teste) e as da conta que não foram pedidas nesta rodada.
-    const desde = new Map(lista(anterior?.limitesApi).filter((l) => l?.tipo && l?.metrica).map((l) => [`${l.tipo}:${l.metrica}`, l]));
+    const desde = new Map(lista(anterior?.limitesApi).filter(recusaLegivel).map((l) => [`${l.tipo}:${l.metrica}`, l]));
     for (const l of lista(anterior?.limitesApi)) {
       const chave = `${l?.tipo}:${l?.metrica}`;
-      if (limites.has(chave) || !l?.tipo || !l?.metrica) continue;
+      if (limites.has(chave) || !recusaLegivel(l)) continue;
       // Com o limite atingido, o que não deu para testar de novo fica como estava.
       const manter = medicao.limite
         || (l.tipo !== "CONTA" && (ctx.recusadas.has(chave) || ctx.vencidas.has(chave)))

@@ -37,10 +37,10 @@ function gerarPosts(n, { passo = 1, reels = [] } = {}) {
 const erroApi = (status, code, message) => ({ status, body: { error: { code, message } } });
 
 /**
- * API falsa. `posts`: mídias da conta. `recusaReels`: métricas que a API recusa em Reels.
+ * API falsa. `posts`: mídias da conta. `stories`: stories do dia. `recusaReels`: métricas que a API recusa em Reels.
  * `trocar(rota, q)` devolve uma resposta {status, body, headers} para mudar o padrão.
  */
-function apiFalsa({ posts = [], recusaReels = [], trocar = () => undefined, pagina = 50, seguidores = 150 } = {}) {
+function apiFalsa({ posts = [], stories = [], recusaReels = [], trocar = () => undefined, pagina = 50, seguidores = 150 } = {}) {
   const chamadas = [];
   globalThis.fetch = async (endereco) => {
     const url = new URL(endereco);
@@ -52,7 +52,7 @@ function apiFalsa({ posts = [], recusaReels = [], trocar = () => undefined, pagi
     const r = trocar(rota, q) ?? padrao(rota, q);
     return new Response(JSON.stringify(r.body), { status: r.status ?? 200, headers: r.headers ?? {} });
   };
-  const porId = new Map(posts.map((p) => [p.id, p]));
+  const porId = new Map([...posts, ...stories].map((p) => [p.id, p]));
   function padrao(rota, q) {
     if (rota === "/me") return { body: { user_id: "u1", username: "conta", followers_count: seguidores, follows_count: 9, media_count: posts.length } };
     if (rota === "/me/media") {
@@ -62,7 +62,7 @@ function apiFalsa({ posts = [], recusaReels = [], trocar = () => undefined, pagi
       if (fim < posts.length) body.paging = { cursors: { after: String(fim) }, next: "https://graph.instagram.com/next" };
       return { body };
     }
-    if (rota === "/me/stories") return { body: { data: [] } };
+    if (rota === "/me/stories") return { body: { data: stories } };
     const id = rota.split("/")[1];
     if (porId.has(id)) {
       const metricas = q.metric.split(",");
@@ -778,11 +778,12 @@ test("recusa vencida com limite no teste: para de ler insights e a recusa fica c
   const posts = gerarPosts(2, { reels: [0, 1] });
   const antes = [vencida()];
   const chamadas = apiFalsa({ posts, trocar: (rota, q) => (q.metric === "reels_skip_rate" ? LIMITE : undefined) });
-  const r = await coletar("GiraHub", "tk", { limitesApi: antes, posts: [{ id: "m0000", insights: { reach: 4 } }] });
+  const r = await coletar("GiraHub", "tk", { limitesApi: antes, posts: [{ id: "m0000", insights: { reach: 4 }, insightsEm: "2026-12-01T00:00:00Z" }] });
   assert.equal(r.coleta.limiteAtingido, true);
   assert.equal(insightsDePosts(chamadas).length, 1, "só o teste: depois do limite, nenhum insight de post");
   assert.deepEqual(r.limitesApi.filter((l) => l.tipo === "REELS"), antes);
   assert.equal(r.posts[0].insights.reach, 4, "fica o número guardado");
+  assert.equal(r.posts[0].insightsEm, "2026-12-01T00:00:00Z", "sem leitura, a data da última leitura não muda");
 });
 
 test("recusa vencida sem Reel na rodada: fica guardada até aparecer um Reel", async () => {
@@ -796,7 +797,7 @@ test("recusa vencida sem Reel na rodada: fica guardada até aparecer um Reel", a
 
 test("recusa de métrica que os Reels não pedem mais (follows): fica até vencer e depois sai, sem chamada", async () => {
   const posts = gerarPosts(1, { reels: [0] });
-  for (const [dias, fica] of [[DIAS_RECUSA - 1, true], [DIAS_RECUSA + 1, false]]) {
+  for (const [dias, fica] of [[0, true], [DIAS_RECUSA - 1, true], [DIAS_RECUSA, true], [DIAS_RECUSA + 1, false], [400, false]]) {
     const antes = [{ metrica: "follows", tipo: "REELS", mensagem: "não suportado", desde: "2026-12-20", data: diaAtras(dias) }];
     const chamadas = apiFalsa({ posts, recusaReels: RECUSA_META });
     const r = await coletar("GiraHub", "tk", { limitesApi: antes });
@@ -825,4 +826,90 @@ test("limitesApi estranho não quebra nem gera teste: tipo de outro objeto, data
   assert.equal(pedidos.length, 1, "nenhum teste sozinho");
   assert.ok(!pedidos[0].q.metric.split(",").includes("reels_skip_rate"), "a recusa em vigor vale");
   assert.ok(r.limitesApi.some((l) => l.metrica === "reels_skip_rate" && l.data === hojeSP()));
+});
+
+// Cada tipo de mídia pede a lista exata: o que entra ou sai de EXTRAS por engano muda o custo do dia.
+const LISTA = {
+  FEED: ["views", "reach", "saved", "shares", "total_interactions", "follows", "profile_visits", "likes", "comments"],
+  REELS: ["views", "reach", "saved", "shares", "total_interactions", "ig_reels_avg_watch_time", "likes", "comments", "ig_reels_video_view_total_time", "reels_skip_rate"],
+  STORY: ["views", "reach", "replies", "shares", "total_interactions", "follows", "profile_visits", "navigation"],
+};
+const story = (i) => ({ id: `s${i}`, media_type: "IMAGE", permalink: `https://www.instagram.com/stories/${i}/`, timestamp: iso(Date.now() - 3600_000) });
+
+for (const [conta, diaria] of [["GiraHub", true], ["GiraHub", false], ["pontes_brain", true]]) {
+  test(`${conta} ${diaria ? "completa" : "segunda coleta"}: Reel, post, carrossel e story pedem a lista exata, num pedido só`, async () => {
+    const posts = gerarPosts(3, { reels: [0] });
+    posts[2] = { ...posts[2], media_type: "CAROUSEL_ALBUM", media_product_type: "CAROUSEL_ALBUM" };
+    const chamadas = apiFalsa({ posts, stories: [story(0)], recusaReels: RECUSA_META });
+    const r = await coletar(conta, "tk", undefined, { diaria });
+    for (const [id, tipo] of [["m0000", "REELS"], ["m0001", "FEED"], ["m0002", "FEED"], ["s0", "STORY"]]) {
+      const pedidos = insightsDe(chamadas, id);
+      assert.equal(pedidos.length, 1, `${id}: um pedido`);
+      assert.deepEqual(pedidos[0].q.metric.split(",").sort(), [...LISTA[tipo]].sort(), `${id} (${tipo})`);
+    }
+    assert.equal(r.stories[0].insights.navigation, 7, "o story é lido com as extras");
+  });
+}
+
+test("várias recusas vencidas (duas de Reels e uma de story): cada uma sozinha uma vez, só na 1ª mídia do tipo", async () => {
+  const posts = gerarPosts(2, { reels: [0, 1] });
+  const antes = [vencida("reels_skip_rate"), vencida("likes"), { ...vencida("navigation"), tipo: "STORY" }];
+  const chamadas = apiFalsa({ posts, stories: [story(0), story(1)] });
+  const r = await coletar("GiraHub", "tk", { limitesApi: antes });
+  const sozinhas = chamadas.filter((c) => /^\/[ms]\d+\/insights$/.test(c.rota) && !c.q.metric.includes(","));
+  assert.deepEqual(sozinhas.map((c) => `${c.rota} ${c.q.metric}`).sort(), ["/m0000/insights likes", "/m0000/insights reels_skip_rate", "/s0/insights navigation"]);
+  for (const [id, tipo] of [["m0001", "REELS"], ["s1", "STORY"]]) {
+    const pedidos = insightsDe(chamadas, id);
+    assert.equal(pedidos.length, 1, id);
+    assert.deepEqual(pedidos[0].q.metric.split(",").sort(), [...LISTA[tipo]].sort(), `${id}: de volta ao agrupado completo`);
+  }
+  assert.equal(r.posts[0].insights.likes, 7);
+  assert.equal(r.stories[0].insights.navigation, 7, "o valor do teste entra no story");
+  assert.deepEqual(r.limitesApi.filter((l) => l.tipo !== "CONTA"), [], "aceitas: todas saem");
+});
+
+test("recusa com exatamente DIAS_RECUSA dias ainda vale: sem teste, fora do pedido agrupado, guardada", async () => {
+  const posts = gerarPosts(1, { reels: [0] });
+  const antes = [{ ...vencida(), data: diaAtras(DIAS_RECUSA) }];
+  const chamadas = apiFalsa({ posts });
+  const r = await coletar("GiraHub", "tk", { limitesApi: antes });
+  const pedidos = insightsDe(chamadas, "m0000");
+  assert.equal(pedidos.length, 1, "sem teste sozinho");
+  assert.ok(!pedidos[0].q.metric.split(",").includes("reels_skip_rate"));
+  assert.deepEqual(r.limitesApi.filter((l) => l.tipo === "REELS"), antes);
+});
+
+test("recusa com campo estranho não vale: a métrica volta ao pedido agrupado, sem teste, e a entrada sai", async () => {
+  const posts = gerarPosts(1, { reels: [0] });
+  const casos = [
+    ["data em lista", { metrica: "likes", tipo: "REELS", data: ["2099-01-01"] }],
+    ["data que não é data", { metrica: "likes", tipo: "REELS", data: "abc" }],
+    ["data vazia", { metrica: "likes", tipo: "REELS", data: "" }],
+    ["data com hora", { metrica: "likes", tipo: "REELS", data: `${hojeSP()}T00:00` }],
+    ["métrica em lista", { metrica: ["likes"], tipo: "REELS", data: hojeSP() }],
+    ["tipo em lista", { metrica: "likes", tipo: ["REELS"], data: hojeSP() }],
+  ];
+  for (const [nome, l] of casos) {
+    const chamadas = apiFalsa({ posts });
+    const r = await coletar("GiraHub", "tk", { limitesApi: [{ mensagem: "x", desde: "2026-10-01", ...l }] });
+    const pedidos = insightsDe(chamadas, "m0000");
+    assert.equal(pedidos.length, 1, `${nome}: sem teste sozinho`);
+    assert.ok(pedidos[0].q.metric.split(",").includes("likes"), `${nome}: likes de volta ao agrupado`);
+    assert.deepEqual(r.limitesApi.filter((x) => x.tipo !== "CONTA"), [], `${nome}: sai`);
+  }
+});
+
+test("limitesApi gravado sai só com tipo e métrica em texto, mesmo quando a entrada estranha vem antes da boa", async () => {
+  const posts = gerarPosts(1, { reels: [0] });
+  const boa = { metrica: "likes", tipo: "REELS", mensagem: "boa", desde: "2026-10-01", data: hojeSP() };
+  const antes = [
+    { metrica: ["likes"], tipo: "REELS", mensagem: "em lista", desde: "2026-10-01", data: hojeSP() },
+    boa,
+    { metrica: ["online_followers"], tipo: "CONTA", mensagem: "conta em lista", desde: "2026-10-01", data: hojeSP() },
+  ];
+  const chamadas = apiFalsa({ posts });
+  const r = await coletar("GiraHub", "tk", { limitesApi: antes });
+  assert.ok(!insightsDe(chamadas, "m0000")[0].q.metric.split(",").includes("likes"), "a recusa boa vale");
+  assert.deepEqual(r.limitesApi.filter((l) => l.tipo === "REELS"), [boa]);
+  assert.ok(r.limitesApi.every((l) => typeof l.tipo === "string" && typeof l.metrica === "string"), JSON.stringify(r.limitesApi));
 });
