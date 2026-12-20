@@ -2,12 +2,20 @@ name: Renovar token
 
 # Toda segunda renova os tokens do Instagram (vencem em 60 dias). Se a Meta devolver um token
 # novo, grava no segredo com GH_SECRETS_TOKEN (token fino deste repositório com
-# "Secrets: Read and write"); sem ele, manda e-mail para trocar à mão.
+# "Secrets: Read and write"); sem ele, manda e-mail para trocar à mão. Conta pausada em agenda.json
+# não é renovada; as chamadas ficam em instagram/chamadas/renovar-token.json.
 
 on:
   schedule:
     - cron: "0 12 * * 1"
   workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: renovar-token
+  cancel-in-progress: false
 
 jobs:
   renovar-token:
@@ -19,6 +27,7 @@ jobs:
           sparse-checkout: |
             scripts
             instagram/agenda.json
+            instagram/chamadas
           sparse-checkout-cone-mode: false
       - name: Renovar tokens
         env:
@@ -29,3 +38,14 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERTA_EMAIL: ${{ secrets.ALERTA_EMAIL }}
         run: node scripts/renovar-token.mjs
+
+      - name: Gravar as chamadas
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          [ -z "$(git status --porcelain -- instagram/chamadas)" ] && exit 0
+          git config user.name "insta-report"
+          git config user.email "insta-report@users.noreply.github.com"
+          git add instagram/chamadas
+          git commit -m "[instagram] atualiza chamadas da renovação de token"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

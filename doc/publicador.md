@@ -23,9 +23,9 @@ O workflow usa `concurrency: publicar`, então duas rodadas nunca correm ao mesm
 
 ## O que entra na rodada
 
-Um post entra quando as três condições valem:
+Um post entra quando as três condições valem (sem nenhum, a rodada não chama a API):
 
-1. a conta dele tem `"publicador": "proprio"`;
+1. a conta dele tem `"publicador": "proprio"` e `"status": "ativa"` ([chamadas.md](chamadas.md));
 2. `status` é `agendado` (ou o id é o de `SOMENTE`);
 3. `quando` já passou (ou o id é o de `SOMENTE`).
 
@@ -69,14 +69,16 @@ sequenceDiagram
 - **Sem post duplicado:** antes de criar o container, o script procura nos últimos 15 posts do
   perfil um com a legenda começando igual (80 primeiros caracteres). Se achar, só grava o link.
   Stories não passam por essa checagem.
-- **Container de vídeo:** o script espera até 30 checagens de 10 s. Se o container ficar
-  `ERROR` ou `EXPIRED`, conta como falha.
+- **Container de vídeo:** o script consulta depois de 10, 20 e 30 s e depois a cada minuto, até
+  12 minutos (15 consultas). Se o container ficar `ERROR` ou `EXPIRED`, conta como falha.
 
 ## Falhas
 
 | Situação | Resultado |
 | --- | --- |
 | Erro da API | `tentativas += 1`, `erro` com a mensagem. Na rodada seguinte tenta de novo |
+| Token recusado (190 ou 102) | Não conta tentativa: o post fica `agendado`, a conta fica desconectada e chega um e-mail. Nenhuma chamada por ela até o segredo mudar |
+| Limite de chamadas (4, 17, 32, 613 ou HTTP 429) | Não conta tentativa; tenta na rodada seguinte |
 | 3ª tentativa com erro | `status: "falhou"` e e-mail de alerta |
 | Passou mais de `JANELA_HORAS` (6 h) da hora marcada | `status: "falhou"` sem tentar, para não soltar post fora de hora, e e-mail |
 | Falta o segredo da conta | Não altera o post; manda e-mail e o workflow termina vermelho |

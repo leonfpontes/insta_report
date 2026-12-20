@@ -34,7 +34,7 @@ function Metodo() {
         <Info className="size-4" aria-hidden /> Como a comparação funciona <ChevronDown className="size-4 transition-transform group-data-[state=open]:rotate-180" aria-hidden />
       </CollapsibleTrigger>
       <CollapsibleContent className="pt-2 text-sm text-muted-foreground">
-        Cada post é comparado com a média dos 5 posts anteriores da mesma conta (ou dos que houver), quando eles tinham a mesma idade. Verde ▲ é 15% ou mais acima, vermelho ▼ é 15% ou mais abaixo; o resto conta como na média. O selo geral junta visualizações, alcance e interações. Os números vêm do Instagram de hora em hora.
+        Cada post é comparado com a média dos 5 posts anteriores da mesma conta (ou dos que houver), quando eles tinham a mesma idade. Verde ▲ é 15% ou mais acima, vermelho ▼ é 15% ou mais abaixo; o resto conta como na média. O selo geral junta visualizações, alcance e interações. Os números vêm do Instagram 2 vezes por dia, e só os posts com até 14 dias são relidos.
       </CollapsibleContent>
     </Collapsible>
   );

@@ -59,7 +59,7 @@ export interface ContaMet {
 }
 export interface GalItem { img?: string; video?: string; capa?: string }
 export interface Dados {
-  agenda: { contas: Record<string, { publicador?: string; usuario?: string }>; posts: AgendaPost[] };
+  agenda: { contas: Record<string, { publicador?: string; usuario?: string; status?: string }>; posts: AgendaPost[] };
   metricas: Partial<Record<Conta, ContaMet>>;
   imagens: Record<string, string>;
   galeria: Record<string, GalItem[]>;
@@ -174,18 +174,24 @@ export class Model {
     return a[r.id] || (r.midiaId && a["ig:" + r.midiaId]) || (ig && a["ig:" + ig.id]) || [];
   }
   gallery(r: Row) { return this.d.galeria[r.id] || (r.midiaId && this.d.galeria["ig:" + r.midiaId]) || null; }
-  canPublish(r: Row) { return r.kind === "agenda" && (r.status === "agendado" || r.status === "falhou") && this.d.agenda?.contas?.[r.conta]?.publicador === "proprio"; }
+  canPublish(r: Row) {
+    const c = this.d.agenda?.contas?.[r.conta];
+    return r.kind === "agenda" && (r.status === "agendado" || r.status === "falhou") && c?.publicador === "proprio" && c?.status === "ativa";
+  }
   /** "Já postei" só vale para story de hoje ou de dias anteriores. */
   canMark(r: Row) { return r.kind === "agenda" && r.status === "manual" && r.eff !== "publicado" && dayKey(r.quando) <= todayStr(); }
 
   /* ---------- conexão ---------- */
   conexao(k: Conta): Conexao {
     const c = this.d.metricas[k]?.conexao;
+    // Conta pausada em agenda.json (card hLMaEM8a): nenhum script chama a API por ela.
+    if (c?.tipo === "pausada" || (this.d.agenda?.contas?.[k] && this.d.agenda.contas[k].status !== "ativa"))
+      return { cls: "none", txt: "Pausada", sub: "", det: "Conta pausada em agenda.json: nenhuma chamada à API da Meta (números, publicação e token) até ela voltar a ficar ativa. Os números mostrados são os da última coleta." };
     if (!c?.verificadoEm) return { cls: "none", txt: "Sem checagem", sub: "", det: "A primeira checagem do token chega com a próxima coleta de números." };
     const sub = dayKey(c.verificadoEm) === todayStr() ? hm(c.verificadoEm) : ddmmhm(c.verificadoEm);
     if (!c.ok && c.tipo !== "api") return { cls: "off", txt: "Desconectado", sub, det: `O Instagram recusou o token desta conta (${c.erro || "sem detalhe"}). Nada desta conta é publicado até o token ser renovado.` };
     if (!c.ok) return { cls: "velho", txt: "Instagram não respondeu", sub, det: `O token não foi recusado, mas a última chamada à API falhou: ${c.erro || "sem detalhe"}.` };
-    if (Date.now() - +new Date(c.verificadoEm) > 3 * HORA) return { cls: "velho", txt: "Sem checagem recente", sub, det: "A coleta de hora em hora não rodou nas últimas 3 horas. Toque em Checar agora." };
+    if (Date.now() - +new Date(c.verificadoEm) > 13 * HORA) return { cls: "velho", txt: "Sem checagem recente", sub, det: "A coleta roda 2 vezes por dia (06:17 e 18:17) e a última passou de 13 horas. Checar agora conta como uma das 2 coletas do dia." };
     return { cls: "on", txt: "Conectado", sub, det: `Token aceito pelo Instagram na checagem das ${hm(c.verificadoEm)}.` };
   }
 

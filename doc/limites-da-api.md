@@ -17,7 +17,7 @@ Testes de 10/12/2026: execução real do workflow **Métricas** na branch `feat/
 | `follower_demographics` e `engaged_audience_demographics` | Conta (idade, gênero, cidade, país) | Sem erro, mas com os cortes vazios nas duas contas (mesmo limite; visto no `metricas.json` da coleta de produção das 09:27 UTC) | 10/12/2026 |
 | `follows_and_unfollows` | Conta (resumo de 7 e 28 dias) | A métrica não aparece na resposta das duas contas | 10/12/2026 |
 | Lista de posts (`/me/media`) | Conta | A API listou 106 posts do GiraHub, e o perfil informa `media_count` 144. A última página veio sem link para a próxima e sem erro. A causa não está confirmada. | 10/12/2026 |
-| Uso da cota | Cabeçalhos `x-app-usage` e `x-business-use-case-usage` | Não vieram em nenhuma resposta; a coleta controla a cota pelo próprio teto de chamadas | 10/12/2026 |
+| Uso da cota | Cabeçalhos `x-app-usage` e `x-business-use-case-usage` | Não vieram em nenhuma resposta; a coleta controla a cota pelo próprio teto de chamadas. Desde 20/12/2026 todo script grava esses cabeçalhos, quando vierem, em `instagram/chamadas/` ([chamadas.md](chamadas.md)) | 10/12/2026 |
 | `reposts` | Mídia (o tipo não foi registrado) | Recusa (a mensagem não foi guardada na época) | 30/10/2026 |
 | Quebra `follow_type` | Post e Reels | Recusa; só existe na conta (`publico.porSeguidor`) | antes de 10/12/2026 (sem data registrada) |
 

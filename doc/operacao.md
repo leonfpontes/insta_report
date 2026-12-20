@@ -46,9 +46,10 @@ AGORA=2026-11-04T19:05:00-03:00 SIMULAR=1 node scripts/publicar.mjs
 
 ## Pausar uma conta
 
-Troque `"publicador": "proprio"` por `"pausado"` na conta em `instagram/agenda.json` e faça o
-merge. O publicador para de postar na próxima rodada; o painel continua mostrando a fila e as
-métricas continuam sendo coletadas. Ao voltar para `proprio`, os posts cuja hora passou há mais
+Para parar tudo (nenhuma chamada à API da Meta), troque `"status": "ativa"` por `"pausada"` na
+conta em `instagram/agenda.json` e faça o merge ([chamadas.md](chamadas.md)). Para parar só a
+publicação, troque `"publicador": "proprio"` por `"pausado"`: o publicador para de postar na
+próxima rodada; o painel continua mostrando a fila e as métricas continuam sendo coletadas. Ao voltar para `proprio`, os posts cuja hora passou há mais
 de 6 h viram `falhou` em vez de sair fora de hora.
 
 ## Desfazer

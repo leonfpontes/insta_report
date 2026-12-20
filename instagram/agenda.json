@@ -1,17 +1,20 @@
 {
- "_leia": "Agenda única do Instagram. O publicador (scripts/publicar.mjs) só publica contas com publicador 'proprio' ('pausado' = não publica). status: agendado | publicado | falhou | manual (story que o Leonardo posta à mão). quando: horário de Brasília com fuso. midia: caminhos dentro de instagram/, em JPEG.",
+ "_leia": "Agenda única do Instagram. O publicador (scripts/publicar.mjs) só publica contas com publicador 'proprio' ('pausado' = não publica). contas.<conta>.status: 'ativa' | 'pausada' (pausada = nenhum script chama a API por ela: métricas, publicar, conversas e renovar-token; card hLMaEM8a). status: agendado | publicado | falhou | manual (story que o Leonardo posta à mão). quando: horário de Brasília com fuso. midia: caminhos dentro de instagram/, em JPEG.",
  "contas": {
   "pontes_brain": {
    "usuario": "@pontes_brain",
-   "publicador": "proprio"
+   "publicador": "proprio",
+   "status": "pausada"
   },
   "GiraHub": {
    "usuario": "@girahuboficial",
-   "publicador": "proprio"
+   "publicador": "proprio",
+   "status": "ativa"
   },
   "leopontesrp": {
    "usuario": "@leopontesrp",
-   "publicador": "proprio"
+   "publicador": "proprio",
+   "status": "pausada"
   }
  },
  "posts": [

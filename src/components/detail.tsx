@@ -185,7 +185,7 @@ function Insights({ r, ig }: { r: Row; ig: IgMedia }) {
                 {SMETRICS.map(([k, l]) => <ToggleGroupItem key={k} value={k} className="h-9 min-w-0 flex-auto px-1.5 text-[13px] sm:px-3 sm:text-sm">{l}</ToggleGroupItem>)}
               </ToggleGroup>
               <TimeLine pts={m.seriesOf(ig, metric)} label={SMETRICS.find((x) => x[0] === metric)![1]} modo="hora" />
-              <p className="text-xs text-muted-foreground">Um ponto por coleta: de hora em hora nas primeiras 48 horas, depois um por dia. O Instagram não guarda esse histórico, então a linha começa na primeira coleta do painel.</p>
+              <p className="text-xs text-muted-foreground">Um ponto por coleta (2 por dia) enquanto o post tem até 14 dias; depois disso os números ficam como na última leitura. O Instagram não guarda esse histórico, então a linha começa na primeira coleta do painel.</p>
             </div>
           ) : null}
         </TabsContent>

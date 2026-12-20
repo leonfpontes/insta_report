@@ -4,7 +4,7 @@ import { validar } from "../validar-agenda.mjs";
 
 const existe = (m) => !m.includes("falta");
 const base = { id: "a", conta: "GiraHub", quando: "2026-12-09T19:00:00-03:00", status: "agendado" };
-const agenda = (...posts) => ({ contas: { GiraHub: {}, pontes_brain: {} }, posts });
+const agenda = (...posts) => ({ contas: { GiraHub: { status: "ativa" }, pontes_brain: { status: "pausada" } }, posts });
 const um = (p) => validar(agenda({ ...base, ...p }), existe);
 
 test("post certo passa", () => {
@@ -30,6 +30,14 @@ test("legenda, conta, data e id repetido", () => {
   assert.match(um({ formato: "story", midia: ["midia/a.jpg"], quando: "2026-12-09 19:00" })[0], /quando inválido/);
   const p = { ...base, formato: "story", midia: ["midia/a.jpg"] };
   assert.match(validar(agenda(p, p), existe)[0], /id repetido/);
+});
+test("conta precisa de status ativa ou pausada", () => {
+  const p = { ...base, formato: "story", midia: ["midia/a.jpg"] };
+  for (const status of [undefined, "Ativa", "pausado", ""]) {
+    const erros = validar({ contas: { GiraHub: { status }, pontes_brain: { status: "pausada" } }, posts: [p] }, existe);
+    assert.equal(erros.length, 1, String(status));
+    assert.match(erros[0], /^conta GiraHub: status/);
+  }
 });
 test("post já publicado não é cobrado", () => {
   assert.deepEqual(um({ status: "publicado", formato: "story", midia: ["instagram/velho.jpg"] }), []);
