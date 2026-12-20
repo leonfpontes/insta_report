@@ -18,9 +18,9 @@ e no nome do segredo do token.
 
 ```json
 "contas": {
-  "pontes_brain": { "usuario": "@pontes_brain", "publicador": "proprio" },
-  "GiraHub":      { "usuario": "@girahuboficial", "publicador": "proprio" },
-  "leopontesrp":  { "usuario": "@leopontesrp", "publicador": "proprio" }
+  "pontes_brain": { "usuario": "@pontes_brain", "publicador": "proprio", "status": "pausada" },
+  "GiraHub":      { "usuario": "@girahuboficial", "publicador": "proprio", "status": "ativa" },
+  "leopontesrp":  { "usuario": "@leopontesrp", "publicador": "proprio", "status": "pausada" }
 }
 ```
 
@@ -29,6 +29,8 @@ e no nome do segredo do token.
 | `usuario` | `@arroba` | Nome mostrado no painel e nos e-mails |
 | `publicador` | `proprio` | O publicador posta os itens `agendado` desta conta |
 | | `pausado` (ou qualquer outro valor) | O publicador ignora a conta; o painel mostra, mas o botão Publicar agora recusa |
+| `status` | `ativa` | Os scripts podem chamar a API da Meta por esta conta |
+| | `pausada` | Nenhuma chamada: métricas, publicar, conversas e renovação de token. A validação recusa outro valor ([chamadas.md](chamadas.md)) |
 
 O token de cada conta fica no segredo `IG_TOKEN_<CHAVE EM MAIÚSCULAS>`, com tudo que não for
 letra ou número trocado por `_`. Exemplo: `GiraHub` → `IG_TOKEN_GIRAHUB`.

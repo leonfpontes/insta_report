@@ -6,8 +6,9 @@ deles:
 
 | Peça | Onde roda | O que faz |
 | --- | --- | --- |
-| Publicador (`scripts/publicar.mjs`) | GitHub Actions, a cada 10 min | Publica pela API do Instagram o que chegou na hora e grava o resultado na agenda |
-| Coletor de métricas (`scripts/metricas.mjs`) | GitHub Actions, de hora em hora | Lê perfil, posts, stories e insights de cada conta e grava `instagram/metricas.json` |
+| Publicador (`scripts/publicar.mjs`) | GitHub Actions, de hora em hora | Publica pela API do Instagram o que chegou na hora e grava o resultado na agenda; sem post vencido de conta ativa, não chama a API |
+| Coletor de métricas (`scripts/metricas.mjs`) | GitHub Actions, 2 vezes por dia | Lê perfil, posts, stories e insights de cada conta ativa e grava `instagram/metricas.json` |
+| Chamadas à API (`scripts/meta.mjs`) | Dentro de cada script | Conta as chamadas, barra conta pausada ou desconectada e grava `instagram/chamadas/` ([chamadas.md](chamadas.md)) |
 | Renovação de token (`scripts/renovar-token.mjs`) | GitHub Actions, toda segunda | Renova o token de 60 dias de cada conta |
 | Painel (`src/` + `api/` + `lib/painel.mjs`) | Vercel | Mostra fila, calendário, publicados e execuções; tem os botões de ação |
 | Alertas (`scripts/alerta.mjs`) | Dentro dos workflows | Manda e-mail pelo Resend quando algo falha |
@@ -16,10 +17,10 @@ deles:
 flowchart TB
   agenda[("instagram/agenda.json")]
   midia["instagram/midia/"]
-  pub["Publicar · Actions<br/>a cada 10 min"]
+  pub["Publicar · Actions<br/>de hora em hora"]
   cdn["jsDelivr<br/>mídia no commit da rodada"]
   ig["API do Instagram<br/>graph.instagram.com"]
-  met["Métricas · Actions<br/>minuto 7 de cada hora"]
+  met["Métricas · Actions<br/>06:17 e 18:17"]
   metricas[("instagram/metricas.json")]
   ren["Renovar token · Actions<br/>segunda 09:00"]
   sec["Secrets do repositório"]

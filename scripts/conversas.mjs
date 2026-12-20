@@ -27,7 +27,14 @@
  * Variáveis: IG_TOKEN_PONTES_BRAIN, IG_TOKEN_GIRAHUB (tokens), CONVERSAS_ARQUIVO (saída; padrão
  * ~/.local/state/insta_report/conversas.json), CONVERSAS_SAL (sal do id anônimo; sem ela, o sal
  * fica num arquivo ao lado da saída, criado na primeira rodada), CONVERSAS_POSTS (posts lidos,
- * padrão 25), CONVERSAS_DIAS (dias guardados, padrão 90).
+ * padrão 25), CONVERSAS_DIAS (dias guardados, padrão 90), AGENDA_ARQUIVO (padrão: a agenda.json
+ * deste repositório) e CHAMADAS_PASTA (padrão: instagram/chamadas deste repositório).
+ *
+ * Menos chamadas (card hLMaEM8a, 20/12/2026): só conta com "status": "ativa" em agenda.json recebe
+ * chamada; sem agenda legível, o script não chama a API. Conta desconectada (erro 190 em qualquer
+ * script, com o mesmo token) fica com o que já estava gravado. Toda chamada passa por
+ * scripts/meta.mjs, que conta e grava a rodada em chamadas-conversas.json, ao lado da saída (fora
+ * do repositório, como as conversas).
  */
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -35,12 +42,13 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { tokenEnv } from "./publicar.mjs";
+import { GRAPH, contaAtiva, criarRegistro } from "./meta.mjs";
 
 /** Contas lidas. @leopontesrp fica de fora por decisão do Leonardo (04/12/2026). */
 export const CONTAS = ["pontes_brain", "GiraHub"];
 export const PALAVRAS_CHAVE = ["GIRA"];
 
-const GRAPH = "https://graph.instagram.com/v23.0";
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SAIDA = process.env.CONVERSAS_ARQUIVO ?? path.join(os.homedir(), ".local/state/insta_report/conversas.json");
 const MAX_POSTS = Number(process.env.CONVERSAS_POSTS ?? 25);
 const DIAS = Number(process.env.CONVERSAS_DIAS ?? 90);
@@ -94,8 +102,15 @@ export function erroDePermissao(error) {
   return error?.codigo === 10 || (error?.codigo >= 200 && error?.codigo < 300) || /permission|permiss/i.test(error?.message ?? "");
 }
 
+/** Registro de chamadas da rodada (scripts/meta.mjs). Sem ele, nenhuma chamada sai. */
+let registro = null;
+export function usarRegistro(r) {
+  registro = r;
+}
+
 async function pedir(url) {
-  const resposta = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  if (!registro) throw Object.assign(new Error("chamada recusada: sem registro de chamadas"), { semChamada: true, codigo: null });
+  const resposta = await registro.fetch(url, { signal: AbortSignal.timeout(30_000) });
   const json = await resposta.json().catch(() => ({}));
   if (!resposta.ok || json.error) {
     throw Object.assign(new Error(json.error?.message ?? `HTTP ${resposta.status}`), { codigo: json.error?.code ?? null });
@@ -274,40 +289,92 @@ async function verificar(conta, token) {
   console.log(`${conta} (@${me.username}): ${comentarios}; ${conversas}.`);
 }
 
-async function main() {
-  const soVerificar = process.argv.includes("--verificar");
-  if (!soVerificar && !caminhoPermitido(SAIDA)) {
-    console.error(`Recusado: ${SAIDA} fica dentro de um repositório git. Conversas só podem ser gravadas fora do repo público.`);
+/** Agenda (status das contas). Sem ela, null: o script não chama a API. */
+function lerAgenda(arquivo) {
+  try {
+    return JSON.parse(fs.readFileSync(arquivo, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+export async function main({
+  soVerificar = process.argv.includes("--verificar"),
+  saida: arquivoSaida = SAIDA,
+  arquivoAgenda = process.env.AGENDA_ARQUIVO ?? path.join(RAIZ, "instagram/agenda.json"),
+  pasta = process.env.CHAMADAS_PASTA ?? path.join(RAIZ, "instagram/chamadas"),
+  env = process.env,
+} = {}) {
+  if (!soVerificar && !caminhoPermitido(arquivoSaida)) {
+    console.error(`Recusado: ${arquivoSaida} fica dentro de um repositório git. Conversas só podem ser gravadas fora do repo público.`);
     process.exitCode = 1;
     return;
   }
-  const anterior = !soVerificar && fs.existsSync(SAIDA) ? JSON.parse(fs.readFileSync(SAIDA, "utf8")) : { contas: {} };
-  const sal = soVerificar ? null : lerSal();
+  const agenda = lerAgenda(arquivoAgenda);
+  if (!agenda) {
+    console.error(`Recusado: não consegui ler ${arquivoAgenda}. Sem o status das contas, nenhuma chamada à API.`);
+    process.exitCode = 1;
+    return;
+  }
+  const reg = criarRegistro({
+    script: "conversas", agenda, pasta,
+    arquivo: path.join(path.dirname(path.resolve(arquivoSaida)), "chamadas-conversas.json"),
+    // Grava só no fim, depois de conferir que o arquivo fica fora de um repositório git.
+    gravarACada: false,
+  });
+  usarRegistro(reg);
+  const anterior = !soVerificar && fs.existsSync(arquivoSaida) ? JSON.parse(fs.readFileSync(arquivoSaida, "utf8")) : { contas: {} };
   const saida = { geradoEm: new Date().toISOString(), contas: {} };
-  for (const conta of CONTAS) {
-    const token = process.env[tokenEnv(conta)];
-    if (!token) {
-      console.log(`${conta}: sem ${tokenEnv(conta)}, pulando.`);
-      if (anterior.contas?.[conta]) saida.contas[conta] = anterior.contas[conta];
-      continue;
-    }
-    try {
-      if (soVerificar) await verificar(conta, token);
-      else {
-        saida.contas[conta] = await coletarConta(conta, token, sal, anterior.contas?.[conta]);
-        const { resumo, erros } = saida.contas[conta];
-        console.log(`${conta}: ${resumo.comentarios} comentários, ${resumo.mensagensRecebidas} mensagens recebidas.`, Object.values(erros).filter(Boolean).join(" | "));
+  try {
+    const sal = soVerificar ? null : lerSal(arquivoSaida);
+    for (const conta of CONTAS) {
+      const manter = (extra = {}) => {
+        if (anterior.contas?.[conta]) saida.contas[conta] = { ...anterior.contas[conta], ...extra };
+      };
+      if (!contaAtiva(agenda, conta)) {
+        console.log(`${conta}: conta pausada em agenda.json, sem chamada à API.`);
+        manter();
+        continue;
       }
-    } catch (error) {
-      console.error(`${conta}: ${error.message}`);
-      if (anterior.contas?.[conta]) saida.contas[conta] = { ...anterior.contas[conta], erro: error.message };
-      process.exitCode = 1;
+      const token = env[tokenEnv(conta)];
+      if (!token) {
+        console.log(`${conta}: sem ${tokenEnv(conta)}, pulando.`);
+        manter();
+        continue;
+      }
+      reg.usar(conta, token);
+      const marca = reg.desconexao(conta, token);
+      if (marca) {
+        console.log(`${conta}: desconectada desde ${marca.desde} (código ${marca.codigo}); sem chamada até chegar um token novo.`);
+        manter();
+        continue;
+      }
+      try {
+        if (soVerificar) await verificar(conta, token);
+        else {
+          const nova = await coletarConta(conta, token, sal, anterior.contas?.[conta]);
+          // Token recusado no meio da coleta: o que já estava gravado vale mais que uma coleta pela metade.
+          if (reg.desconexao(conta, token)) throw new Error("a Meta recusou o token (conta desconectada)");
+          saida.contas[conta] = nova;
+          const { resumo, erros } = nova;
+          console.log(`${conta}: ${resumo.comentarios} comentários, ${resumo.mensagensRecebidas} mensagens recebidas.`, Object.values(erros).filter(Boolean).join(" | "));
+        }
+      } catch (error) {
+        console.error(`${conta}: ${error.message}`);
+        manter({ erro: error.message });
+        process.exitCode = 1;
+      }
     }
+  } finally {
+    usarRegistro(null);
+    for (const linha of reg.linhas()) console.log(linha);
+    if (caminhoPermitido(reg.arquivo)) reg.gravar();
+    else console.error(`Relatório de chamadas não gravado: ${reg.arquivo} fica dentro de um repositório git.`);
   }
   if (soVerificar) return;
-  fs.mkdirSync(path.dirname(path.resolve(SAIDA)), { recursive: true });
-  fs.writeFileSync(SAIDA, JSON.stringify(saida, null, 2) + "\n", { mode: 0o600 });
-  console.log(`Gravado em ${SAIDA}.`);
+  fs.mkdirSync(path.dirname(path.resolve(arquivoSaida)), { recursive: true });
+  fs.writeFileSync(arquivoSaida, JSON.stringify(saida, null, 2) + "\n", { mode: 0o600 });
+  console.log(`Gravado em ${arquivoSaida}.`);
 }
 
 if (path.resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) {

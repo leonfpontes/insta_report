@@ -156,7 +156,7 @@ export function ExecucoesView() {
             </PaginationContent>
           </Pagination>
         ) : null}
-        <p className="text-sm text-muted-foreground">O publicador roda no GitHub Actions a cada 10 minutos, coleta números de hora em hora e renova os tokens toda segunda. Se um post falhar 3 vezes, chega um e-mail de alerta.</p>
+        <p className="text-sm text-muted-foreground">O publicador roda no GitHub Actions de hora em hora e só chama o Instagram quando há post vencido de conta ativa; os números são coletados 2 vezes por dia (06:17 e 18:17) e os tokens são renovados toda segunda. Conta pausada não recebe nenhuma chamada. Se um post falhar 3 vezes, chega um e-mail de alerta.</p>
       </section>
     </div>
   );

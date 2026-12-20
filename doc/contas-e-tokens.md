@@ -38,7 +38,8 @@
 ## Renovação
 
 O workflow **Renovar token** roda toda segunda às 09:00 de Brasília e chama
-`refresh_access_token` para cada conta `proprio`:
+`refresh_access_token` para cada conta `proprio` com `"status": "ativa"` (conta pausada não é
+renovada; veja [chamadas.md](chamadas.md)):
 
 - Se a Meta devolve o mesmo token, a validade volta para 60 dias e pronto.
 - Se devolve um token novo, o script grava no segredo com `gh secret set`. Isso só funciona com
@@ -51,12 +52,15 @@ segunda seguinte.
 
 ## Token recusado
 
-A luz da conta fica vermelha no painel (`conexao.tipo: "token"`) e os posts dela falham com
-"O Instagram recusou o token da conta". Para resolver:
+Com erro 190 (ou 102), a conta fica **desconectada**: a luz fica vermelha no painel
+(`conexao.tipo: "token"`), chega um e-mail, e nenhum script chama a API por ela enquanto o
+segredo for o mesmo ([chamadas.md](chamadas.md)). Os posts dela ficam `agendado`, sem contar
+tentativa; os que passarem de 6 h da hora viram Falhou. Para resolver:
 
 1. Gere um token novo (passo 3 acima).
-2. Troque o valor do segredo `IG_TOKEN_<CHAVE>`.
-3. Rode Publicar com **verificar** e depois **Checar agora** no painel.
+2. Troque o valor do segredo `IG_TOKEN_<CHAVE>`. A próxima rodada tenta uma vez com ele e, se a
+   Meta aceitar, a conta volta sozinha.
+3. Se quiser conferir na hora, rode Publicar com **verificar** (2 chamadas).
 4. Republique pelo painel os posts que ficaram como Falhou.
 
 ## Regras

@@ -4,8 +4,9 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import {
-  CONTAS, anonimizar, caminhoPermitido, coletarConta, juntar, limparTexto, palavraChave, resumir, tipoMensagem,
+  CONTAS, anonimizar, caminhoPermitido, coletarConta, juntar, limparTexto, palavraChave, resumir, tipoMensagem, usarRegistro,
 } from "../scripts/conversas.mjs";
+import { criarRegistro } from "../scripts/meta.mjs";
 
 // Dados de exemplo, todos fictícios.
 const SAL = "sal-de-teste";
@@ -108,6 +109,11 @@ function apiFalsa(rotas) {
     if (corpo instanceof Error) return new Response(JSON.stringify({ error: { message: corpo.message, code: 10 } }), { status: 403 });
     return new Response(JSON.stringify(corpo ?? { data: [] }), { status: 200 });
   };
+  // Toda chamada passa pelo registro de scripts/meta.mjs (sem ele, nada sai).
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), "conversas-chamadas-"));
+  const registro = criarRegistro({ script: "conversas", pasta });
+  registro.usar("GiraHub", "token-falso");
+  usarRegistro(registro);
   return pedidas;
 }
 
