@@ -11,6 +11,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const FORMATOS = new Set(["post", "carrossel", "story", "story-video", "reel"]);
 const STATUS = new Set(["agendado", "publicado", "falhou"]);
+/** Status da conta (card hLMaEM8a): só "ativa" recebe chamada à API; sem status, ela fica parada. */
+const STATUS_CONTA = new Set(["ativa", "pausada"]);
 const IMAGEM = /\.(jpe?g)$/i; // a API do Instagram só aceita JPEG em image_url
 const VIDEO = /\.(mp4|mov)$/i;
 
@@ -19,6 +21,9 @@ export function validar(d, existe) {
   const erros = [];
   const contas = new Set(Object.keys(d?.contas ?? {}));
   if (!Array.isArray(d?.posts)) return ["agenda sem a lista posts"];
+  for (const [conta, cfg] of Object.entries(d?.contas ?? {})) {
+    if (!STATUS_CONTA.has(cfg?.status)) erros.push(`conta ${conta}: status "${cfg?.status}" (use "ativa" ou "pausada"; fora disso, a conta não recebe chamada à API)`);
+  }
   const ids = new Set();
   for (const p of d.posts) {
     const e = (msg) => erros.push(`${p?.id ?? "(sem id)"}: ${msg}`);

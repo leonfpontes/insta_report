@@ -86,8 +86,8 @@ Segredos do GitHub (Settings → Secrets and variables → Actions):
 
 ## Fluxo de trabalho no Git
 
-- Tudo entra na `main` por PR. Os robôs fazem commits `[instagram]` direto na `main` a cada 10
-  minutos e de hora em hora.
+- Tudo entra na `main` por PR. Os robôs fazem commits `[instagram]` direto na `main`: a publicação
+  de hora em hora (só quando algo muda) e as métricas 2 vezes por dia.
 - Antes de cada push numa branch de trabalho, traga a `main` com **merge** (não rebase, não
   force-push).
 - Conflito em `instagram/agenda.json` ou `metricas.json`: mantenha o que veio da `main` (é o

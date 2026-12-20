@@ -6,6 +6,7 @@
 | [agenda.md](agenda.md) | Quem agenda | Formato de `agenda.json`, formatos, status, mídia e a checagem antes do PR |
 | [publicador.md](publicador.md) | Dev | Como o workflow Publicar escolhe, publica, tenta de novo e desiste |
 | [metricas.md](metricas.md) | Dev, análise | O que é coletado, o formato de `metricas.json` e a regra de comparação |
+| [chamadas.md](chamadas.md) | Dev, operação | Regras de chamadas à API da Meta (status da conta, erro 190, limites) e o relatório de chamadas |
 | [conversas.md](conversas.md) | Dev, bots, Leonardo | Leitura de comentários e DMs fora do repo, formato, limites da Meta e os passos no painel da Meta |
 | [pedidos.md](pedidos.md) | Agentes de IA, todos | Pedidos de publicação: formato, status e como o Claude processa |
 | [painel.md](painel.md) | Todos | Cada tela do painel, links diretos, rotas da API e segurança |

@@ -5,10 +5,10 @@ name: Testes
 
 on:
   pull_request:
-    paths: ["scripts/**", "lib/**", "api/**", "package.json", ".github/workflows/**"]
+    paths: ["scripts/**", "test/**", "lib/**", "api/**", "package.json", ".github/workflows/**"]
   push:
     branches: [main]
-    paths: ["scripts/**", "lib/**", "api/**", "package.json"]
+    paths: ["scripts/**", "test/**", "lib/**", "api/**", "package.json"]
   workflow_dispatch:
 
 permissions:

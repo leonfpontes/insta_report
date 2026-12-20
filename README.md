@@ -35,7 +35,7 @@ Hoje ele publica **@pontes_brain**, **@girahuboficial** e **@leopontesrp**.
 | --- | --- |
 | **Publica sozinho** | Post, carrossel com imagem e vídeo, reel com capa, story e story em vídeo, pela API oficial (login do Instagram). Até 3 tentativas, sem post duplicado |
 | **Stories à mão também** | Story com sticker, enquete ou música fica como "postar à mão", com a arte, o texto e as instruções no painel. Um toque em **Já postei** e ele sai da fila |
-| **Números de verdade** | Views, alcance, interações, salvos e compartilhamentos de cada post, coletados de hora em hora e guardados como série. Seguidores por dia, resumo de 7 e 28 dias, público |
+| **Números de verdade** | Views, alcance, interações, salvos e compartilhamentos de cada post, coletados 2 vezes por dia (posts com até 14 dias) e guardados como série. Seguidores por dia, resumo de 7 e 28 dias, público |
 | **Comparação justa** | Cada post é comparado com a média dos 5 anteriores da mesma conta **na mesma idade**. ▲ acima, ▼ abaixo, sem ruído de número pequeno |
 | **Luz de conexão** | Verde ou vermelha ao lado de cada conta: você sabe que um token venceu antes do post falhar |
 | **Alerta que explica** | Quando um post não sai, chega um e-mail dizendo o que houve e o que fazer, em português, com o botão para abrir o post |
@@ -70,11 +70,11 @@ Mais telas e o que cada botão faz em [doc/painel.md](doc/painel.md).
 ```mermaid
 flowchart LR
   dev["Pessoa ou agente de IA"] -- "PR: post + mídia" --> agenda[("instagram/agenda.json<br/>na main")]
-  agenda --> pub["Publicar<br/>Actions, a cada 10 min"]
+  agenda --> pub["Publicar<br/>Actions, de hora em hora"]
   pub -- "API oficial" --> ig["Instagram"]
   pub -- "status e link<br/>commit [instagram]" --> agenda
   pub -. "3ª falha" .-> mail["E-mail de alerta"]
-  ig --> met["Métricas<br/>Actions, de hora em hora"] --> numeros[("instagram/metricas.json")]
+  ig --> met["Métricas<br/>Actions, 2 vezes por dia"] --> numeros[("instagram/metricas.json")]
   agenda --> painel["Painel na Vercel<br/>instagram.leopontes.com.br"]
   numeros --> painel
   painel -. "Publicar agora" .-> pub

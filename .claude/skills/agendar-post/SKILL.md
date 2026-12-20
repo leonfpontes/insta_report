@@ -88,4 +88,5 @@ Story com sticker, enquete, link ou música a API não aceita: vai como `manual`
 | Erro da API | Tenta de novo na rodada seguinte, até 3 vezes; na 3ª vira `falhou` e manda e-mail |
 | Passou de 6 h sem sair | `falhou` sem tentar, para não soltar post fora de hora |
 | Legenda já está no perfil | Não posta de novo; só grava o link |
-| Conta `pausado` | Ignorada |
+| Conta com `"publicador": "pausado"` ou `"status": "pausada"` | Ignorada, sem nenhuma chamada à API. Hoje só a GiraHub está `ativa` ([doc/chamadas.md](../../../doc/chamadas.md)) |
+| Token recusado (erro 190) | Não conta tentativa: o post fica `agendado` até chegar um token novo; passou de 6 h, vira `falhou` |
