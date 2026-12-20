@@ -10,8 +10,8 @@ Testes de 10/12/2026: execução real do workflow **Métricas** na branch `feat/
 
 | Métrica | Tipo de mídia ou parte | O que a API respondeu | Data do teste |
 | --- | --- | --- | --- |
-| `follows` | Reels (`REELS`) | Recusa: "The Media Insights API does not support the follows metric for this media product type." | 10/12/2026 |
-| `profile_visits` | Reels (`REELS`) | Recusa: "The Media Insights API does not support the profile_visits metric for this media product type." | 10/12/2026 |
+| `follows` | Reels (`REELS`) | Recusa: "The Media Insights API does not support the follows metric for this media product type." Vista de novo em 20/12/2026; desde então a coleta não pede mais essa métrica para Reels | 10/12/2026 e 20/12/2026 |
+| `profile_visits` | Reels (`REELS`) | Recusa: "The Media Insights API does not support the profile_visits metric for this media product type." Vista de novo em 20/12/2026; desde então a coleta não pede mais essa métrica para Reels | 10/12/2026 e 20/12/2026 |
 | `online_followers` | Conta | Sem erro, mas sem nenhum valor nas duas contas. A [referência de insights da conta](https://developers.facebook.com/docs/instagram-platform/api-reference/instagram-user/insights) diz que `follower_count` e `online_followers` não existem para contas com menos de 100 seguidores, e o [guia de insights](https://developers.facebook.com/docs/instagram-platform/insights) diz que dado indisponível volta vazio, não como 0 (páginas lidas em 10/12/2026). No JSON, aparece como `online_followers: { erro: "a API não devolveu valores" }`. | 10/12/2026 |
 | `follower_count` por dia | Conta (série diária) | Sem erro, mas com a lista vazia nas duas contas (é o mesmo limite dos 100 seguidores). O `historico` do próprio script cobre seguidores por dia. | 10/12/2026 |
 | `follower_demographics` e `engaged_audience_demographics` | Conta (idade, gênero, cidade, país) | Sem erro, mas com os cortes vazios nas duas contas (mesmo limite; visto no `metricas.json` da coleta de produção das 09:27 UTC) | 10/12/2026 |
