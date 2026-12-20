@@ -1,5 +1,35 @@
 {
  "esquema": 1,
  "desconectadas": {},
- "rodadas": []
+ "rodadas": [
+  {
+   "script": "metricas",
+   "inicio": "2026-12-20T21:19:57.872Z",
+   "fim": "2026-12-20T21:20:08.568Z",
+   "chamadas": 27,
+   "vez": 1,
+   "modos": {
+    "pontes_brain": "pausada",
+    "GiraHub": "diaria",
+    "leopontesrp": "pausada"
+   },
+   "contas": {
+    "GiraHub": {
+     "chamadas": 27,
+     "rotas": {
+      "GET /me": 1,
+      "GET /me/media": 3,
+      "GET /:id/insights": 22,
+      "GET /me/stories": 1
+     },
+     "erros": {
+      "100": 3
+     },
+     "xAppUsage": null,
+     "xBusinessUseCaseUsage": null,
+     "usoMaxPct": null
+    }
+   }
+  }
+ ]
 }
