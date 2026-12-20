@@ -3928,13 +3928,17 @@
    "conta": "GiraHub",
    "quando": "2026-12-20T12:00:00-03:00",
    "formato": "post",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Imagem 19/12 — Sua casa cobra por PIX ou no caderno? (experimento)",
    "legenda": "Mensalidade do terreiro: sua casa cobra por Pix ou no caderno? Conta nos comentários como funciona por aí.\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
    "midia": [
     "midia/girahub/gh-1219-1200-01.jpg"
    ],
-   "nota": "Plano W51 do Gram; experimento: hipótese de 5+ comentários em 48 h, métrica comentários e salvos em 72 h. Aprovado pelo Leonardo no Trello em 07/12/2026 (card 6b172ec4)."
+   "nota": "Plano W51 do Gram; experimento: hipótese de 5+ comentários em 48 h, métrica comentários e salvos em 72 h. Aprovado pelo Leonardo no Trello em 07/12/2026 (card 6b172ec4).",
+   "publicadoEm": "2026-12-20T15:10:00.420Z",
+   "midiaId": "17984189909918035",
+   "link": "https://www.instagram.com/p/DhLMSQQm5PU/",
+   "erro": null
   },
   {
    "id": "pb-1220-1900",
