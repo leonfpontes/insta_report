@@ -1,5 +1,24 @@
 {
  "esquema": 1,
  "desconectadas": {},
- "rodadas": []
+ "rodadas": [
+  {
+   "script": "renovar-token",
+   "inicio": "2026-12-21T12:09:14.257Z",
+   "fim": "2026-12-21T12:09:17.674Z",
+   "chamadas": 1,
+   "contas": {
+    "GiraHub": {
+     "chamadas": 1,
+     "rotas": {
+      "GET /refresh_access_token": 1
+     },
+     "erros": {},
+     "xAppUsage": null,
+     "xBusinessUseCaseUsage": null,
+     "usoMaxPct": null
+    }
+   }
+  }
+ ]
 }
