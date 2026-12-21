@@ -16,10 +16,25 @@ hLMaEM8a, 20/12/2026). Desde então, toda chamada a `graph.instagram.com` passa 
 | A primeira coleta do dia é a completa (diário, público, período anterior, `online_followers`, foto); a segunda lê perfil, posts, insights recentes, stories e o resumo de 7 e 28 dias | `coletar(…, { diaria })` |
 | Leitura da coleta completa que falha não apaga o número guardado. Se a falha é passageira (limite, rede, HTTP 5xx, códigos 1 e 2), a segunda coleta do dia faz a completa de novo; recusa da métrica (código 100) não refaz | `erroPassageiro()` |
 | Conta com menos de 100 seguidores: não pede demografia, `follower_count` por dia nem `online_followers` (a API devolve vazio) | `SEGUIDORES_MINIMOS` |
-| Métrica recusada pela API (código 100) só é pedida de novo depois de 30 dias | `DIAS_RECUSA` |
+| Métrica recusada pela API (código 100) fica 30 dias sem ser pedida (recusa com data que não é AAAA-MM-DD, ou tipo ou métrica que não é texto, não vale e sai). Vencida, é testada sozinha (uma chamada, uma vez por rodada) antes de voltar ao pedido agrupado: aceita, volta; recusada, mais 30 dias; erro passageiro, testa de novo na rodada seguinte | `DIAS_RECUSA` e `insightsMidia()` |
+| Reels não pedem `follows` nem `profile_visits`: a API recusa as duas para Reels ([limites-da-api.md](limites-da-api.md)). Pedir custava 7 chamadas a mais a cada 30 dias | `EXTRAS` em `metricas.mjs` |
 | Publicar só chama a API quando há post vencido de conta ativa. Container de vídeo: 15 consultas em 12 min (antes, 72) | `devidos()` e `esperaDoContainer()` em `publicar.mjs` |
 | Pedidos extras agrupados: as métricas de um post saem num pedido só (`metric=a,b,c`); uma a uma só quando a API recusa uma delas | `insightsMidia()` |
 | Métricas, publicar e renovar-token rodam só na `main` e leem a `main` atual (não o commit que disparou o run). Run disparado em outra branch não faz nada | `if:` e `ref: main` nos workflows |
+
+## Quanto custa um dia
+
+Conta completa ativa, num dia sem recusa nova (simulação de 20/12/2026 com a forma real da GiraHub:
+112 posts, 9 com até 14 dias):
+
+| Rodada | Perfil | Páginas de posts (50 por página) | Insights de posts (1 por post com até 14 dias) | Stories | Resumo da conta | Total |
+| --- | --- | --- | --- | --- | --- | --- |
+| Completa (06:17) | 1 | 3 | 9 | 1 | 6 | 20 |
+| Segunda (18:17) | 1 | 1 | 9 | 1 | 2 | 14 |
+
+O dia sobe 2 chamadas por post publicado nos últimos 14 dias, mais 1 por página de 50 posts. A
+conferência do #80 previu 33 por dia com 152 posts (4 páginas) e 8 recentes; com 112 posts (3
+páginas) e 9 recentes, são 34.
 
 Sem o registro, os scripts não chamam a API (fecham por padrão). Se um relatório de
 `instagram/chamadas/` existe mas não dá para ler (JSON quebrado, marcas de conflito, não é um

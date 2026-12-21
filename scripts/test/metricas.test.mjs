@@ -37,10 +37,10 @@ function gerarPosts(n, { passo = 1, reels = [] } = {}) {
 const erroApi = (status, code, message) => ({ status, body: { error: { code, message } } });
 
 /**
- * API falsa. `posts`: mídias da conta. `recusaReels`: métricas que a API recusa em Reels.
+ * API falsa. `posts`: mídias da conta. `stories`: stories do dia. `recusaReels`: métricas que a API recusa em Reels.
  * `trocar(rota, q)` devolve uma resposta {status, body, headers} para mudar o padrão.
  */
-function apiFalsa({ posts = [], recusaReels = [], trocar = () => undefined, pagina = 50, seguidores = 150 } = {}) {
+function apiFalsa({ posts = [], stories = [], recusaReels = [], trocar = () => undefined, pagina = 50, seguidores = 150 } = {}) {
   const chamadas = [];
   globalThis.fetch = async (endereco) => {
     const url = new URL(endereco);
@@ -52,7 +52,7 @@ function apiFalsa({ posts = [], recusaReels = [], trocar = () => undefined, pagi
     const r = trocar(rota, q) ?? padrao(rota, q);
     return new Response(JSON.stringify(r.body), { status: r.status ?? 200, headers: r.headers ?? {} });
   };
-  const porId = new Map(posts.map((p) => [p.id, p]));
+  const porId = new Map([...posts, ...stories].map((p) => [p.id, p]));
   function padrao(rota, q) {
     if (rota === "/me") return { body: { user_id: "u1", username: "conta", followers_count: seguidores, follows_count: 9, media_count: posts.length } };
     if (rota === "/me/media") {
@@ -62,7 +62,7 @@ function apiFalsa({ posts = [], recusaReels = [], trocar = () => undefined, pagi
       if (fim < posts.length) body.paging = { cursors: { after: String(fim) }, next: "https://graph.instagram.com/next" };
       return { body };
     }
-    if (rota === "/me/stories") return { body: { data: [] } };
+    if (rota === "/me/stories") return { body: { data: stories } };
     const id = rota.split("/")[1];
     if (porId.has(id)) {
       const metricas = q.metric.split(",");
@@ -245,24 +245,25 @@ test("limite de chamadas da API (código 4): para os posts antigos e mantém o n
   assert.deepEqual(r.limitesApi.filter((l) => l.tipo !== "CONTA"), [], "limite de chamadas não vira recusa de métrica");
 });
 
-test("Reels: follows e profile_visits recusados vão para limitesApi e não são pedidos de novo por 30 dias", async () => {
+test("Reels: métricas recusadas vão para limitesApi e não são pedidas de novo por 30 dias", async () => {
   const posts = gerarPosts(5, { reels: [0, 2] });
-  apiFalsa({ posts, recusaReels: ["follows", "profile_visits"] });
+  const RECUSA = ["reels_skip_rate", "ig_reels_video_view_total_time"];
+  apiFalsa({ posts, recusaReels: RECUSA });
   const r1 = await coletar("pontes_brain", "tk", undefined);
   const reels = r1.limitesApi.filter((l) => l.tipo === "REELS").map((l) => l.metrica).sort();
-  assert.deepEqual(reels, ["follows", "profile_visits"]);
+  assert.deepEqual(reels, ["ig_reels_video_view_total_time", "reels_skip_rate"]);
   for (const l of r1.limitesApi) {
     assert.equal(l.data, hojeSP());
     assert.equal(l.desde, hojeSP());
     assert.match(l.mensagem, /\S/);
   }
   assert.equal(r1.posts[0].insights.likes, 7, "as outras métricas do reel continuam");
-  const chamadas = apiFalsa({ posts, recusaReels: ["follows", "profile_visits"] });
+  const chamadas = apiFalsa({ posts, recusaReels: RECUSA });
   const r2 = await coletar("pontes_brain", "tk", { ...r1, limitesApi: r1.limitesApi.map((l) => ({ ...l, desde: "2026-12-01" })) });
-  assert.ok(!chamadas.some((c) => /follows/.test(c.q.metric ?? "") && c.rota.startsWith("/m0000")));
-  const follows = r2.limitesApi.find((l) => l.tipo === "REELS" && l.metrica === "follows");
-  assert.equal(follows.desde, "2026-12-01", "desde é a primeira data");
-  assert.equal(follows.data, hojeSP());
+  assert.ok(!chamadas.some((c) => /reels_skip_rate/.test(c.q.metric ?? "") && c.rota.startsWith("/m0000")));
+  const skip = r2.limitesApi.find((l) => l.tipo === "REELS" && l.metrica === "reels_skip_rate");
+  assert.equal(skip.desde, "2026-12-01", "desde é a primeira data");
+  assert.equal(skip.data, hojeSP());
   const chaves = r2.limitesApi.map((l) => `${l.tipo}:${l.metrica}`);
   assert.equal(new Set(chaves).size, chaves.length, "sem recusa repetida");
 });
@@ -271,12 +272,12 @@ test("recusa de mídia, vizinhos de 30 dias: vista há 29 dias não é pedida; h
   const posts = gerarPosts(1, { reels: [0] });
   const dia = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date(Date.now() - d * DIA));
   for (const [dias, pede] of [[DIAS_RECUSA - 1, false], [DIAS_RECUSA + 1, true]]) {
-    const chamadas = apiFalsa({ posts, recusaReels: ["follows"] });
-    const r = await coletar("pontes_brain", "tk", { limitesApi: [{ metrica: "follows", tipo: "REELS", mensagem: "não suportado", desde: "2026-10-01", data: dia(dias) }] });
-    assert.equal(chamadas.some((c) => c.rota === "/m0000/insights" && c.q.metric.split(",").includes("follows")), pede, `${dias} dias`);
-    const follows = r.limitesApi.find((l) => l.tipo === "REELS" && l.metrica === "follows");
-    assert.equal(follows.desde, "2026-10-01");
-    assert.equal(follows.data, pede ? hojeSP() : dia(dias), "a data só anda quando a API recusa de novo");
+    const chamadas = apiFalsa({ posts, recusaReels: ["reels_skip_rate"] });
+    const r = await coletar("pontes_brain", "tk", { limitesApi: [{ metrica: "reels_skip_rate", tipo: "REELS", mensagem: "não suportado", desde: "2026-10-01", data: dia(dias) }] });
+    assert.equal(chamadas.some((c) => c.rota === "/m0000/insights" && c.q.metric.split(",").includes("reels_skip_rate")), pede, `${dias} dias`);
+    const skip = r.limitesApi.find((l) => l.tipo === "REELS" && l.metrica === "reels_skip_rate");
+    assert.equal(skip.desde, "2026-10-01");
+    assert.equal(skip.data, pede ? hojeSP() : dia(dias), "a data só anda quando a API recusa de novo");
   }
 });
 
@@ -433,7 +434,7 @@ test("limite de chamadas no meio das métricas extras de um reel não vira recus
   const posts = gerarPosts(1, { reels: [0] });
   apiFalsa({
     posts,
-    recusaReels: ["follows"],
+    recusaReels: ["reels_skip_rate"],
     trocar: (rota, q) => (rota === "/m0000/insights" && q.metric === "likes" ? erroApi(400, 4, "Application request limit reached") : undefined),
   });
   const r = await coletar("pontes_brain", "tk", undefined);
@@ -448,7 +449,7 @@ const CONTRATO = new URL("./contrato-metricas.mjs", import.meta.url);
 test("a saída do coletor cumpre o contrato do metricas.json (duas rodadas, três contas)", { skip: !existsSync(CONTRATO) }, async () => {
   const { conferir } = await import(CONTRATO);
   const posts = gerarPosts(144, { passo: 0.5, reels: [0, 3, 60, 100] });
-  apiFalsa({ posts, recusaReels: ["follows", "profile_visits"] });
+  apiFalsa({ posts, recusaReels: ["reels_skip_rate"] });
   const g1 = await coletar("GiraHub", "tk", undefined);
   const g2 = await coletar("GiraHub", "tk", g1);
   const p = await coletar("pontes_brain", "tk", undefined);
@@ -458,7 +459,7 @@ test("a saída do coletor cumpre o contrato do metricas.json (duas rodadas, trê
   const doc = { geradoEm: new Date().toISOString(), esquema: ESQUEMA, contas: { GiraHub: g2, pontes_brain: p, leopontesrp: l } };
   const texto = JSON.stringify(doc, null, 1);
   assert.deepEqual(conferir(JSON.parse(texto), { bytes: Buffer.byteLength(texto) }), []);
-  assert.ok(g2.postsAnteriores.length > 0 && g2.limitesApi.length > 0, "o teste cobre os campos novos");
+  assert.ok(g2.postsAnteriores.length > 0 && g2.limitesApi.some((l) => l.tipo === "REELS"), "o teste cobre os campos novos");
 });
 
 // QA do Demolidor (bug FVVkkr3V): limite de chamadas não é recusa, nem tentativa de leitura.
@@ -653,13 +654,13 @@ test("limite numa métrica extra de um reel: a rodada para de ler insights e a m
   let barrou = false;
   const chamadas = apiFalsa({
     posts,
-    recusaReels: ["follows"],
+    recusaReels: ["reels_skip_rate"],
     trocar: (rota, q) => (rota === "/m0000/insights" && q.metric === "likes" && !barrou ? ((barrou = true), LIMITE) : undefined),
   });
   const r = await coletar("pontes_brain", "tk", undefined);
   assert.ok(!chamadas.some((c) => c.rota === "/m0001/insights"), "depois do limite, nenhum insight de post");
   assert.ok(!r.limitesApi.some((l) => l.metrica === "likes"), "limite não é recusa");
-  apiFalsa({ posts, recusaReels: ["follows"] });
+  apiFalsa({ posts, recusaReels: ["reels_skip_rate"] });
   const r2 = await coletar("pontes_brain", "tk", r);
   assert.equal(r2.posts[1].insights.likes, 7, "na rodada seguinte a métrica volta");
 });
@@ -701,3 +702,214 @@ for (const [nome, resposta] of [
     assert.deepEqual(r.limitesApi, []);
   });
 }
+
+// ---------- card cbGcY703: recusas sem chamadas a mais (teto de 33 chamadas por dia da GiraHub) ----------
+// A API falsa recusa o que a Meta recusa hoje nos Reels: follows e profile_visits (código 100).
+const RECUSA_META = ["follows", "profile_visits"];
+const insightsDe = (chamadas, id) => chamadas.filter((c) => c.rota === `/${id}/insights`);
+const insightsDePosts = (chamadas) => chamadas.filter((c) => /^\/m\d+\/insights$/.test(c.rota));
+const diaAtras = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date(Date.now() - d * DIA));
+const vencida = (metrica = "reels_skip_rate") => ({ metrica, tipo: "REELS", mensagem: "não suportado", desde: "2026-10-01", data: diaAtras(DIAS_RECUSA + 1) });
+
+test("Reels não pedem follows nem profile_visits: um pedido por Reel, sem cascata e sem recusa", async () => {
+  const posts = gerarPosts(3, { reels: [0, 2] });
+  for (const conta of ["GiraHub", "pontes_brain", "leopontesrp"]) {
+    const chamadas = apiFalsa({ posts, recusaReels: RECUSA_META });
+    const r = await coletar(conta, "tk", undefined);
+    for (const id of ["m0000", "m0002"]) {
+      const pedidos = insightsDe(chamadas, id);
+      assert.equal(pedidos.length, 1, `${conta} ${id}: um pedido só`);
+      assert.ok(!pedidos[0].q.metric.split(",").some((m) => RECUSA_META.includes(m)), `${conta} ${id}`);
+    }
+    assert.deepEqual((r.limitesApi ?? []).filter((l) => l.tipo === "REELS"), [], conta);
+    const feed = insightsDe(chamadas, "m0001")[0].q.metric.split(",");
+    assert.ok(RECUSA_META.every((m) => feed.includes(m)), `${conta}: o post comum continua pedindo as duas`);
+  }
+});
+
+test("recusa vencida aceita: testada sozinha uma vez, volta ao pedido agrupado e sai de limitesApi", async () => {
+  const posts = gerarPosts(3, { reels: [0, 1, 2] });
+  const chamadas = apiFalsa({ posts });
+  const r = await coletar("GiraHub", "tk", { limitesApi: [vencida()] });
+  const m0 = insightsDe(chamadas, "m0000").map((c) => c.q.metric);
+  assert.equal(m0.length, 2, "o teste e o pedido agrupado");
+  assert.equal(m0[0], "reels_skip_rate", "primeiro o teste, sozinho");
+  assert.ok(!m0[1].split(",").includes("reels_skip_rate"), "o agrupado do 1º Reel não repete a métrica");
+  for (const id of ["m0001", "m0002"]) {
+    const pedidos = insightsDe(chamadas, id);
+    assert.equal(pedidos.length, 1, id);
+    assert.ok(pedidos[0].q.metric.split(",").includes("reels_skip_rate"), `${id}: de volta ao agrupado`);
+  }
+  assert.equal(r.posts[0].insights.reels_skip_rate, 7, "o valor do teste entra no post");
+  assert.equal(r.posts[0].insights.views, 7);
+  assert.deepEqual(r.limitesApi.filter((l) => l.tipo === "REELS"), [], "aceita: sai de limitesApi");
+});
+
+test("recusa vencida recusada de novo: uma chamada a mais no dia, data nova e desde mantido", async () => {
+  const posts = gerarPosts(3, { reels: [0, 1, 2] });
+  const chamadas = apiFalsa({ posts, recusaReels: ["reels_skip_rate"] });
+  const r = await coletar("GiraHub", "tk", { limitesApi: [vencida()] });
+  assert.deepEqual(insightsDe(chamadas, "m0000").map((c) => c.q.metric.split(",").includes("reels_skip_rate")), [true, false]);
+  assert.equal(insightsDe(chamadas, "m0000")[0].q.metric, "reels_skip_rate", "o teste vai sozinho");
+  assert.equal(insightsDePosts(chamadas).length, 3 + 1, "um pedido por Reel e o teste");
+  const skip = r.limitesApi.find((l) => l.tipo === "REELS" && l.metrica === "reels_skip_rate");
+  assert.equal(skip.data, hojeSP(), "vale mais 30 dias");
+  assert.equal(skip.desde, "2026-10-01");
+  assert.equal(r.posts[0].insights.likes, 7, "as outras métricas do Reel continuam");
+});
+
+test("recusa vencida com erro passageiro no teste: fica como estava, fora do agrupado, e é testada na rodada seguinte", async () => {
+  const posts = gerarPosts(2, { reels: [0, 1] });
+  const antes = [vencida()];
+  const chamadas = apiFalsa({ posts, trocar: (rota, q) => (q.metric === "reels_skip_rate" ? erroApi(500, 2, "Service temporarily unavailable") : undefined) });
+  const r = await coletar("GiraHub", "tk", { limitesApi: antes });
+  const pedidos = insightsDePosts(chamadas);
+  assert.equal(pedidos.length, 3, "o teste e um pedido por Reel");
+  assert.ok(pedidos.slice(1).every((c) => !c.q.metric.split(",").includes("reels_skip_rate")), "fora do agrupado nesta rodada");
+  assert.deepEqual(r.limitesApi.filter((l) => l.tipo === "REELS"), antes, "a recusa fica como estava");
+  assert.equal(r.posts[0].insights.views, 7, "o Reel é lido");
+  const depois = apiFalsa({ posts });
+  const r2 = await coletar("GiraHub", "tk", r);
+  assert.equal(depois.filter((c) => c.q.metric === "reels_skip_rate").length, 1, "testada sozinha de novo");
+  assert.deepEqual(r2.limitesApi.filter((l) => l.tipo === "REELS"), []);
+});
+
+test("recusa vencida com limite no teste: para de ler insights e a recusa fica como estava", async () => {
+  const posts = gerarPosts(2, { reels: [0, 1] });
+  const antes = [vencida()];
+  const chamadas = apiFalsa({ posts, trocar: (rota, q) => (q.metric === "reels_skip_rate" ? LIMITE : undefined) });
+  const r = await coletar("GiraHub", "tk", { limitesApi: antes, posts: [{ id: "m0000", insights: { reach: 4 }, insightsEm: "2026-12-01T00:00:00Z" }] });
+  assert.equal(r.coleta.limiteAtingido, true);
+  assert.equal(insightsDePosts(chamadas).length, 1, "só o teste: depois do limite, nenhum insight de post");
+  assert.deepEqual(r.limitesApi.filter((l) => l.tipo === "REELS"), antes);
+  assert.equal(r.posts[0].insights.reach, 4, "fica o número guardado");
+  assert.equal(r.posts[0].insightsEm, "2026-12-01T00:00:00Z", "sem leitura, a data da última leitura não muda");
+});
+
+test("recusa vencida sem Reel na rodada: fica guardada até aparecer um Reel", async () => {
+  const posts = gerarPosts(2);
+  const antes = [vencida()];
+  const chamadas = apiFalsa({ posts });
+  const r = await coletar("GiraHub", "tk", { limitesApi: antes });
+  assert.ok(!chamadas.some((c) => (c.q.metric ?? "").split(",").includes("reels_skip_rate")));
+  assert.deepEqual(r.limitesApi.filter((l) => l.tipo === "REELS"), antes);
+});
+
+test("recusa de métrica que os Reels não pedem mais (follows): fica até vencer e depois sai, sem chamada", async () => {
+  const posts = gerarPosts(1, { reels: [0] });
+  for (const [dias, fica] of [[0, true], [DIAS_RECUSA - 1, true], [DIAS_RECUSA, true], [DIAS_RECUSA + 1, false], [400, false]]) {
+    const antes = [{ metrica: "follows", tipo: "REELS", mensagem: "não suportado", desde: "2026-12-20", data: diaAtras(dias) }];
+    const chamadas = apiFalsa({ posts, recusaReels: RECUSA_META });
+    const r = await coletar("GiraHub", "tk", { limitesApi: antes });
+    assert.equal(insightsDe(chamadas, "m0000").length, 1, `${dias} dias: um pedido só`);
+    assert.ok(!insightsDe(chamadas, "m0000")[0].q.metric.split(",").includes("follows"), `${dias} dias`);
+    assert.deepEqual(r.limitesApi.filter((l) => l.tipo === "REELS"), fica ? antes : [], `${dias} dias`);
+  }
+});
+
+test("limitesApi estranho não quebra nem gera teste: tipo de outro objeto, data que não é texto, recusa repetida", async () => {
+  const posts = gerarPosts(1, { reels: [0] });
+  const velho = diaAtras(DIAS_RECUSA + 1);
+  const antes = [
+    { metrica: "toString", tipo: "constructor", mensagem: "x", desde: velho, data: velho },
+    { metrica: "includes", tipo: "__proto__", mensagem: "x", desde: velho, data: velho },
+    { metrica: "likes", tipo: "hasOwnProperty", mensagem: "x", desde: velho, data: velho },
+    { metrica: "comments", tipo: "REELS", mensagem: "x", desde: velho, data: 20261101 },
+    { metrica: "reels_skip_rate", tipo: "REELS", mensagem: "em vigor", desde: velho, data: hojeSP() },
+    { metrica: "reels_skip_rate", tipo: "REELS", mensagem: "vencida", desde: velho, data: velho },
+    null,
+    "REELS:likes",
+  ];
+  const chamadas = apiFalsa({ posts });
+  const r = await coletar("GiraHub", "tk", { limitesApi: antes });
+  const pedidos = insightsDe(chamadas, "m0000");
+  assert.equal(pedidos.length, 1, "nenhum teste sozinho");
+  assert.ok(!pedidos[0].q.metric.split(",").includes("reels_skip_rate"), "a recusa em vigor vale");
+  assert.ok(r.limitesApi.some((l) => l.metrica === "reels_skip_rate" && l.data === hojeSP()));
+});
+
+// Cada tipo de mídia pede a lista exata: o que entra ou sai de EXTRAS por engano muda o custo do dia.
+const LISTA = {
+  FEED: ["views", "reach", "saved", "shares", "total_interactions", "follows", "profile_visits", "likes", "comments"],
+  REELS: ["views", "reach", "saved", "shares", "total_interactions", "ig_reels_avg_watch_time", "likes", "comments", "ig_reels_video_view_total_time", "reels_skip_rate"],
+  STORY: ["views", "reach", "replies", "shares", "total_interactions", "follows", "profile_visits", "navigation"],
+};
+const story = (i) => ({ id: `s${i}`, media_type: "IMAGE", permalink: `https://www.instagram.com/stories/${i}/`, timestamp: iso(Date.now() - 3600_000) });
+
+for (const [conta, diaria] of [["GiraHub", true], ["GiraHub", false], ["pontes_brain", true]]) {
+  test(`${conta} ${diaria ? "completa" : "segunda coleta"}: Reel, post, carrossel e story pedem a lista exata, num pedido só`, async () => {
+    const posts = gerarPosts(3, { reels: [0] });
+    posts[2] = { ...posts[2], media_type: "CAROUSEL_ALBUM", media_product_type: "CAROUSEL_ALBUM" };
+    const chamadas = apiFalsa({ posts, stories: [story(0)], recusaReels: RECUSA_META });
+    const r = await coletar(conta, "tk", undefined, { diaria });
+    for (const [id, tipo] of [["m0000", "REELS"], ["m0001", "FEED"], ["m0002", "FEED"], ["s0", "STORY"]]) {
+      const pedidos = insightsDe(chamadas, id);
+      assert.equal(pedidos.length, 1, `${id}: um pedido`);
+      assert.deepEqual(pedidos[0].q.metric.split(",").sort(), [...LISTA[tipo]].sort(), `${id} (${tipo})`);
+    }
+    assert.equal(r.stories[0].insights.navigation, 7, "o story é lido com as extras");
+  });
+}
+
+test("várias recusas vencidas (duas de Reels e uma de story): cada uma sozinha uma vez, só na 1ª mídia do tipo", async () => {
+  const posts = gerarPosts(2, { reels: [0, 1] });
+  const antes = [vencida("reels_skip_rate"), vencida("likes"), { ...vencida("navigation"), tipo: "STORY" }];
+  const chamadas = apiFalsa({ posts, stories: [story(0), story(1)] });
+  const r = await coletar("GiraHub", "tk", { limitesApi: antes });
+  const sozinhas = chamadas.filter((c) => /^\/[ms]\d+\/insights$/.test(c.rota) && !c.q.metric.includes(","));
+  assert.deepEqual(sozinhas.map((c) => `${c.rota} ${c.q.metric}`).sort(), ["/m0000/insights likes", "/m0000/insights reels_skip_rate", "/s0/insights navigation"]);
+  for (const [id, tipo] of [["m0001", "REELS"], ["s1", "STORY"]]) {
+    const pedidos = insightsDe(chamadas, id);
+    assert.equal(pedidos.length, 1, id);
+    assert.deepEqual(pedidos[0].q.metric.split(",").sort(), [...LISTA[tipo]].sort(), `${id}: de volta ao agrupado completo`);
+  }
+  assert.equal(r.posts[0].insights.likes, 7);
+  assert.equal(r.stories[0].insights.navigation, 7, "o valor do teste entra no story");
+  assert.deepEqual(r.limitesApi.filter((l) => l.tipo !== "CONTA"), [], "aceitas: todas saem");
+});
+
+test("recusa com exatamente DIAS_RECUSA dias ainda vale: sem teste, fora do pedido agrupado, guardada", async () => {
+  const posts = gerarPosts(1, { reels: [0] });
+  const antes = [{ ...vencida(), data: diaAtras(DIAS_RECUSA) }];
+  const chamadas = apiFalsa({ posts });
+  const r = await coletar("GiraHub", "tk", { limitesApi: antes });
+  const pedidos = insightsDe(chamadas, "m0000");
+  assert.equal(pedidos.length, 1, "sem teste sozinho");
+  assert.ok(!pedidos[0].q.metric.split(",").includes("reels_skip_rate"));
+  assert.deepEqual(r.limitesApi.filter((l) => l.tipo === "REELS"), antes);
+});
+
+test("recusa com campo estranho não vale: a métrica volta ao pedido agrupado, sem teste, e a entrada sai", async () => {
+  const posts = gerarPosts(1, { reels: [0] });
+  const casos = [
+    ["data em lista", { metrica: "likes", tipo: "REELS", data: ["2099-01-01"] }],
+    ["data que não é data", { metrica: "likes", tipo: "REELS", data: "abc" }],
+    ["data vazia", { metrica: "likes", tipo: "REELS", data: "" }],
+    ["data com hora", { metrica: "likes", tipo: "REELS", data: `${hojeSP()}T00:00` }],
+    ["métrica em lista", { metrica: ["likes"], tipo: "REELS", data: hojeSP() }],
+    ["tipo em lista", { metrica: "likes", tipo: ["REELS"], data: hojeSP() }],
+  ];
+  for (const [nome, l] of casos) {
+    const chamadas = apiFalsa({ posts });
+    const r = await coletar("GiraHub", "tk", { limitesApi: [{ mensagem: "x", desde: "2026-10-01", ...l }] });
+    const pedidos = insightsDe(chamadas, "m0000");
+    assert.equal(pedidos.length, 1, `${nome}: sem teste sozinho`);
+    assert.ok(pedidos[0].q.metric.split(",").includes("likes"), `${nome}: likes de volta ao agrupado`);
+    assert.deepEqual(r.limitesApi.filter((x) => x.tipo !== "CONTA"), [], `${nome}: sai`);
+  }
+});
+
+test("limitesApi gravado sai só com tipo e métrica em texto, mesmo quando a entrada estranha vem antes da boa", async () => {
+  const posts = gerarPosts(1, { reels: [0] });
+  const boa = { metrica: "likes", tipo: "REELS", mensagem: "boa", desde: "2026-10-01", data: hojeSP() };
+  const antes = [
+    { metrica: ["likes"], tipo: "REELS", mensagem: "em lista", desde: "2026-10-01", data: hojeSP() },
+    boa,
+    { metrica: ["online_followers"], tipo: "CONTA", mensagem: "conta em lista", desde: "2026-10-01", data: hojeSP() },
+  ];
+  const chamadas = apiFalsa({ posts });
+  const r = await coletar("GiraHub", "tk", { limitesApi: antes });
+  assert.ok(!insightsDe(chamadas, "m0000")[0].q.metric.split(",").includes("likes"), "a recusa boa vale");
+  assert.deepEqual(r.limitesApi.filter((l) => l.tipo === "REELS"), [boa]);
+  assert.ok(r.limitesApi.every((l) => typeof l.tipo === "string" && typeof l.metrica === "string"), JSON.stringify(r.limitesApi));
+});

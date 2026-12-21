@@ -32,6 +32,13 @@
  *   dia, demografia e online_followers; doc/limites-da-api.md).
  * - Métrica que a API recusa fica DIAS_RECUSA dias sem ser pedida, para o pedido agrupado sair de
  *   primeira; só a recusa da métrica abre os pedidos um a um.
+ *
+ * Recusas sem chamadas a mais (card cbGcY703, 20/12/2026):
+ * - Reels não pedem follows nem profile_visits, que a API não aceita para Reels
+ *   (doc/limites-da-api.md). Pedir custava 7 chamadas a cada DIAS_RECUSA dias.
+ * - Recusa vencida não volta direto ao pedido agrupado: a métrica é testada sozinha, uma vez por
+ *   rodada (uma chamada). Aceita, volta ao agrupado; recusada, vale mais DIAS_RECUSA dias; erro
+ *   passageiro ou limite, a recusa fica como estava e a métrica é testada de novo na rodada seguinte.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -172,12 +179,16 @@ const EXTRAS = {
   FEED: ["follows", "profile_visits", "likes", "comments"],
   // reposts ficou de fora: a API de insights de mídia recusa (testado em 30/10/2026).
   // reels_skip_rate: taxa de reels pulados, estimada pela Meta (métrica ainda "em desenvolvimento").
+  // follows e profile_visits ficam de fora: a API não aceita essas métricas para Reels
+  // (doc/limites-da-api.md, recusa vista em 10/12 e 20/12/2026; card cbGcY703).
   REELS: ["likes", "comments", "ig_reels_video_view_total_time", "reels_skip_rate"],
   STORY: ["follows", "profile_visits", "navigation"],
 };
-// Na coleta completa, os Reels também pedem follows e profile_visits: se a API recusar, o motivo
-// vai para limitesApi (e a métrica só volta a ser testada depois de DIAS_RECUSA dias).
-const EXTRAS_COMPLETA = { ...EXTRAS, REELS: [...EXTRAS.REELS, "follows", "profile_visits"] };
+/** Entrada de limitesApi lida do metricas.json com tipo e métrica em texto (o arquivo pode ter sido editado à mão). */
+const recusaLegivel = (l) => typeof l?.tipo === "string" && l.tipo !== "" && typeof l.metrica === "string" && l.metrica !== "";
+const DATA_ISO = /^\d{4}-\d{2}-\d{2}$/;
+/** A métrica ainda é pedida para esse tipo de mídia? (tipo vem do metricas.json: só chaves próprias). */
+const pedeExtra = (tipo, metrica) => Object.hasOwn(EXTRAS, tipo) && EXTRAS[tipo].includes(metrica);
 const recusadas = new Set();
 export const avisos = [];
 
@@ -191,13 +202,34 @@ function quebra(json) {
 }
 
 /**
- * Insights de um post ou story. `ctx` (coleta completa) traz as listas da conta: extras pedidos,
- * métricas já recusadas e onde anotar uma recusa nova. Sem ctx, é a coleta de antes.
+ * Insights de um post ou story. `ctx` (coleta completa) traz as listas da conta: métricas já
+ * recusadas, recusas vencidas a testar e onde anotar uma recusa nova. Sem ctx, é a coleta de antes.
  */
 async function insightsMidia(m, token, ctx) {
   const tipo = m.media_product_type === "REELS" ? "REELS" : m.media_product_type === "STORY" ? "STORY" : "FEED";
   const jaRecusadas = ctx?.recusadas ?? recusadas;
-  const extras = (ctx ? EXTRAS_COMPLETA : EXTRAS)[tipo].filter((x) => !jaRecusadas.has(`${tipo}:${x}`));
+  // Recusa vencida (card cbGcY703): a métrica é testada sozinha, uma vez por rodada, antes de voltar
+  // ao pedido agrupado. O reteste custa uma chamada, e não a cascata de uma a uma.
+  const retestadas = {};
+  const testadasAqui = new Set();
+  for (const metrica of EXTRAS[tipo]) {
+    if (!ctx?.vencidas.delete(`${tipo}:${metrica}`)) continue;
+    testadasAqui.add(metrica);
+    try {
+      Object.assign(retestadas, valores(await api(`/${m.id}/insights`, { metric: metrica }, token)));
+    } catch (error) {
+      // Fica fora desta rodada. Recusada de novo: vale mais DIAS_RECUSA dias. Outro erro: a recusa
+      // antiga fica como estava e a métrica é testada de novo na próxima rodada.
+      jaRecusadas.add(`${tipo}:${metrica}`);
+      if (medicao.limite) return { erroInsights: error.message, limite: true };
+      if (recusaDeMetrica(error)) {
+        avisos.push(`${tipo}:${metrica} recusada: ${error.message}`);
+        ctx.recusa({ metrica, tipo, mensagem: error.message });
+      }
+    }
+  }
+  // A testada sozinha não vai de novo no pedido agrupado desta mídia.
+  const extras = EXTRAS[tipo].filter((x) => !jaRecusadas.has(`${tipo}:${x}`) && !testadasAqui.has(x));
   let insights;
   try {
     // Uma chamada só, no caso comum; se a API recusar alguma métrica, cai para uma a uma.
@@ -224,6 +256,7 @@ async function insightsMidia(m, token, ctx) {
       }
     }
   }
+  Object.assign(insights, retestadas);
   // Seguidores × não seguidores por post: a API recusa follow_type na mídia; só há o da conta.
   return { insights };
 }
@@ -406,12 +439,19 @@ async function coletar(conta, token, anterior, { diaria = true, estado = {} } = 
   const limites = new Map();
   // Métricas da conta pedidas nesta rodada: a recusa antiga de uma que não foi pedida continua valendo.
   const pedidas = new Set();
+  // Recusa de mídia com campo estranho (tipo ou métrica que não é texto, data que não é AAAA-MM-DD) não
+  // vale: a métrica volta ao pedido agrupado e a entrada sai. Antes, "abc" ficava em vigor para sempre.
+  const recusasMidia = lista(anterior?.limitesApi).filter((l) => recusaLegivel(l) && l.tipo !== "CONTA" && typeof l.data === "string" && DATA_ISO.test(l.data));
+  const emVigor = new Set(recusasMidia.filter((l) => l.data >= corteRecusa).map((l) => `${l.tipo}:${l.metrica}`));
   const ctx = completa
     ? {
-        recusadas: new Set(
-          lista(anterior?.limitesApi)
-            .filter((l) => l?.tipo && l.tipo !== "CONTA" && l?.metrica && typeof l.data === "string" && l.data >= corteRecusa)
-            .map((l) => `${l.tipo}:${l.metrica}`),
+        recusadas: emVigor,
+        // Recusas vencidas de métricas que ainda são pedidas: cada uma é testada sozinha (insightsMidia).
+        vencidas: new Set(
+          recusasMidia
+            .filter((l) => l.data < corteRecusa && pedeExtra(l.tipo, l.metrica))
+            .map((l) => `${l.tipo}:${l.metrica}`)
+            .filter((chave) => !emVigor.has(chave)),
         ),
         // Limite de chamadas não é recusa da métrica: depois dele, nenhum erro vira "a API não permite".
         recusa: (l) => {
@@ -672,14 +712,15 @@ async function coletar(conta, token, anterior, { diaria = true, estado = {} } = 
 
   if (completa) {
     // O que a API recusou: as recusas desta rodada, as de mídia dos últimos DIAS_RECUSA dias (que
-    // por isso não foram pedidas de novo) e as da conta que não foram pedidas nesta rodada.
-    const desde = new Map(lista(anterior?.limitesApi).filter((l) => l?.tipo && l?.metrica).map((l) => [`${l.tipo}:${l.metrica}`, l]));
+    // por isso não foram pedidas de novo), as vencidas que não puderam ser testadas (nenhuma mídia
+    // do tipo na rodada, ou erro passageiro no teste) e as da conta que não foram pedidas nesta rodada.
+    const desde = new Map(lista(anterior?.limitesApi).filter(recusaLegivel).map((l) => [`${l.tipo}:${l.metrica}`, l]));
     for (const l of lista(anterior?.limitesApi)) {
       const chave = `${l?.tipo}:${l?.metrica}`;
-      if (limites.has(chave) || !l?.tipo || !l?.metrica) continue;
+      if (limites.has(chave) || !recusaLegivel(l)) continue;
       // Com o limite atingido, o que não deu para testar de novo fica como estava.
       const manter = medicao.limite
-        || (l.tipo !== "CONTA" && ctx.recusadas.has(chave))
+        || (l.tipo !== "CONTA" && (ctx.recusadas.has(chave) || ctx.vencidas.has(chave)))
         || (l.tipo === "CONTA" && !pedidas.has(chave));
       if (manter) limites.set(chave, l);
     }
