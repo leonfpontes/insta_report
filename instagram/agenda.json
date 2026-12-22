@@ -3997,14 +3997,18 @@
    "conta": "GiraHub",
    "quando": "2026-12-22T12:00:00-03:00",
    "formato": "reel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Reels 22/12 — Dezembro fechou? 3 perguntas",
    "legenda": "Dezembro fechou? 3 perguntas\n\nDezembro fechou? Quanto entrou, quanto saiu, o que ficou em aberto. Anota as três respostas antes do fim do ano.\n\nLink na bio. girahub.com.br\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
    "midia": [
     "midia/girahub/gh-1222-1200-01.mp4"
    ],
    "capa": "midia/girahub/gh-1222-1200-capa.jpg",
-   "nota": "Aprovado pelo Fera em nome do Leonardo (11/12, governança diária). v2 final-v2.mp4 9,7 s, card tXQAspeU. Corte do silêncio final (12/12, Flash; aprovado pelo Fera): versão de 8,4 s (22/12) e 6,0 s (26/12), voz mantida."
+   "nota": "Aprovado pelo Fera em nome do Leonardo (11/12, governança diária). v2 final-v2.mp4 9,7 s, card tXQAspeU. Corte do silêncio final (12/12, Flash; aprovado pelo Fera): versão de 8,4 s (22/12) e 6,0 s (26/12), voz mantida.",
+   "publicadoEm": "2026-12-22T15:12:06.850Z",
+   "midiaId": "18187584520430928",
+   "link": "https://www.instagram.com/reel/DhQWFVcT4kH/",
+   "erro": null
   },
   {
    "id": "ps-1223",
