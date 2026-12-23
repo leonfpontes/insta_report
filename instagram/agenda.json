@@ -4027,7 +4027,7 @@
    "conta": "GiraHub",
    "quando": "2026-12-23T19:00:00-03:00",
    "formato": "carrossel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Carrossel 19/01 — Área do Médium: Grupos da corrente: a corrente é grande, dá pra organizar em grupos? 🤠",
    "legenda": "Grupos da corrente: a corrente é grande, dá pra organizar em grupos? 🤠\nNo GiraHub, a casa organiza a corrente em grupos, do jeito que já trabalha. Na Área do Médium, cada um vê o nome e a cor do próprio grupo, sem ver quem mais está nele. A lista fica com a direção.\n\nDisponível a partir do plano Basic. Salva pra organizar a corrente da sua casa.\n\n🌐 girahub.com.br (link na bio)\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
    "midia": [
@@ -4037,7 +4037,11 @@
     "midia/girahub/gh-0119-1900-04.jpg",
     "midia/girahub/gh-0119-1900-05.jpg"
    ],
-   "nota": "Série Área do Médium em beta (decisão do Leonardo, 04/12/2026). Card Trello X0taSRFK; origem gh-1126-1900."
+   "nota": "Série Área do Médium em beta (decisão do Leonardo, 04/12/2026). Card Trello X0taSRFK; origem gh-1126-1900.",
+   "publicadoEm": "2026-12-23T22:11:18.403Z",
+   "midiaId": "18358915348282050",
+   "link": "https://www.instagram.com/p/DhTq4trm3wF/",
+   "erro": null
   },
   {
    "id": "ps-1224",
