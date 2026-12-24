@@ -4491,13 +4491,17 @@
    "conta": "GiraHub",
    "quando": "2026-12-24T12:00:00-03:00",
    "formato": "post",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Imagem 24/12 — Um Natal de casa em paz",
    "legenda": "Feliz Natal para quem cuida da casa e para quem chega junto.\nQue a mesa seja cheia e o ano termine em paz.\nBoas festas para quem cuida da casa.\n\n#GiraHub #FimDeAno\n",
    "midia": [
     "midia/girahub/gh-1224-1200-01.jpg"
    ],
-   "nota": "Aprovado pelo Fera em 12/12 (card 4KI4fI2e). Data 24/12 às 12h, sem CTA comercial."
+   "nota": "Aprovado pelo Fera em 12/12 (card 4KI4fI2e). Data 24/12 às 12h, sem CTA comercial.",
+   "publicadoEm": "2026-12-24T15:12:08.442Z",
+   "midiaId": "18177770899464820",
+   "link": "https://www.instagram.com/p/DhVftbrGyCD/",
+   "erro": null
   },
   {
    "id": "gh-1231-1200",
