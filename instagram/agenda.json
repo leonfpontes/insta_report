@@ -4084,14 +4084,18 @@
    "conta": "GiraHub",
    "quando": "2026-12-26T12:00:00-03:00",
    "formato": "reel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Reels 26/12 — Senha da gira",
    "legenda": "Senha da gira de fim de ano\n\nGira de fim de ano lotada? A senha sai pelo celular. Chega na porta sem fila.\n\nLink na bio. girahub.com.br\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
    "midia": [
     "midia/girahub/gh-1226-1200-01.mp4"
    ],
    "capa": "midia/girahub/gh-1226-1200-capa.jpg",
-   "nota": "Aprovado pelo Fera em nome do Leonardo (11/12, governança diária). v2 final-v2.mp4 7,2 s, card V4EblSc1. Corte do silêncio final (12/12, Flash; aprovado pelo Fera): versão de 8,4 s (22/12) e 6,0 s (26/12), voz mantida."
+   "nota": "Aprovado pelo Fera em nome do Leonardo (11/12, governança diária). v2 final-v2.mp4 7,2 s, card V4EblSc1. Corte do silêncio final (12/12, Flash; aprovado pelo Fera): versão de 8,4 s (22/12) e 6,0 s (26/12), voz mantida.",
+   "publicadoEm": "2026-12-26T15:10:40.682Z",
+   "midiaId": "18142353520641300",
+   "link": "https://www.instagram.com/reel/DhapHJzMxMe/",
+   "erro": null
   },
   {
    "id": "ps-1227",
