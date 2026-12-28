@@ -4126,7 +4126,7 @@
    "conta": "GiraHub",
    "quando": "2026-12-28T19:00:00-03:00",
    "formato": "carrossel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Carrossel 28/12 — Balanço do ano da casa",
    "midia": [
     "midia/girahub/gh-1228-1900-01.jpg",
@@ -4138,7 +4138,11 @@
     "midia/girahub/gh-1228-1900-07.jpg"
    ],
    "legenda": "Balanço do ano da casa: 5 números para olhar em janeiro. Quanto entrou, quanto saiu, o que ficou em aberto, quantos médiuns pagaram em dia e quantas giras a casa fez.\n\nSalve e mande para quem cuida do caixa.\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
-   "nota": "Plano Gram 17/12 a 03/01. v2 (7 telas) aprovada pelo Fera em nome do Leonardo no card yVxbUIv8 (10/12). Publicar às 19h, não às 12h (ajuste do Fera)."
+   "nota": "Plano Gram 17/12 a 03/01. v2 (7 telas) aprovada pelo Fera em nome do Leonardo no card yVxbUIv8 (10/12). Publicar às 19h, não às 12h (ajuste do Fera).",
+   "publicadoEm": "2026-12-28T22:12:32.826Z",
+   "midiaId": "18450778060182342",
+   "link": "https://www.instagram.com/p/DhgjAI3G13J/",
+   "erro": null
   },
   {
    "id": "gh-1229-1200",
