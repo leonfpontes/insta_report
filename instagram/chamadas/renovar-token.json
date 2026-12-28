@@ -19,6 +19,24 @@
      "usoMaxPct": null
     }
    }
+  },
+  {
+   "script": "renovar-token",
+   "inicio": "2026-12-28T12:09:07.250Z",
+   "fim": "2026-12-28T12:09:09.130Z",
+   "chamadas": 1,
+   "contas": {
+    "GiraHub": {
+     "chamadas": 1,
+     "rotas": {
+      "GET /refresh_access_token": 1
+     },
+     "erros": {},
+     "xAppUsage": null,
+     "xBusinessUseCaseUsage": null,
+     "usoMaxPct": null
+    }
+   }
   }
  ]
 }
