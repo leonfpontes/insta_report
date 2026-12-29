@@ -4149,14 +4149,18 @@
    "conta": "GiraHub",
    "quando": "2026-12-29T12:00:00-03:00",
    "formato": "reel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Reels 29/12 — Planilha de mensalidade",
    "legenda": "Planilha de mensalidade\n\nPlanilha de mensalidade: quem ainda usa? O mês some na pasta do caixa. Quem paga em partes precisa de um lugar só. Conta a sua história nos comentários.\n\nLink na bio. girahub.com.br\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
    "midia": [
     "midia/girahub/gh-1229-1200-01.mp4"
    ],
    "capa": "midia/girahub/gh-1229-1200-capa.jpg",
-   "nota": "Aprovado pelo Fera em nome do Leonardo no Trello em 10/12/2026 (card jm3yC6VR), v3 de 11,5 s do Flash, voz Achird, sem música. Recurso no ar: pagamento em partes."
+   "nota": "Aprovado pelo Fera em nome do Leonardo no Trello em 10/12/2026 (card jm3yC6VR), v3 de 11,5 s do Flash, voz Achird, sem música. Recurso no ar: pagamento em partes.",
+   "publicadoEm": "2026-12-29T15:12:06.643Z",
+   "midiaId": "18153523921564359",
+   "link": "https://www.instagram.com/reel/DhiXpESN11B/",
+   "erro": null
   },
   {
    "id": "gh-1230-1900",
