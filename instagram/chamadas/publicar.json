@@ -148,6 +148,27 @@
      "usoMaxPct": null
     }
    }
+  },
+  {
+   "script": "publicar",
+   "inicio": "2026-12-30T22:10:20.519Z",
+   "fim": "2026-12-30T22:11:06.340Z",
+   "chamadas": 18,
+   "contas": {
+    "GiraHub": {
+     "chamadas": 18,
+     "rotas": {
+      "GET /me/media": 1,
+      "POST /me/media": 7,
+      "GET /:id": 9,
+      "POST /me/media_publish": 1
+     },
+     "erros": {},
+     "xAppUsage": null,
+     "xBusinessUseCaseUsage": null,
+     "usoMaxPct": null
+    }
+   }
   }
  ]
 }

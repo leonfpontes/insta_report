@@ -4167,7 +4167,7 @@
    "conta": "GiraHub",
    "quando": "2026-12-30T19:00:00-03:00",
    "formato": "carrossel",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Carrossel 30/12 — Checklist de caixa de 2026",
    "midia": [
     "midia/girahub/gh-1230-1900-01.jpg",
@@ -4178,7 +4178,11 @@
     "midia/girahub/gh-1230-1900-06.jpg"
    ],
    "legenda": "Fechar o mês sem susto começa com uma lista: contas a pagar, contas a receber, saldo da conta e mensalidades do mês.\n\nGuarde nota e comprovante.\n\n#GestãoDeTerreiro #Umbanda #GiraHub",
-   "nota": "Plano Gram 17/12 a 03/01. v2 (6 telas) aprovada pelo Fera em nome do Leonardo no card KrXLm87z (10/12). Publicar às 19h."
+   "nota": "Plano Gram 17/12 a 03/01. v2 (6 telas) aprovada pelo Fera em nome do Leonardo no card KrXLm87z (10/12). Publicar às 19h.",
+   "publicadoEm": "2026-12-30T22:11:06.337Z",
+   "midiaId": "18154797262559209",
+   "link": "https://www.instagram.com/p/DhlsbPOFT3-/",
+   "erro": null
   },
   {
    "id": "gh-0102-1200",
