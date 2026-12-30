@@ -516,6 +516,33 @@
      "usoMaxPct": null
     }
    }
+  },
+  {
+   "script": "metricas",
+   "inicio": "2026-12-30T09:21:16.994Z",
+   "fim": "2026-12-30T09:21:40.111Z",
+   "chamadas": 21,
+   "vez": 1,
+   "modos": {
+    "pontes_brain": "pausada",
+    "GiraHub": "diaria",
+    "leopontesrp": "pausada"
+   },
+   "contas": {
+    "GiraHub": {
+     "chamadas": 21,
+     "rotas": {
+      "GET /me": 1,
+      "GET /me/media": 3,
+      "GET /:id/insights": 16,
+      "GET /me/stories": 1
+     },
+     "erros": {},
+     "xAppUsage": null,
+     "xBusinessUseCaseUsage": null,
+     "usoMaxPct": null
+    }
+   }
   }
  ]
 }
