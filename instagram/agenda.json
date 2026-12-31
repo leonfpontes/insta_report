@@ -4524,13 +4524,17 @@
    "conta": "GiraHub",
    "quando": "2026-12-31T12:00:00-03:00",
    "formato": "post",
-   "status": "agendado",
+   "status": "publicado",
    "titulo": "Imagem 31/12 — Fechar o ano com tudo no lugar",
    "legenda": "Dezembro termina e a casa vai fechar o ano.\nAntes do balanço de janeiro, confira o que ficou em aberto: mensalidade, contas e cadastro.\nGuarde este post para o balanço de janeiro.\n\n#GiraHub #FimDeAno\n",
    "midia": [
     "midia/girahub/gh-1231-1200-01.jpg"
    ],
-   "nota": "Aprovado pelo Fera em 12/12 (card zow3ZSxX). Nota: 31/12 também é dia de festas de matriz africana em algumas cidades; a arte e a legenda não citam isso."
+   "nota": "Aprovado pelo Fera em 12/12 (card zow3ZSxX). Nota: 31/12 também é dia de festas de matriz africana em algumas cidades; a arte e a legenda não citam isso.",
+   "publicadoEm": "2026-12-31T15:11:06.667Z",
+   "midiaId": "18389774362241161",
+   "link": "https://www.instagram.com/p/DhnhJ_LEZnp/",
+   "erro": null
   },
   {
    "id": "gh-0105-1900b",
