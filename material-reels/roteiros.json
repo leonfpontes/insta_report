@@ -1,0 +1,461 @@
+[
+  {
+    "id": "gh-0201-1200",
+    "data": "2027-02-01",
+    "hora": "12:00",
+    "titulo": "Fluxo de caixa em PDF",
+    "plano": "Premium",
+    "origem": "roteiro aprovado da equipe, reescrito em tom de conversa",
+    "fala": "O contador pede o que entrou e o que saiu no mês. Aí começa a caça: tem recibo na gaveta, tem anotação no caderno, tem Pix que só uma pessoa viu. Se os lançamentos já estão no GiraHub, você toca em exportar, confere a prévia e baixa o PDF. Cada entrada e cada saída, com data. Tá no plano Premium. Guarda esse vídeo pro dia de fechar o mês.",
+    "palavras": 69,
+    "seg_estimado": 25,
+    "gravacao": "Financeiro > Fluxo de caixa no celular: rolar pelos totais, tocar em Exportar PDF, prévia, Baixar PDF; terminar na página 2 do PDF",
+    "clipes": [
+      {
+        "arquivo": "grav/gh-0201-1200-fluxo.mp4",
+        "dur": 9.8,
+        "marcas": {
+          "totais": 1.86,
+          "exportar": 8.19
+        },
+        "mostra": "Fluxo de caixa de janeiro no celular: totais, gráfico e dedo indo ao Exportar PDF"
+      },
+      {
+        "arquivo": "grav/gh-0201-1200-previa.mp4",
+        "dur": 13.4,
+        "marcas": {
+          "exportar": 1.43,
+          "baixar": 9.59,
+          "baixou": 11.66
+        },
+        "mostra": "Tela de tablet (900x1200): Exportar PDF, prévia inteira e Baixar PDF. No celular a prévia aparece cortada"
+      },
+      {
+        "arquivo": "grav/gh-0201-1200-pdf.png",
+        "dur": null,
+        "marcas": {},
+        "mostra": "Página 2 do PDF: cada entrada e saída com data"
+      }
+    ]
+  },
+  {
+    "id": "gh-0203-1200",
+    "data": "2027-02-03",
+    "hora": "12:00",
+    "titulo": "Inscrição em curso",
+    "plano": "Pro",
+    "origem": "roteiro aprovado da equipe, reescrito em tom de conversa",
+    "fala": "Curso na casa, vinte vagas. Uma pessoa se inscreve no grupo, outra manda no privado, outra avisa na porta. E no dia, quem tá na lista? No GiraHub você cadastra o curso com data e número de vagas, e a pessoa se inscreve pelo link. Os nomes ficam num lugar só. Cursos começam no plano Pro. Mostra pra quem organiza os estudos aí.",
+    "palavras": 63,
+    "seg_estimado": 23,
+    "gravacao": "Painel Cursos: título, data de início, máximo de participantes; página pública do curso com inscrição; voltar ao painel e mostrar inscritos",
+    "correcao": "A inscrição é por um link do curso; o site da casa não lista cursos.",
+    "clipes": [
+      {
+        "arquivo": "grav/gh-0203-1200-cadastro.mp4",
+        "dur": 12.53,
+        "marcas": {
+          "novo": 1.24,
+          "titulo": 3.32,
+          "data": 5.63,
+          "vagas": 9.43
+        },
+        "mostra": "Novo curso: título, data 06/03/2027 e limite de 20 participantes"
+      },
+      {
+        "arquivo": "grav/gh-0203-1200-inscricao.mp4",
+        "dur": 10.87,
+        "marcas": {
+          "dados": 1.65,
+          "aceite": 4.83,
+          "enviar": 6.8,
+          "confirmacao": 9.26
+        },
+        "mostra": "Página pública do curso: dados, aceite e Inscrição confirmada"
+      },
+      {
+        "arquivo": "grav/gh-0203-1200-inscritos.mp4",
+        "dur": 4.93,
+        "marcas": {
+          "lista": 1.25
+        },
+        "mostra": "Participantes: 8 de 20 vagas e a lista de nomes"
+      }
+    ]
+  },
+  {
+    "id": "gh-0204-1200",
+    "data": "2027-02-04",
+    "hora": "12:00",
+    "titulo": "Repetir a gira em outra data",
+    "plano": "todos",
+    "origem": "roteiro novo",
+    "fala": "Gira de Caboclo de quinze em quinze dias. O nome é o mesmo, o lugar é o mesmo, o recado também. E você digitando tudo de novo. Abre o menu da gira que já passou e toca em repetir em outra data. Vem quase tudo preenchido. Você põe o dia, confere as senhas e pronto. Monta o mês antes do café esfriar. Tem em todos os planos do GiraHub.",
+    "palavras": 69,
+    "seg_estimado": 25,
+    "gravacao": "Giras no celular: três pontinhos, Repetir em outra data, formulário preenchido, escolher dia e hora",
+    "correcao": "Só o tamanho: passava de 70 palavras. O conteúdo confere.",
+    "clipes": [
+      {
+        "arquivo": "grav/gh-0204-1200-repetir.mp4",
+        "dur": 23.87,
+        "marcas": {
+          "anteriores": 1.24,
+          "menu": 7.07,
+          "repetir": 9.59,
+          "data": 12.52,
+          "continuar": 19.84
+        },
+        "mostra": "Giras anteriores, três pontinhos, Repetir em outra data, formulário preenchido, dia e hora, passo das senhas"
+      }
+    ]
+  },
+  {
+    "id": "gh-0208-1200",
+    "data": "2027-02-08",
+    "hora": "12:00",
+    "titulo": "Porta na TV",
+    "plano": "todos",
+    "origem": "roteiro aprovado da equipe, reescrito em tom de conversa",
+    "fala": "Sabe aquele grito na porta? Quem é o quinze? E ninguém responde. Agora olha com a senha na TV. A pessoa senta e acompanha a vez dela dali mesmo. Quem tá na Porta chama pelo celular, e em poucos segundos o número muda na tela. Nem precisa gritar. Tem em todos os planos do GiraHub. Sabe aquela TV parada em casa? Leva pro terreiro.",
+    "palavras": 64,
+    "seg_estimado": 23,
+    "gravacao": "PRONTO: grav/porta-celular.mp4 e grav/porta-tv.mp4"
+  },
+  {
+    "id": "gh-0210-1200",
+    "data": "2027-02-10",
+    "hora": "12:00",
+    "titulo": "Mensalidade do associado",
+    "plano": "Premium",
+    "origem": "roteiro aprovado da equipe, reescrito em tom de conversa",
+    "fala": "Perguntar quem já pagou é chato pra quem cobra e pra quem é cobrado. Ainda mais quando a pessoa pagou e ninguém anotou. No GiraHub, os associados têm uma aba só deles. Pagou, você marca na hora. Tá isento, marca também. E ninguém passa vergonha à toa. Mensalidade de associado tá no plano Premium. Manda pra tesouraria.",
+    "palavras": 57,
+    "seg_estimado": 21,
+    "gravacao": "Financeiro > Mensalidades, aba Associados: marcar um como Pago; mostrar Pendente e Isento",
+    "clipes": [
+      {
+        "arquivo": "grav/gh-0210-1200-associados.mp4",
+        "dur": 22.03,
+        "marcas": {
+          "aba": 3.25,
+          "pendente": 7.99,
+          "pago": 14.16,
+          "isento": 18.14
+        },
+        "mostra": "Mensalidades, aba Associados: um em aberto é marcado como Pago; depois, um Isento"
+      }
+    ]
+  },
+  {
+    "id": "gh-0213-1200",
+    "data": "2027-02-13",
+    "hora": "12:00",
+    "titulo": "Cartaz do portão com QR",
+    "plano": "todos",
+    "origem": "roteiro novo",
+    "fala": "Passou alguém no portão, a casa tava fechada, e a pessoa queria saber da gira. Foi embora sem resposta. Uma folha de papel resolve. O GiraHub já faz o cartaz com o QR do seu terreiro. Você baixa, imprime e pendura. A pessoa aponta a câmera e chega na página da senha. Vale em todos os planos. Só não esquece de proteger da chuva.",
+    "palavras": 64,
+    "seg_estimado": 23,
+    "gravacao": "Giras > Link do terreiro > Baixar o cartaz; mostrar telas/cartaz-portao.png (QR já trocado para girahub.com.br); página pública da gira",
+    "clipes": [
+      {
+        "arquivo": "grav/gh-0213-1200-cartaz.mp4",
+        "dur": 11.13,
+        "marcas": {
+          "compartilhar": 1.55,
+          "baixar": 7.23
+        },
+        "mostra": "Compartilhar link, cartaz com QR e Baixar o cartaz (PDF)"
+      },
+      {
+        "arquivo": "grav/gh-0213-1200-cartaz-a4.png",
+        "dur": null,
+        "marcas": {},
+        "mostra": "Cartaz A4 pronto para imprimir"
+      },
+      {
+        "arquivo": "grav/gh-0213-1200-pagina.mp4",
+        "dur": 5.53,
+        "marcas": {
+          "rolar": 2.45
+        },
+        "mostra": "Onde o QR chega: página da próxima gira com senha aberta"
+      }
+    ]
+  },
+  {
+    "id": "gh-0215-1200",
+    "data": "2027-02-15",
+    "hora": "12:00",
+    "titulo": "Fila de espera",
+    "plano": "Premium",
+    "origem": "roteiro aprovado da equipe, reescrito em tom de conversa",
+    "fala": "A senha acabou às dez e cinco. Às dez e seis já tem gente pedindo um encaixe. Com a fila de espera do GiraHub, quem ficou de fora deixa o nome ali mesmo. Alguém desistiu? O próximo recebe um e-mail e tem um prazo pra confirmar. Ninguém precisa furar fila, nem implorar no privado. Tá no plano Premium. Conta aqui: sua gira costuma lotar?",
+    "palavras": 64,
+    "seg_estimado": 23,
+    "gravacao": "Página pública da gira lotada: entrar na fila de espera, bilhete 'Na fila de espera'; painel, senhas da gira, aba Fila de espera",
+    "clipes": [
+      {
+        "arquivo": "grav/gh-0215-1200-fila.mp4",
+        "dur": 15.37,
+        "marcas": {
+          "dados": 2.25,
+          "entrar": 4.86,
+          "bilhete": 6.38
+        },
+        "mostra": "Gira lotada, Entrar na fila de espera e bilhete com a posição"
+      },
+      {
+        "arquivo": "grav/gh-0215-1200-email.png",
+        "dur": null,
+        "marcas": {},
+        "mostra": "E-mail Uma vaga abriu para você, com prazo de 2h"
+      },
+      {
+        "arquivo": "grav/gh-0215-1200-painel.mp4",
+        "dur": 8.8,
+        "marcas": {
+          "abrir": 1.45
+        },
+        "mostra": "Painel em tela mais larga (600x1300): fila de espera com nomes e posição"
+      }
+    ]
+  },
+  {
+    "id": "gh-0216-1200",
+    "data": "2027-02-16",
+    "hora": "12:00",
+    "titulo": "Retorno na porta",
+    "plano": "todos",
+    "origem": "roteiro novo",
+    "fala": "A entidade falou: volta daqui a quinze dias. A pessoa volta. Só que na porta tá outra pessoa, que não sabe de nada. Chato, né? No GiraHub, quem chama a senha marca precisa voltar e com quem. Quando ela pega senha de novo, aparece o selo de retorno do lado do nome. O combinado fica na casa, não na cabeça de uma pessoa só. Tem em todos os planos.",
+    "palavras": 69,
+    "seg_estimado": 25,
+    "gravacao": "Porta: chamar 0016, marcar Precisa voltar, preencher médium/entidade/recado; fila com selo Retorno, tocar no selo e ver o recado",
+    "clipes": [
+      {
+        "arquivo": "grav/gh-0216-1200-chamar.mp4",
+        "dur": 19.57,
+        "marcas": {
+          "chamar": 1.52,
+          "precisa_voltar": 6.64,
+          "entidade": 10.74
+        },
+        "mostra": "Porta: chamar a 0016, médium, Precisa voltar e entidade (sem concluir)"
+      },
+      {
+        "arquivo": "grav/gh-0216-1200-selo.mp4",
+        "dur": 8.4,
+        "marcas": {
+          "selo": 2.83,
+          "recado": 5.74
+        },
+        "mostra": "Fila com o selo Retorno na 0017; toque abre com quem volta e o recado"
+      }
+    ]
+  },
+  {
+    "id": "gh-0217-1200",
+    "data": "2027-02-17",
+    "hora": "12:00",
+    "titulo": "Senha com horário marcado",
+    "plano": "Premium",
+    "origem": "roteiro aprovado da equipe, reescrito em tom de conversa",
+    "fala": "Tem gente que chega às cinco pra ser atendida às nove. Com criança, com mãe idosa, sem saber quanto falta. No GiraHub, a casa pode abrir a senha com horário. A pessoa escolhe o dela no celular e já sabe a que horas chegar. A espera fica mais leve, e a assistência também. Tá no plano Premium. Na sua casa, qual é o horário que mais enche?",
+    "palavras": 67,
+    "seg_estimado": 24,
+    "gravacao": "Página pública com a escolha de Horário de atendimento, pegar a senha, bilhete com o horário (criar gira com horários no banco de demonstração)",
+    "clipes": [
+      {
+        "arquivo": "grav/gh-0217-1200-horario.mp4",
+        "dur": 18.53,
+        "marcas": {
+          "horario": 2.04,
+          "nome": 6.46,
+          "pegar": 12.75,
+          "bilhete": 14.47
+        },
+        "mostra": "Escolha do horário 19h40, dados, Pegar a senha e bilhete com o horário"
+      }
+    ]
+  },
+  {
+    "id": "gh-0220-1200",
+    "data": "2027-02-20",
+    "hora": "12:00",
+    "titulo": "Lembrete no dia da gira",
+    "plano": "todos",
+    "origem": "roteiro novo",
+    "fala": "A pessoa pegou a senha na segunda. A gira é no sábado. Até lá tem trabalho, tem filho, tem mercado. Esquecer é humano. O GiraHub manda um e-mail no dia, com o número da senha e o horário. E quem não puder ir libera a vaga. Só que você precisa ligar: configurações, funções, lembrete no dia da gira. Liga e salva. Vai lá ver se o seu tá ligado.",
+    "palavras": 69,
+    "seg_estimado": 25,
+    "gravacao": "Configurações > aba Funções: rolar até Lembrete no dia da gira e ligar o botão (começar desligado). CONFERIR no código: conteúdo do e-mail e se há opção de avisar que não vai",
+    "correcao": "O e-mail tem o link Libere a vaga (cancela a senha), e não um aviso para a casa. Na tela, depois de ligar, precisa tocar em Salvar.",
+    "clipes": [
+      {
+        "arquivo": "grav/gh-0220-1200-lembrete.mp4",
+        "dur": 16.87,
+        "marcas": {
+          "funcoes": 2.04,
+          "rolar": 5.13,
+          "ligar": 8.63,
+          "salvar": 11.77
+        },
+        "mostra": "Configurações, Funções, liga o Lembrete no dia da gira e salva"
+      },
+      {
+        "arquivo": "grav/gh-0220-1200-email.png",
+        "dur": null,
+        "marcas": {},
+        "mostra": "E-mail do lembrete: número, horário e Libere a vaga"
+      }
+    ]
+  },
+  {
+    "id": "gh-0222-1200",
+    "data": "2027-02-22",
+    "hora": "12:00",
+    "titulo": "Auditoria",
+    "plano": "Pro",
+    "origem": "roteiro aprovado da equipe, reescrito em tom de conversa",
+    "fala": "Ué, mudaram o horário da gira. Quem foi? Silêncio no grupo. No GiraHub tem uma tela chamada Auditoria. Ela mostra quem mexeu na gira e quando. Não é pra brigar com ninguém, não. É pra resolver rápido e seguir a gira. Tá no plano Pro. E aí, na sua casa, alguém já mexeu e ficou quietinho?",
+    "palavras": 56,
+    "seg_estimado": 21,
+    "gravacao": "Menu do nome > Auditoria: lista com quem e quando, usar filtro, abrir um detalhe",
+    "correcao": "Ao editar uma gira, a Auditoria grava o estado novo nos dois lados e mostra Sem alterações visíveis: não diz o que mudou (giras_crud.py, update_gira).",
+    "clipes": [
+      {
+        "arquivo": "grav/gh-0222-1200-auditoria.mp4",
+        "dur": 20.57,
+        "marcas": {
+          "menu": 1.45,
+          "auditoria": 4.3,
+          "filtro": 7.81,
+          "lista": 15.73
+        },
+        "mostra": "Menu do nome, Auditoria, filtro Gira: quem e quando. A linha diz Sem alterações visíveis (defeito do produto): recortar"
+      },
+      {
+        "arquivo": "grav/gh-0222-1200-detalhe.mp4",
+        "dur": 8.37,
+        "marcas": {
+          "filtro": 1.43,
+          "detalhe": 5.12
+        },
+        "mostra": "Opcional: filtro Médium, com o antes e o depois de um telefone"
+      }
+    ]
+  },
+  {
+    "id": "gh-0223-1200",
+    "data": "2027-02-23",
+    "hora": "12:00",
+    "titulo": "Receber a senha de novo",
+    "plano": "todos",
+    "origem": "roteiro novo",
+    "fala": "Perdi minha senha, e agora? Toda gira tem essa mensagem. Calma, ela não foi cancelada. Abre o link da gira outra vez, toca em receber a senha de novo e põe o mesmo e-mail. Ela chega com o mesmo número. Não achou? Olha no spam. Deixa esse vídeo salvo, porque na próxima gira alguém vai te perguntar. Vale em todos os planos do GiraHub.",
+    "palavras": 64,
+    "seg_estimado": 23,
+    "gravacao": "Página pública da gira: Receber a senha de novo, digitar e-mail, enviar, mensagem de confirmação; bilhete",
+    "clipes": [
+      {
+        "arquivo": "grav/gh-0223-1200-denovo.mp4",
+        "dur": 15.77,
+        "marcas": {
+          "receber": 2.65,
+          "email": 5.86,
+          "enviar": 10.35,
+          "confirmacao": 12.03
+        },
+        "mostra": "Receber a senha de novo, e-mail, Mandar de novo e aviso Pronto"
+      },
+      {
+        "arquivo": "grav/gh-0223-1200-email.png",
+        "dur": null,
+        "marcas": {},
+        "mostra": "E-mail com o mesmo número, 0037"
+      },
+      {
+        "arquivo": "grav/gh-0223-1200-bilhete.mp4",
+        "dur": 6.63,
+        "marcas": {
+          "rolar": 2.76
+        },
+        "mostra": "Bilhete 0037"
+      }
+    ]
+  },
+  {
+    "id": "gh-0224-1200",
+    "data": "2027-02-24",
+    "hora": "12:00",
+    "titulo": "E-mail de confirmação",
+    "plano": "todos",
+    "origem": "roteiro aprovado da equipe, reescrito em tom de conversa",
+    "fala": "Peguei a senha, mas será que foi? Quem nunca ficou nessa dúvida. No GiraHub, a pessoa pega a senha e recebe um e-mail com o número e a data da gira. Fica guardado, é só procurar na caixa de entrada. Menos mensagem pra quem cuida do grupo, mais tranquilidade pra quem vai. A confirmação por e-mail sai em todos os planos. Já conhecia?",
+    "palavras": 63,
+    "seg_estimado": 23,
+    "gravacao": "Página pública: preencher e pegar a senha, bilhete; e-mail de confirmação renderizado com o template real do backend",
+    "correcao": "emit_ticket.py envia o e-mail sem olhar o plano; o Pro só libera rastreio e reenvio pelo painel. A tabela de planos ainda vende como Pro: decidir com o Leonardo.",
+    "clipes": [
+      {
+        "arquivo": "grav/gh-0224-1200-pegar.mp4",
+        "dur": 25.17,
+        "marcas": {
+          "nome": 3.15,
+          "email": 5.91,
+          "pegar": 12.11,
+          "bilhete": 13.9
+        },
+        "mostra": "Página pública: dados, Pegar a senha e bilhete 0040"
+      },
+      {
+        "arquivo": "grav/gh-0224-1200-email.png",
+        "dur": null,
+        "marcas": {},
+        "mostra": "E-mail de confirmação da senha 0040"
+      }
+    ]
+  },
+  {
+    "id": "gh-0227-1200",
+    "data": "2027-02-27",
+    "hora": "12:00",
+    "titulo": "Fevereiro fechou?",
+    "plano": "Premium (mensalidade dos médiuns no Basic)",
+    "origem": "roteiro novo",
+    "fala": "Fevereiro voou. Antes de virar o mês, três coisinhas. Primeira: quem ainda tá com a mensalidade em aberto? Segunda: o que entrou e o que saiu, tá tudo lançado? Terceira: a vela, o copo, o café, o que tem que repor? No GiraHub Premium você vê as três sem levantar da cadeira. Salva pra ver amanhã, com a tesouraria do lado.",
+    "palavras": 61,
+    "seg_estimado": 22,
+    "gravacao": "Mensalidades (janeiro na demo, sem focar o mês), Fluxo de caixa, Estoque > Itens com o botão PDF",
+    "clipes": [
+      {
+        "arquivo": "grav/gh-0227-1200-mensalidades.mp4",
+        "dur": 10.2,
+        "marcas": {
+          "filtro": 3.46,
+          "aberto": 7.55
+        },
+        "mostra": "Mensalidades filtradas por Pendentes e inadimplentes. O mês (janeiro) aparece só no começo"
+      },
+      {
+        "arquivo": "grav/gh-0227-1200-fluxo.mp4",
+        "dur": 5.53,
+        "marcas": {
+          "totais": 1.44
+        },
+        "mostra": "Fluxo de caixa: recebido, pago e gráfico (janeiro)"
+      },
+      {
+        "arquivo": "grav/gh-0227-1200-estoque.mp4",
+        "dur": 8.03,
+        "marcas": {
+          "filtro": 1.66,
+          "repor": 3.59
+        },
+        "mostra": "Estoque, Itens: só o que está abaixo do mínimo; botão PDF no topo"
+      }
+    ]
+  }
+]
