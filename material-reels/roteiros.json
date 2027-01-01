@@ -391,13 +391,13 @@
     "data": "2027-02-24",
     "hora": "12:00",
     "titulo": "E-mail de confirmação",
-    "plano": "todos",
+    "plano": "não citar",
     "origem": "roteiro aprovado da equipe, reescrito em tom de conversa",
-    "fala": "Peguei a senha, mas será que foi? Quem nunca ficou nessa dúvida. No GiraHub, a pessoa pega a senha e recebe um e-mail com o número e a data da gira. Fica guardado, é só procurar na caixa de entrada. Menos mensagem pra quem cuida do grupo, mais tranquilidade pra quem vai. A confirmação por e-mail sai em todos os planos. Já conhecia?",
+    "fala": "Peguei a senha, mas será que foi? Quem nunca ficou nessa dúvida. No GiraHub, a pessoa pega a senha e recebe um e-mail com o número e a data da gira. Fica guardado, é só procurar na caixa de entrada. Menos mensagem pra quem cuida do grupo, mais tranquilidade pra quem vai. Pegou a senha? Dá uma olhada no seu e-mail. Já conhecia?",
     "palavras": 63,
     "seg_estimado": 23,
     "gravacao": "Página pública: preencher e pegar a senha, bilhete; e-mail de confirmação renderizado com o template real do backend",
-    "correcao": "emit_ticket.py envia o e-mail sem olhar o plano; o Pro só libera rastreio e reenvio pelo painel. A tabela de planos ainda vende como Pro: decidir com o Leonardo.",
+    "correcao": "Sem citar plano: o código envia em todos, a tabela de planos vende como Pro.",
     "clipes": [
       {
         "arquivo": "grav/gh-0224-1200-pegar.mp4",
